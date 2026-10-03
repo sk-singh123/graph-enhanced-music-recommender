@@ -29,3 +29,12 @@ def test_ties_repeat_deterministically():
     catalog = TinyCatalog()
     catalog.items['c']['energy'] = .3
     assert recommend(catalog, ['a']) == recommend(catalog, ['a'])
+
+
+def test_content_baseline_does_not_query_listener_or_graph_candidates():
+    catalog = TinyCatalog()
+    def forbidden(*args): raise AssertionError('A content-only comparison must not consult other evidence')
+    catalog.neighbors = forbidden
+    class ForbiddenGraph:
+        related = forbidden
+    assert recommend(catalog, ['a'], method='content', graph=ForbiddenGraph())

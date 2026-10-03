@@ -21,6 +21,10 @@ st.write('Enter a song and its artist. Choose a match, then find songs to try ne
 if not (ROOT / 'catalog.sqlite').exists():
     st.info('Your music catalog is not ready yet. Download the two CSV files from Kaggle, then follow the preparation steps in the README. Come back here when preparation finishes.')
     st.stop()
+if (ROOT / 'catalog_mode.json').exists():
+    mode = json.loads((ROOT / 'catalog_mode.json').read_text())
+    if mode.get('mode') == 'content_only':
+        st.info('Content-only catalog: these suggestions use audio features and tags. Run the full preparation steps to add listening-history and graph evidence.')
 
 
 @st.cache_data(ttl=3600, show_spinner=False)

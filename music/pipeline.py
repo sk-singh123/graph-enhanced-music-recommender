@@ -99,8 +99,9 @@ def run(raw, output, fraction=1.0, partitions=8, cap=50, neighbors=200, portable
                         writer.write_table(table)
                     elif writer is None:
                         # Preserve empty table schemas for downstream readers.
-                        import pandas as pd
-                        table = pa.Table.from_pandas(subset.limit(0).toPandas(), preserve_index=False)
+                        types = {'string':pa.string(), 'double':pa.float64(), 'float':pa.float32(), 'long':pa.int64(), 'integer':pa.int32()}
+                        schema = pa.schema([pa.field(field.name, types[field.dataType.typeName()]) for field in subset.schema])
+                        table = pa.Table.from_pylist([], schema=schema)
                         pq.write_table(table, folder / 'part-00000.parquet')
                 finally:
                     if writer: writer.close()

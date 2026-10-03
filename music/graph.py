@@ -42,7 +42,9 @@ class MusicGraph:
     def neighborhood(self, seed):
         return self.query('''MATCH (s:Song {id:$seed})-[r]-(n)
             RETURN s.id AS source, n.id AS target, coalesce(n.name,n.id) AS name,
-                   labels(n)[0] AS kind, type(r) AS relationship ORDER BY kind, target LIMIT 39''', seed=seed)
+                   CASE WHEN n:Song THEN 'Song' WHEN n:Artist THEN 'Artist' WHEN n:User THEN 'User'
+                   WHEN n:Tag THEN 'Tag' ELSE 'Genre' END AS kind,
+                   type(r) AS relationship ORDER BY kind, target LIMIT 39''', seed=seed)
 
 
 def import_graph(parquet, replace=False):

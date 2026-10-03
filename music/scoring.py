@@ -32,11 +32,11 @@ def recommend(catalog, seeds, count=10, balance=.5, graph=None, method='hybrid')
         scores = {key: {'popularity': value} for key, value in catalog.popular(count+len(seeds)).items()}
         weights = {'popularity': 1}
     else:
-        listening = [catalog.neighbors(seed) for seed in seeds]
-        relationships = [graph.related(seed) if graph else {} for seed in seeds]
+        listening = [catalog.neighbors(seed) if method != 'content' else {} for seed in seeds]
+        relationships = [graph.related(seed) if graph and method == 'hybrid' else {} for seed in seeds]
         heaps = [[] for _ in seeds]
         # One metadata pass, retaining 200 candidates per seed, never all song pairs.
-        for song in catalog.songs():
+        for song in (catalog.songs() if method != 'listening' else []):
             if song['track_id'] in seeds:
                 continue
             for seed, heap in zip(seed_songs, heaps):
