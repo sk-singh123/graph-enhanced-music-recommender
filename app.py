@@ -1,0 +1,176 @@
+"""A simple search page backed by saved results, not the raw listening table."""
+import html
+import json
+import logging
+import os
+import time
+from collections import Counter
+from pathlib import Path
+import plotly.express as px
+import streamlit as st
+import streamlit.components.v1 as components
+from pyvis.network import Network
+from music.store import Catalog
+from music.scoring import recommend
+from music.media import spotify_link, preview_available
+
+st.set_page_config(page_title='Spotify Song Recommender', layout='centered')
+ROOT = Path(os.getenv('ARTIFACTS_DIR', 'artifacts'))
+st.title('Welcome to the Spotify Song Recommender!')
+st.write('Enter a song and its artist. Choose a match, then find songs to try next.')
+if not (ROOT / 'catalog.sqlite').exists():
+    st.info('Your music catalog is not ready yet. Download the two CSV files from Kaggle, then follow the preparation steps in the README. Come back here when preparation finishes.')
+    st.stop()
+
+
+@st.cache_data(ttl=3600, show_spinner=False)
+def check_preview(url):
+    return preview_available(url)
+
+
+def show_song(song):
+    st.write(f"**{song['name']}** by {song['artist']}")
+    url = song.get('spotify_preview_url')
+    if check_preview(url):
+        st.audio(url, format='audio/mp3')
+        st.caption('If the player cannot start, try the Spotify link. Availability can change.')
+    else:
+        st.caption('Preview unavailable')
+    link = spotify_link(song.get('spotify_id'))
+    if link: st.link_button('Open in Spotify', link)
+
+
+try:
+    catalog = Catalog(ROOT / 'catalog.sqlite')
+except Exception:
+    logging.exception('Could not open serving database')
+    st.error('The catalog could not be opened. Run the catalog-building step in the README again, then refresh this page.')
+    st.stop()
+
+title = st.text_input('Enter a song name:', key='song_name')
+artist = st.text_input('Enter the artist name:', key='artist_name')
+matches = catalog.search(title.strip(), artist.strip()) if title.strip() or artist.strip() else []
+if (title or artist) and not matches:
+    st.info('No matching songs yet. Try a shorter part of the title, or clear the artist field.')
+if len(matches) == 40:
+    st.caption('Showing the first 40 matches. Add more of the title or artist to narrow the search.')
+selected = st.selectbox('Choose the matching song', [song['track_id'] for song in matches],
+    format_func=lambda key: next(f"{s['name']} — {s['artist']} ({key[-6:]})" for s in matches if s['track_id'] == key), index=None)
+multi = st.checkbox('Use more than one song')
+if 'basket' not in st.session_state: st.session_state.basket = []
+if multi:
+    if st.button('Add selected song', disabled=selected is None):
+        if selected not in st.session_state.basket:
+            if len(st.session_state.basket) < 5: st.session_state.basket.append(selected)
+            else: st.warning('You have five songs already. Remove one before adding another.')
+    st.session_state.basket = st.multiselect('Your starting songs (up to five)', st.session_state.basket,
+        default=st.session_state.basket, format_func=lambda key: f"{catalog.song(key)['name']} — {catalog.song(key)['artist']}")
+seeds = st.session_state.basket if multi else ([selected] if selected else [])
+count = st.selectbox('How many recommendations do you want?', [5, 10, 15, 20], index=1)
+balance = st.slider('Recommendation balance: shared listeners → similar sound', 0, 100, 50)/100
+st.caption(f'Similar sound and tags: {balance*80:.0f}% · Shared listeners: {(1-balance)*80:.0f}% · Graph relationships: 20%. Missing signals share their weight among the available signals.')
+tabs = st.tabs(['Recommendations', 'Explore Connections', 'Data and Results'])
+with tabs[0]:
+    if st.button('Get Recommendations', type='primary', disabled=not seeds):
+        graph = None
+        try:
+            if os.getenv('NEO4J_PASSWORD'):
+                from music.graph import MusicGraph
+                graph = MusicGraph()
+                graph.driver.verify_connectivity()
+        except Exception:
+            if graph: graph.close()
+            graph = None
+        started = time.perf_counter()
+        with st.spinner('Finding songs that connect with your choices…'):
+            try:
+                try:
+                    results = recommend(catalog, seeds, count, balance, graph)
+                except Exception:
+                    if graph is None: raise
+                    logging.exception('Graph query failed; using available signals')
+                    graph.close()
+                    graph = None
+                    results = recommend(catalog, seeds, count, balance)
+                st.session_state.results = results
+                st.session_state.result_seeds = list(seeds)
+                st.session_state.graph_used = graph is not None
+                st.session_state.requested_count = count
+                st.session_state.latency = time.perf_counter()-started
+            except Exception:
+                logging.exception('Recommendation request failed')
+                st.error('We could not build this list. Try selecting the songs again. If this continues, rebuild the saved catalog using the README.')
+            finally:
+                if graph: graph.close()
+    if 'results' in st.session_state:
+        st.subheader('Your selected songs')
+        for seed in st.session_state.result_seeds: show_song(catalog.song(seed))
+        if not st.session_state.graph_used:
+            st.info('Graph relationships are unavailable. This list uses the other available signals. Start Neo4j and import the graph to include relationships.')
+        st.subheader('Songs to try next')
+        if len(st.session_state.results) < st.session_state.requested_count:
+            st.info('There are fewer supported matches than requested. Try a different starting song to explore more of the catalog.')
+        for index, result in enumerate(st.session_state.results, 1):
+            st.markdown(f'### {index}.')
+            show_song(result['song'])
+            st.write(result['explanation'])
+            with st.expander('How this song was scored'):
+                st.json(result['signals'])
+            st.divider()
+        st.caption(f"Recommendations took {st.session_state.latency:.2f} seconds, excluding preview checks. Results stay here until you request a new list.")
+
+with tabs[1]:
+    st.write('Songs connect to artists, tags, genres, and listeners. A line shows a stored relationship, not proof that you will like a song.')
+    if st.button('Show connections', disabled=not seeds):
+        graph = None
+        try:
+            from music.graph import MusicGraph
+            graph = MusicGraph()
+            rows = graph.neighborhood(seeds[0])
+            network = Network(height='450px', width='100%', bgcolor='white', cdn_resources='in_line')
+            colors = {'Song': '#3b82f6', 'Artist': '#a855f7', 'Tag': '#eab308', 'Genre': '#16a34a', 'User': '#f97316'}
+            network.add_node('Song:'+seeds[0], label=catalog.song(seeds[0])['name'], color=colors['Song'])
+            for row in rows:
+                target = row['kind']+':'+row['target']
+                label = 'Listener '+row['target'][:6] if row['kind'] == 'User' else row['name']
+                network.add_node(target, label=label, title=html.escape(row['kind']+': '+label), color=colors.get(row['kind'], '#777777'))
+                network.add_edge('Song:'+seeds[0], target, title=row['relationship'])
+            components.html(network.generate_html(), height=470)
+            st.caption('Blue: songs · Purple: artists · Yellow: tags · Green: genres · Orange: listeners. Drag nodes or hover for details. At most 40 nodes are shown.')
+        except Exception:
+            st.info('Connections are not ready. Start Neo4j and run the graph import described in the README, then try again.')
+        finally:
+            if graph: graph.close()
+
+with tabs[2]:
+    report = ROOT / 'inspection.json'
+    if report.exists():
+        data = json.loads(report.read_text(encoding='utf-8'))
+        st.subheader('Measured source data')
+        st.write(f"Song rows: {data['songs']['rows']:,} · Listening records: {data['history']['rows']:,}")
+        st.json(data)
+    else:
+        st.info('Run the inspection command to measure the source files. No dataset counts are assumed.')
+    import pandas as pd
+    popular = pd.read_sql_query('SELECT s.name,s.artist,p.listeners,p.total_plays FROM popularity p JOIN songs s ON s.id=p.id ORDER BY p.total_plays DESC LIMIT 15', catalog.db)
+    if not popular.empty:
+        st.plotly_chart(px.bar(popular, x='name', y='total_plays', title='Most-played songs in training records', labels={'name':'Song','total_plays':'Total plays'}), use_container_width=True)
+        artists = pd.read_sql_query('SELECT s.artist,sum(p.total_plays) AS plays FROM popularity p JOIN songs s ON s.id=p.id GROUP BY s.artist ORDER BY plays DESC LIMIT 15', catalog.db)
+        st.plotly_chart(px.bar(artists, x='artist', y='plays', title='Most-played artists in training records'), use_container_width=True)
+    tags, genres = Counter(), Counter()
+    for song in catalog.songs():
+        tags.update(song['tags']); genres.update(song['genres'])
+    for label, counts in [('Tags', tags), ('Genres', genres)]:
+        if counts:
+            st.plotly_chart(px.bar(x=list(dict(counts.most_common(15))), y=list(dict(counts.most_common(15)).values()), labels={'x': label, 'y':'Songs'}, title=f'Most common {label.lower()}'), use_container_width=True)
+    st.caption('A tag is a listener label, such as “happy”; a genre is a separate field. Missing labels are omitted. Plays count repeated listening; records count user–song pairs.')
+    for name, x, y, title_text in [('activity','songs_per_user','users','Training songs per listener'), ('play_distribution','log2_plays','count','Play-count distribution (powers of two)')]:
+        if (ROOT / name).exists():
+            frame = pd.read_parquet(ROOT / name)
+            st.plotly_chart(px.bar(frame, x=x, y=y, title=title_text), use_container_width=True)
+    for name in ['processing', 'graph_import', 'evaluation', 'benchmark']:
+        path = ROOT / f'{name}.json'
+        if path.exists():
+            with st.expander(name.replace('_',' ').title()): st.json(json.loads(path.read_text(encoding='utf-8')))
+        else: st.caption(f'{name.replace("_", " ").capitalize()}: no measured output yet.')
+catalog.close()
