@@ -150,6 +150,9 @@ available shared features, with equal feature weights. Tag similarity is
 **Jaccard similarity**: shared tags divided by all distinct tags. Two songs with
 tags `{rock, happy}` and `{rock, live}` have tag similarity `1/3`.
 Audio contributes 80% and tags 20%; missing parts are removed and weights rescaled.
+The calculation uses a compact array of song features to evaluate distances in
+batches. This is an explicit arithmetic optimization, not a learned embedding.
+It keeps only per-song totals while combining seeds, not a complete song-pair table.
 
 **Shared listeners:** each user contributes only their 50 highest-count training
 songs, ties broken by track ID. Their contribution is `1/log2(activity + 2)`.
@@ -196,6 +199,19 @@ python -m music.cli compare
 python -m pytest -q
 ```
 
+For fresh graph-import timings at all four sizes, run the processing benchmark
+first. With an unpacked Neo4j 5.26 distribution and Java 17, run:
+
+```sh
+python scripts/benchmark_graphs.py --neo4j-home /path/to/neo4j --java-home /path/to/java17 --work-dir /path/to/scratch
+```
+
+This starts a separate local Neo4j process on port 7697 for each size, with a
+512 MB heap and 256 MB page cache. It measures fresh imports and ten full-hybrid
+requests, then stops only those temporary processes. The application's graph is
+untouched. Startup time is outside the graph-import timer. Temporary databases
+remain in the chosen scratch directory for inspection; do not commit them.
+
 The five comparisons are popularity, content, shared listeners, content plus
 listeners, and the full hybrid. Without `--with-graph`, the fifth result is
 explicitly not measured. Evaluation uses every observed training song as a seed.
@@ -210,6 +226,10 @@ It is not a judgment of musical quality.
 
 The benchmark uses nested 10%, 25%, 50%, and 100% hash-selected interaction subsets.
 The benchmark command also accepts `--portable-parquet` for this local writer.
+Each run reads and cleans the complete source before applying the subset filter,
+so these times include a shared CSV-reading cost. The full song metadata catalog
+stays available at every size. `--reuse-full artifacts` can reuse the recorded
+completed 100% run; the output labels that reuse instead of pretending to rerun it.
 It records coverage counts, processing and serving times, and recommendation
 latencies. Python memory after a run is not peak memory and excludes the JVM.
 Graph import time is written by the separate graph command; subset benchmarking

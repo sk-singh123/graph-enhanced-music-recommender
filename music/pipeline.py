@@ -67,6 +67,8 @@ def run(raw, output, fraction=1.0, partitions=8, cap=50, neighbors=200, portable
     counts = {'songs': songs.count(), 'raw_interactions': history.count(), 'valid_interactions_before_deduplication': valid.count(),
               'unmatched_pairs': unmatched.count(), 'matched_pairs': splits.count(),
               'users': splits.select('user_id').distinct().count(), 'training_pairs': train.count(),
+              'listening_tracks': splits.select('track_id').distinct().count(),
+              'training_tracks': train.select('track_id').distinct().count(),
               'validation_pairs': splits.filter("split='validation'").count(), 'test_pairs': splits.filter("split='test'").count()}
     def save(frame, name, partition=None):
         if portable:

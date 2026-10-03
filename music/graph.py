@@ -29,10 +29,10 @@ class MusicGraph:
     def related(self, seed):
         rows = self.query('''
             MATCH (s:Song {id:$seed})
-            CALL { WITH s MATCH (s)--(bridge)
+            CALL (s) { MATCH (s)--(bridge)
               WHERE bridge:Artist OR bridge:Tag OR bridge:Genre OR bridge:User
               RETURN bridge ORDER BY labels(bridge)[0], bridge.id LIMIT 30 }
-            CALL { WITH bridge MATCH (bridge)--(candidate:Song)
+            CALL (bridge) { MATCH (bridge)--(candidate:Song)
               RETURN candidate ORDER BY candidate.id LIMIT 50 }
             WITH candidate, count(DISTINCT bridge) AS paths
             WHERE candidate.id <> $seed

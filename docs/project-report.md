@@ -74,3 +74,34 @@ Consult `verification.md` and the measured files in `results/` before presenting
 any outcome. Unavailable infrastructure is recorded as unverified, not as a
 successful experiment. A single-laptop benchmark does not establish distributed
 scalability, and a rendered audio control does not establish successful playback.
+
+## Measured test comparison
+
+The completed test used the first 100 eligible user IDs in lexical order out of
+535,041 eligible users. Each user's training songs were seeds; one test song
+per user was held out. The configured weights remained unchanged after observing
+test results. This is a small convenience sample, not a statistical population estimate.
+
+| Method | Recall@10 | NDCG@10 | Catalog coverage | Diversity |
+|---|---:|---:|---:|---:|
+| Popularity | 0.06 | 0.0278 | 0.0513% | 0.3815 |
+| Content | 0.00 | 0.0000 | 0.5012% | 0.0851 |
+| Shared listeners | 0.30 | 0.1953 | 1.5449% | 0.3361 |
+| Content plus listeners | 0.14 | 0.1125 | 0.6235% | 0.0971 |
+| Full graph-enhanced hybrid | 0.15 | 0.1242 | 0.7202% | 0.1080 |
+
+Diversity here is the average content distance between recommended songs. A
+larger value means a list varies more in these features; it does not mean it is better.
+
+Adding graph evidence recovered one additional held-out song compared with the
+two-signal hybrid, but shared listeners alone recovered twice as many as the full
+hybrid. We therefore cannot claim that adding more signals always improves quality.
+The zero content-only recall also shows that similar audio and tags did not recover
+these particular held-out choices. It does not prove that the songs sound unrelated.
+
+Average recommendation time per evaluated user was about 0.66 seconds for content,
+0.03 seconds for listeners, 0.67 seconds for the two-signal hybrid, and 1.17 seconds
+for the full hybrid. These requests use all observed training seeds and cached
+metadata within the evaluation process; they are not identical to cold UI requests.
+The full UI separately returned ten recommendations for Love Story using the graph
+in 0.82 seconds and rendered its connections without an application exception.

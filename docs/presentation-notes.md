@@ -51,6 +51,11 @@ Only discuss an improvement when a completed comparison supports it. A graph can
 add useful relationships, but it can also repeat evidence already captured by
 shared listeners. Mention missing measurements explicitly.
 
+For the completed 100-user test, say: “Shared listeners recovered 30 of the hidden
+songs. The two-signal hybrid recovered 14, and adding the graph recovered 15.
+That is one extra hit over the two-signal hybrid, but it does not beat listeners
+alone. We would need a larger, representative evaluation before generalizing.”
+
 ## 7. Finish with practical limits
 
 Discuss candidate caps, missing metadata, expired previews, and the limits of a

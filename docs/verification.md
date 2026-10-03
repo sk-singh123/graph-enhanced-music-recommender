@@ -53,6 +53,20 @@ from the last logged safe checkpoint at 4,700,000 and merges the small overlap.
 `results/graph-recovery.json` records this recovery. A recovered import's timer
 covers only the recovery invocation; do not present it as total fresh-import time.
 
+Recovery completed with 8,641,219 training edges. The recovery invocation took
+256.77 seconds. A full graph audit counted 50,683 songs, 962,037 users, 8,317
+artists, 100 tags, and 15 genres. A sample of 1,000 test and 1,000 validation
+pairs contained no graph edges. This is a sampled leakage check in addition to
+the training-only import and fingerprint safeguards, not an exhaustive edge audit.
+The saved shared-listener table contains 5,175,633 bounded, directed neighbor pairs.
+
+The full 100-user test comparison completed for all five methods. Details are in
+`results/evaluation.json` and the project report. The weights were not retuned on
+these test results. Vectorized content calculations were checked against the scalar
+formula, including missing features and tags. A real-catalog interface test returned
+ten results with graph evidence enabled and opened the graph view without an exception;
+preview networking was disabled only in that UI test.
+
 Evaluation and subset benchmark results are reported only when their saved
 outputs exist. Graph-import timings at each subset size require separate fresh
 imports. A graph may duplicate shared-listener evidence; improvement must be

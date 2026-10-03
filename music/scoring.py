@@ -1,5 +1,4 @@
 """Explicit, reproducible similarities; no model fitting."""
-import heapq
 import math
 from music.data import FEATURES
 
@@ -34,29 +33,23 @@ def recommend(catalog, seeds, count=10, balance=.5, graph=None, method='hybrid')
     else:
         listening = [catalog.neighbors(seed) if method != 'content' else {} for seed in seeds]
         relationships = [graph.related(seed) if graph and method == 'hybrid' else {} for seed in seeds]
-        heaps = [[] for _ in seeds]
-        # One metadata pass, retaining 200 candidates per seed, never all song pairs.
-        for song in (catalog.songs() if method != 'listening' else []):
-            if song['track_id'] in seeds:
-                continue
-            for seed, heap in zip(seed_songs, heaps):
-                score = content(seed, song)
-                if score is not None and score > 0:
-                    item = (score, song['track_id'])
-                    if len(heap) < 200:
-                        heapq.heappush(heap, item)
-                    elif item > heap[0]:
-                        heapq.heapreplace(heap, item)
-        candidates = {key for heap in heaps for _, key in heap}
+        candidates, means = set(), None
+        if method != 'listening':
+            from music.content_index import ContentIndex
+            if not hasattr(catalog, 'content_index'):
+                catalog.content_index = ContentIndex(catalog.songs())
+            candidates, means = catalog.content_index.candidates_and_means(seed_songs)
         candidates.update(key for neighbors in listening for key in neighbors)
         candidates.update(key for neighbors in relationships for key in neighbors)
         scores = {}
         for key in candidates - set(seeds):
-            song = catalog.song(key)
-            if not song:
-                continue
-            present = [score for seed in seed_songs if (score := content(seed, song)) is not None]
-            scores[key] = {'content': sum(present)/len(present) if present else None,
+            similarity = None
+            if means is not None:
+                position = catalog.content_index.positions.get(key)
+                if position is None: continue
+                similarity = float(means[position])
+                if not math.isfinite(similarity): similarity = None
+            scores[key] = {'content': similarity,
                            'listening': sum(n.get(key, 0) for n in listening)/len(seeds) if any(listening) else None,
                            'graph': sum(n.get(key, 0) for n in relationships)/len(seeds) if any(relationships) else None}
         weights = {'content': .8*balance, 'listening': .8*(1-balance), 'graph': .2}

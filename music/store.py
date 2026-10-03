@@ -20,7 +20,10 @@ def training_fingerprint(root):
 
 def parquet_rows(path):
     import pyarrow.dataset as ds
-    for batch in ds.dataset(path, format='parquet', partitioning='hive').to_batches(batch_size=4096):
+    root = Path(path).resolve()
+    # Stable fragment order is required when an interrupted graph import resumes by offset.
+    files = [str(file) for file in sorted(root.rglob('*.parquet'))]
+    for batch in ds.dataset(files, format='parquet', partitioning='hive', partition_base_dir=str(root)).to_batches(batch_size=4096):
         yield from batch.to_pylist()
 
 

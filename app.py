@@ -32,8 +32,11 @@ def check_preview(url):
     return preview_available(url)
 
 
-def show_song(song):
-    st.write(f"**{song['name']}** by {song['artist']}")
+def show_song(song, position=None):
+    if position is None:
+        st.write(f"**{song['name']}** by {song['artist']}")
+    else:
+        st.subheader(f"{position}. {song['name']} by {song['artist']}")
     url = song.get('spotify_preview_url')
     if check_preview(url):
         st.audio(url, format='audio/mp3')
@@ -118,11 +121,13 @@ with tabs[0]:
         if len(st.session_state.results) < st.session_state.requested_count:
             st.info('There are fewer supported matches than requested. Try a different starting song to explore more of the catalog.')
         for index, result in enumerate(st.session_state.results, 1):
-            st.markdown(f'### {index}.')
-            show_song(result['song'])
+            show_song(result['song'], index)
             st.write(result['explanation'])
             with st.expander('How this song was scored'):
-                st.json(result['signals'])
+                names = {'content':'Sound and tags', 'listening':'Shared listeners', 'graph':'Graph relationships'}
+                st.table({'Evidence':[names.get(key,key) for key in result['signals']],
+                          'Score':[f'{score:.3f}' if score is not None else 'Unavailable' for score in result['signals'].values()]})
+                st.caption('Scores run from 0 to 1. A larger value means stronger evidence, not a probability that you will like the song.')
             st.divider()
         st.caption(f"Recommendations took {st.session_state.latency:.2f} seconds, excluding preview checks. Results stay here until you request a new list.")
 
@@ -141,7 +146,8 @@ with tabs[1]:
                 target = row['kind']+':'+row['target']
                 label = 'Listener '+row['target'][:6] if row['kind'] == 'User' else row['name']
                 network.add_node(target, label=label, title=html.escape(row['kind']+': '+label), color=colors.get(row['kind'], '#777777'))
-                network.add_edge('Song:'+seeds[0], target, title=row['relationship'])
+                relationship_names = {'LISTENED_TO':'Listened to', 'PERFORMED_BY':'Performed by', 'HAS_TAG':'Tagged as', 'HAS_GENRE':'Genre'}
+                network.add_edge('Song:'+seeds[0], target, title=relationship_names.get(row['relationship'], 'Connected to'))
             components.html(network.generate_html(), height=470)
             st.caption('Blue: songs · Purple: artists · Yellow: tags · Green: genres · Orange: listeners. Drag nodes or hover for details. At most 40 nodes are shown.')
         except Exception:
@@ -154,7 +160,8 @@ with tabs[2]:
     if report.exists():
         data = json.loads(report.read_text(encoding='utf-8'))
         st.subheader('Measured source data')
-        st.write(f"Song rows: {data['songs']['rows']:,} · Listening records: {data['history']['rows']:,}")
+        users = data['history']['unique_ids'].get('history:user_id',0)
+        st.write(f"Song rows: {data['songs']['rows']:,} · Listeners: {users:,} · Listening records: {data['history']['rows']:,}")
         st.json(data)
     else:
         st.info('Run the inspection command to measure the source files. No dataset counts are assumed.')

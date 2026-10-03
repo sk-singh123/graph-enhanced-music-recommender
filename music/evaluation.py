@@ -2,6 +2,7 @@
 import json
 import heapq
 import math
+import logging
 import time
 from pathlib import Path
 from music.scoring import recommend, content
@@ -44,7 +45,7 @@ def evaluate(root, max_users=100, split='test', graph=None):
     totals = {method: {'recall_at_10': 0, 'ndcg_at_10': 0, 'seconds': 0, 'returned': 0, 'diversity': 0, 'diversity_users': 0} for method in methods}
     coverage = {method: set() for method in methods}
     try:
-        for user in users:
+        for user_number, user in enumerate(users,1):
             seeds = sorted(observed[user])
             expected = targets[user]
             assert not set(seeds) & expected
@@ -61,6 +62,8 @@ def evaluate(root, max_users=100, split='test', graph=None):
                 if similarities:
                     total['diversity'] += sum(1-s for s in similarities)/len(similarities)
                     total['diversity_users'] += 1
+            if user_number % 10 == 0:
+                logging.info('Evaluated %s of %s users on %s',user_number,len(users),split)
         songs = catalog.db.execute('SELECT count(*) FROM songs').fetchone()[0]
         for method, total in totals.items():
             for key in ('recall_at_10', 'ndcg_at_10', 'seconds', 'returned'): total[key] /= max(1, len(users))
