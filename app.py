@@ -174,7 +174,13 @@ with tabs[2]:
     for name, x, y, title_text in [('activity','songs_per_user','users','Training songs per listener'), ('play_distribution','log2_plays','count','Play-count distribution (powers of two)')]:
         if (ROOT / name).exists():
             frame = pd.read_parquet(ROOT / name)
-            st.plotly_chart(px.bar(frame, x=x, y=y, title=title_text), use_container_width=True)
+            if name == 'play_distribution':
+                frame = frame.sort_values('log2_plays')
+                frame['Play range'] = frame.log2_plays.map(lambda exponent: f'{2**int(exponent):,} to under {2**(int(exponent)+1):,}')
+                x = 'Play range'
+                title_text = 'How often a listener played a song'
+            st.plotly_chart(px.bar(frame, x=x, y=y, title=title_text,
+                labels={'count':'User–song records', 'users':'Listeners', 'songs_per_user':'Different songs per listener'}), use_container_width=True)
     for name in ['processing', 'graph_import', 'evaluation', 'benchmark']:
         path = ROOT / f'{name}.json'
         if path.exists():

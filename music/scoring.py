@@ -68,14 +68,20 @@ def recommend(catalog, seeds, count=10, balance=.5, graph=None, method='hybrid')
             weights['content'] = max(weights.get('content', 0), .8)
     ranked = [(blend(signals, weights), key, signals) for key, signals in scores.items() if key not in seeds]
     results = []
+    seen_spotify = {song['spotify_id'] for song in seed_songs if song.get('spotify_id')}
     for score, key, signals in sorted(ranked, key=lambda row: (-row[0], row[1])):
         if score <= 0:
             continue
+        song = catalog.song(key)
+        spotify_id = song.get('spotify_id')
+        if spotify_id and spotify_id in seen_spotify:
+            continue
+        if spotify_id: seen_spotify.add(spotify_id)
         evidence = []
         for signal, explanation in [('content', 'similar audio features or tags'), ('listening', 'shared listeners in the training records'),
                                     ('graph', 'nearby artist, tag, genre, or listener relationships'), ('popularity', 'many training listeners')]:
             if signals.get(signal, 0) and weights.get(signal, 0): evidence.append(explanation)
-        results.append({'song': catalog.song(key), 'score': score, 'signals': signals,
+        results.append({'song': song, 'score': score, 'signals': signals,
                         'explanation': 'Suggested because of ' + ', '.join(evidence) + '.'})
         if len(results) >= count: break
     return results

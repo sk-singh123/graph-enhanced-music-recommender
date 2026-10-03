@@ -1,0 +1,59 @@
+# Verification record
+
+This file separates completed checks from experiments still awaiting results.
+It must be read with the JSON files in `results/`; no quality score is implied by
+the presence of a working interface.
+
+## Completed on the actual dataset
+
+- Spark inspected both full CSV files: 50,683 songs, 962,037 users, and 9,711,301
+  listening records. `results/inspection.json` includes all columns, missing
+  values, exact duplicate counts, and identifier coverage.
+- Full Spark processing completed in 950.49 seconds with two local workers,
+  a 2 GB driver, eight shuffle partitions, and the Windows streaming Parquet
+  writer. There were 8,641,219 training pairs and 535,041 pairs in each held-out
+  partition. No invalid counts or unmatched pairs were found in this source.
+- Three content-only requests returned ten unique recommendations each in
+  0.79–2.14 seconds. The corresponding preview URLs accepted audio-header checks.
+  Audio was not saved, and audible playback was not verified.
+- On the first 100,000 input records, pandas and Spark returned equal aggregated
+  tables. pandas took 0.157 seconds; Spark took 34.234 seconds including startup.
+  These are single-machine measurements, not a claim that Spark is faster.
+- The serving catalog was rebuilt from full Spark outputs, replacing the
+  content-only startup catalog.
+
+## Tests and deployment checks
+
+The regular suite passed 12 tests. Spark and Neo4j integration tests are opt-in
+and appear as skips in that regular run; both have separately passed against
+local runtimes. Checks cover identifiers, missing features, score fallbacks,
+multi-song averaging, seed and recording exclusion, evaluation metrics, preview
+validation, empty interface states, candidate caps, and split separation.
+
+The initial Spark fixture failed because a native Windows Python worker exited.
+The fixture now uses the same JVM SQL path as the pipeline and passes. An initial
+empty-Parquet write exposed a Python 3.12 dependency issue; that path was fixed,
+and the later full processing run completed. A later pytest attempt could not
+access an old temporary folder; using a fresh workspace test directory passed.
+
+Compose configuration validation passed. The Docker engine is not running in
+this environment, so image build and Compose startup have not been verified.
+Local verification used Python 3.12.14, Java 17, Spark 3.5.4, and Neo4j 5.26.0.
+`requirements-lock.txt` records the installed Python package versions.
+
+## Interpretation limits
+
+The full processing time overlaps source inspection and part of a graph import,
+so it is an observed run time under contention, not an isolated speed benchmark.
+The source inspection itself took 110.07 seconds. Memory values recorded by the
+Python process exclude the JVM and are not peak whole-system memory.
+
+Graph import was interrupted after 4,723,000 committed edges. Recovery starts
+from the last logged safe checkpoint at 4,700,000 and merges the small overlap.
+`results/graph-recovery.json` records this recovery. A recovered import's timer
+covers only the recovery invocation; do not present it as total fresh-import time.
+
+Evaluation and subset benchmark results are reported only when their saved
+outputs exist. Graph-import timings at each subset size require separate fresh
+imports. A graph may duplicate shared-listener evidence; improvement must be
+shown in an actual held-out comparison.

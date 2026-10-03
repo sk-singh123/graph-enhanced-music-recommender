@@ -38,3 +38,10 @@ def test_content_baseline_does_not_query_listener_or_graph_candidates():
     class ForbiddenGraph:
         related = forbidden
     assert recommend(catalog, ['a'], method='content', graph=ForbiddenGraph())
+
+
+def test_same_spotify_recording_is_not_repeated_under_another_original_id():
+    catalog = TinyCatalog()
+    catalog.items['a']['spotify_id'] = 'same-recording'
+    catalog.items['b']['spotify_id'] = 'same-recording'
+    assert [r['song']['track_id'] for r in recommend(catalog, ['a'])] == ['c']

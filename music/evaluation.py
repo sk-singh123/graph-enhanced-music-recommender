@@ -1,7 +1,7 @@
 """Held-out evaluation with no interaction-derived test evidence in ranking."""
 import json
+import heapq
 import math
-import sqlite3
 import time
 from pathlib import Path
 from music.scoring import recommend, content
@@ -22,25 +22,31 @@ def evaluate(root, max_users=100, split='test', graph=None):
     if graph:
         if not graph.matches_training(training_fingerprint(root)):
             raise ValueError('Graph does not match this evaluation directory. Import its training partition first.')
-    database = sqlite3.connect(root / 'evaluation_work.sqlite')
-    database.executescript('DROP TABLE IF EXISTS interactions; CREATE TABLE interactions(user_id TEXT,track_id TEXT,split TEXT,PRIMARY KEY(user_id,track_id));')
-    with database:
-        database.executemany('INSERT INTO interactions VALUES (:user_id,:track_id,:split)', parquet_rows(root / 'interactions'))
-    database.execute('CREATE INDEX IF NOT EXISTS split_users ON interactions(split,user_id)')
-    eligible = database.execute('SELECT count(DISTINCT user_id) FROM interactions WHERE split=?', (split,)).fetchone()[0]
-    users = [r[0] for r in database.execute('SELECT DISTINCT user_id FROM interactions WHERE split=? ORDER BY user_id LIMIT ?', (split, max_users))]
+    if max_users < 1: raise ValueError('Choose at least one evaluation user.')
+    import pyarrow.dataset as ds
+    held_out = ds.dataset(root / 'interactions' / f'split={split}', format='parquet')
+    # The splitter writes exactly one held-out song per eligible user per split.
+    # Keep only the requested users; filter their training rows in Arrow batches.
+    eligible = held_out.count_rows()
+    selected = heapq.nsmallest(max_users, parquet_rows(root / 'interactions' / f'split={split}'), key=lambda row: row['user_id'])
+    targets = {row['user_id']: {row['track_id']} for row in selected}
+    users = sorted(targets)
+    observed = {user: [] for user in users}
+    training = ds.dataset(root / 'interactions' / 'split=train', format='parquet')
+    for batch in training.to_batches(columns=['user_id','track_id'], filter=ds.field('user_id').isin(users), batch_size=4096):
+        for row in batch.to_pylist(): observed[row['user_id']].append(row['track_id'])
     methods = ['popularity', 'content', 'listening', 'content_listening'] + (['hybrid'] if graph else [])
     catalog = Catalog(root / 'catalog.sqlite')
     fingerprint = catalog.db.execute("SELECT value FROM metadata WHERE key='training_fingerprint'").fetchone()
     if not fingerprint or fingerprint[0] != training_fingerprint(root):
-        catalog.close(); database.close()
+        catalog.close()
         raise ValueError('The serving catalog is from another training run. Rebuild it before evaluation.')
     totals = {method: {'recall_at_10': 0, 'ndcg_at_10': 0, 'seconds': 0, 'returned': 0, 'diversity': 0, 'diversity_users': 0} for method in methods}
     coverage = {method: set() for method in methods}
     try:
         for user in users:
-            seeds = [r[0] for r in database.execute("SELECT track_id FROM interactions WHERE user_id=? AND split='train' ORDER BY track_id", (user,))]
-            expected = {r[0] for r in database.execute('SELECT track_id FROM interactions WHERE user_id=? AND split=?', (user, split))}
+            seeds = sorted(observed[user])
+            expected = targets[user]
             assert not set(seeds) & expected
             for method in methods:
                 started = time.perf_counter()
@@ -65,4 +71,4 @@ def evaluate(root, max_users=100, split='test', graph=None):
         (root / 'evaluation.json').write_text(json.dumps(result, indent=2), encoding='utf-8')
         return result
     finally:
-        catalog.close(); database.close()
+        catalog.close()

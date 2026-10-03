@@ -26,6 +26,12 @@ Keep those source files unchanged. Do not extract the optional audio examples.
 The application uses remote preview links and does not save audio.
 The dataset's name is not a measurement of its size; inspection reports actual counts.
 
+The full source inspection on 3 October 2026 measured 50,683 distinct original
+song IDs, 50,674 distinct Spotify IDs, 962,037 users, and 9,711,301 listening
+records. All 30,459 distinct listening-history tracks have metadata. Neither
+file has exact duplicate rows. Tags are missing for 1,127 songs; genres for
+28,335. See `results/inspection.json` for columns and complete counts.
+
 ## Reproducible startup with Docker
 
 Install Docker with Compose and start its engine. Allow several GB of free disk
@@ -56,6 +62,11 @@ docker compose --profile tools run --rm pipeline graph --replace-graph
 
 Use a dedicated Neo4j database. That switch removes nodes labelled `MusicProject`.
 It should not be used against somebody else's project graph.
+
+If an import is interrupted, run `python -m music.cli graph --resume-graph`.
+It checks the training-file fingerprint and continues from its last committed
+batch. The app will not use a graph marked as still importing. Import timings
+identify the measured invocation and do not hide time spent before interruption.
 
 ## Run Python locally
 
@@ -94,10 +105,11 @@ later to replace it with the full serving database.
 
 ## What happens to the data?
 
-1. **Inspection** reads CSV records and uses a disk-backed index to count rows,
+1. **Inspection** uses Spark to count source rows,
    unique identifiers, missing fields, duplicates, and identifier coverage.
    For example, it checks whether a track in the listening file exists in the
    song file before claiming that the two can be joined.
+   `inspect-local` offers a slower disk-backed SQLite alternative without Java.
 2. **Spark and Spark SQL** distribute table operations across local worker tasks.
    They clean IDs, join the two files, split listening records, count listeners,
    and generate bounded song pairs. Spark is not used to train a model.
@@ -163,8 +175,9 @@ The slider changes evidence weights; it is not a diversity control.
 For multiple seeds, take the union of candidates. Content is averaged over
 available seed comparisons. Listening and graph scores are averaged over all
 seeds, with zero for a seed that did not produce that candidate. Remove every
-seed, keep one result per original track ID, and break final ties by track ID.
-Different original IDs may still describe different versions of the same title.
+seed, keep one result per original track ID, and suppress repeated Spotify
+recordings (including aliases of seeds). Break final ties by original track ID.
+Different recordings may still share the same title.
 
 ## Evaluation and measurements
 

@@ -1,6 +1,7 @@
 """Neo4j stores relationships; traversal caps keep requests small."""
 import itertools
 import json
+import logging
 import os
 import time
 from pathlib import Path
@@ -18,8 +19,8 @@ class MusicGraph:
         self.driver.close()
 
     def matches_training(self, fingerprint):
-        records = self.query('MATCH (m:Import {id:"current"}) RETURN m.fingerprint AS fingerprint')
-        return bool(records) and records[0]['fingerprint'] == fingerprint
+        records = self.query('MATCH (m:Import {id:"current"}) RETURN m.fingerprint AS fingerprint, m.status AS status')
+        return bool(records) and records[0]['fingerprint'] == fingerprint and records[0]['status'] == 'complete'
 
     def query(self, text, **parameters):
         with self.driver.session() as session:
@@ -47,7 +48,7 @@ class MusicGraph:
                    type(r) AS relationship ORDER BY kind, target LIMIT 39''', seed=seed)
 
 
-def import_graph(parquet, replace=False):
+def import_graph(parquet, replace=False, resume=False):
     root = Path(parquet)
     graph = MusicGraph()
     started = time.perf_counter()
@@ -57,8 +58,12 @@ def import_graph(parquet, replace=False):
             while graph.query('MATCH (n:MusicProject) WITH n LIMIT 5000 DETACH DELETE n RETURN count(*) AS n')[0]['n']:
                 pass
         existing = graph.query('MATCH (n:MusicProject) RETURN count(n) AS n')[0]['n']
-        if existing:
+        fingerprint = training_fingerprint(root)
+        prior = graph.query('MATCH (m:Import {id:"current"}) RETURN m.fingerprint AS fingerprint, m.imported_pairs AS imported_pairs')
+        if existing and not (resume and prior and prior[0]['fingerprint'] == fingerprint):
             raise ValueError('This graph already contains an import. Use a separate database or --replace-graph to replace project nodes.')
+        completed = (prior[0].get('imported_pairs') or 0) if resume and prior else 0
+        graph.query('MERGE (m:Import:MusicProject {id:"current"}) SET m.source=$source, m.fingerprint=$fingerprint, m.status="importing", m.imported_pairs=$completed', source=str(root.resolve()), fingerprint=fingerprint, completed=completed)
         for label in ('Song', 'User', 'Artist', 'Tag', 'Genre'):
             graph.query(f'CREATE CONSTRAINT {label.lower()}_id IF NOT EXISTS FOR (n:{label}) REQUIRE n.id IS UNIQUE')
         def batches(rows):
@@ -74,12 +79,18 @@ def import_graph(parquet, replace=False):
                 FOREACH (genre IN row.genres | MERGE (g:Genre:MusicProject {id:genre}) SET g.name=genre MERGE (s)-[:HAS_GENRE]->(g))
             ''', rows=rows)
         # Read only the training partition, never held-out edges.
-        for rows in batches(parquet_rows(root / 'interactions' / 'split=train')):
+        imported_pairs = completed
+        for rows in batches(itertools.islice(parquet_rows(root / 'interactions' / 'split=train'), completed, None)):
             graph.query('''UNWIND $rows AS row MATCH (s:Song {id:row.track_id})
                 MERGE (u:User:MusicProject {id:row.user_id})
-                MERGE (u)-[r:LISTENED_TO]->(s) SET r.plays=row.playcount''', rows=rows)
-        result = {'seconds': time.perf_counter()-started, 'source': str(root.resolve()), 'interaction_split': 'train'}
-        graph.query('MERGE (m:Import:MusicProject {id:"current"}) SET m.source=$source, m.fingerprint=$fingerprint', source=result['source'], fingerprint=training_fingerprint(root))
+                MERGE (u)-[r:LISTENED_TO]->(s) SET r.plays=row.playcount
+                WITH count(*) AS imported MATCH (m:Import {id:"current"})
+                SET m.imported_pairs=$completed''', rows=rows, completed=imported_pairs+len(rows))
+            imported_pairs += len(rows)
+            if imported_pairs % 100000 == 0:
+                logging.info('Imported %s training user-song pairs', imported_pairs)
+        result = {'seconds': time.perf_counter()-started, 'source': str(root.resolve()), 'interaction_split': 'train', 'imported_pairs': imported_pairs, 'resumed_from_pairs': completed, 'timing_scope':'This import invocation, including repeated metadata checks; excludes earlier interrupted work'}
+        graph.query('MATCH (m:Import {id:"current"}) SET m.status="complete"')
         (root / 'graph_import.json').write_text(json.dumps(result, indent=2), encoding='utf-8')
         return result
     finally:

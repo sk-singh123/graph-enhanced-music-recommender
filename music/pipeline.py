@@ -121,7 +121,8 @@ def run(raw, output, fraction=1.0, partitions=8, cap=50, neighbors=200, portable
     save(distribution, 'play_distribution')
     counts.update({'seconds': time.perf_counter()-started, 'fraction': fraction, 'partitions': partitions,
                    'history_cap': cap, 'neighbors_per_song': neighbors, 'spark_version': spark.version,
-                   'master': spark.sparkContext.master, 'portable_parquet': portable})
+                   'master': spark.sparkContext.master, 'portable_parquet': portable,
+                   'driver_memory': spark.sparkContext.getConf().get('spark.driver.memory','1g')})
     (output / 'processing.json').write_text(json.dumps(counts, indent=2), encoding='utf-8')
     spark.stop()
     return counts

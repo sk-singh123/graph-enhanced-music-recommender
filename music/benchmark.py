@@ -10,7 +10,7 @@ from music.store import build, Catalog
 from music.scoring import recommend
 
 
-def benchmark(raw, output, portable=False):
+def benchmark(raw, output, portable=False, reuse_full=None):
     output = Path(output)
     output.mkdir(parents=True, exist_ok=True)
     results = {'hardware': {'platform': platform.platform(), 'logical_cpus': os.cpu_count(),
@@ -18,7 +18,14 @@ def benchmark(raw, output, portable=False):
                'sampling': 'Nested xxhash64(user_id,track_id,17) buckets of deduplicated pairs', 'runs': []}
     for fraction in [.1, .25, .5, 1.0]:
         root = output / f'subset-{int(fraction*100)}'
-        measurement = run(raw, root, fraction, portable=portable)
+        if fraction == 1 and reuse_full:
+            root = Path(reuse_full)
+            measurement = json.loads((root / 'processing.json').read_text())
+            if measurement['fraction'] != 1 or measurement['portable_parquet'] != portable:
+                raise ValueError('The reusable full run has different processing settings.')
+            measurement['reused_completed_run'] = True
+        else:
+            measurement = run(raw, root, fraction, portable=portable)
         started = time.perf_counter()
         build(root, root / 'catalog.sqlite')
         measurement['serving_build_seconds'] = time.perf_counter()-started
@@ -31,6 +38,10 @@ def benchmark(raw, output, portable=False):
         measurement['recommendation_seconds'] = latencies
         measurement['graph_import_seconds'] = None
         measurement['graph_status'] = 'Not run; import each subset into a separate graph to measure it.'
+        if (root / 'graph_import.json').exists():
+            graph_measurement = json.loads((root / 'graph_import.json').read_text())
+            measurement['graph_import_seconds'] = graph_measurement['seconds']
+            measurement['graph_status'] = graph_measurement.get('timing_scope','Measured import invocation')
         measurement['python_rss_after_run_bytes'] = psutil.Process().memory_info().rss
         results['runs'].append(measurement)
         (output / 'benchmark.json').write_text(json.dumps(results, indent=2), encoding='utf-8')

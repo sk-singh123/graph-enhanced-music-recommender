@@ -29,7 +29,7 @@ def metadata_catalog(raw, root):
 
 def main():
     parser = argparse.ArgumentParser(description='Prepare and measure the music recommender.')
-    parser.add_argument('command', choices=['inspect','process','catalog','metadata-catalog','graph','evaluate','benchmark','compare'])
+    parser.add_argument('command', choices=['inspect','inspect-local','process','catalog','metadata-catalog','graph','evaluate','benchmark','compare'])
     parser.add_argument('--raw', default='data/raw')
     parser.add_argument('--output', default='artifacts')
     parser.add_argument('--fraction', type=float, default=1)
@@ -37,11 +37,16 @@ def main():
     parser.add_argument('--split', choices=['validation','test'], default='test')
     parser.add_argument('--with-graph', action='store_true')
     parser.add_argument('--replace-graph', action='store_true')
+    parser.add_argument('--resume-graph', action='store_true')
+    parser.add_argument('--reuse-full', help='Use measurements and tables from this completed 100% run during benchmarking')
     parser.add_argument('--portable-parquet', action='store_true', help='Stream Spark output through local Arrow batches when Windows Hadoop cannot write files')
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO)
     root = Path(args.output); root.mkdir(parents=True, exist_ok=True)
     if args.command == 'inspect':
+        from music.inspection import inspect_spark
+        result = inspect_spark(args.raw, root)
+    elif args.command == 'inspect-local':
         from music.data import inspect
         result = inspect(args.raw, root)
     elif args.command == 'process':
@@ -54,7 +59,7 @@ def main():
     elif args.command == 'metadata-catalog': result = metadata_catalog(args.raw, root)
     elif args.command == 'graph':
         from music.graph import import_graph
-        result = import_graph(root, args.replace_graph)
+        result = import_graph(root, args.replace_graph, args.resume_graph)
     elif args.command == 'evaluate':
         from music.evaluation import evaluate
         graph = None
@@ -67,7 +72,7 @@ def main():
             if graph: graph.close()
     elif args.command == 'benchmark':
         from music.benchmark import benchmark
-        result = benchmark(args.raw, root, args.portable_parquet)
+        result = benchmark(args.raw, root, args.portable_parquet, args.reuse_full)
     else:
         from music.benchmark import compare_aggregation
         result = compare_aggregation(args.raw, root / 'comparison.json')
