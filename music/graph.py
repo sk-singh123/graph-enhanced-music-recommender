@@ -6,7 +6,7 @@ import time
 from pathlib import Path
 from neo4j import GraphDatabase, Query
 from music.data import clean_song
-from music.store import parquet_rows
+from music.store import parquet_rows, training_fingerprint
 
 
 class MusicGraph:
@@ -17,6 +17,10 @@ class MusicGraph:
     def close(self):
         self.driver.close()
 
+    def matches_training(self, fingerprint):
+        records = self.query('MATCH (m:Import {id:"current"}) RETURN m.fingerprint AS fingerprint')
+        return bool(records) and records[0]['fingerprint'] == fingerprint
+
     def query(self, text, **parameters):
         with self.driver.session() as session:
             return [r.data() for r in session.run(Query(text, timeout=15), **parameters)]
@@ -26,9 +30,9 @@ class MusicGraph:
             MATCH (s:Song {id:$seed})
             CALL { WITH s MATCH (s)--(bridge)
               WHERE bridge:Artist OR bridge:Tag OR bridge:Genre OR bridge:User
-              RETURN bridge LIMIT 30 }
+              RETURN bridge ORDER BY labels(bridge)[0], bridge.id LIMIT 30 }
             CALL { WITH bridge MATCH (bridge)--(candidate:Song)
-              RETURN candidate LIMIT 50 }
+              RETURN candidate ORDER BY candidate.id LIMIT 50 }
             WITH candidate, count(DISTINCT bridge) AS paths
             WHERE candidate.id <> $seed
             RETURN candidate.id AS id, paths ORDER BY paths DESC, id LIMIT 200
@@ -38,7 +42,7 @@ class MusicGraph:
     def neighborhood(self, seed):
         return self.query('''MATCH (s:Song {id:$seed})-[r]-(n)
             RETURN s.id AS source, n.id AS target, coalesce(n.name,n.id) AS name,
-                   labels(n)[0] AS kind, type(r) AS relationship LIMIT 39''', seed=seed)
+                   labels(n)[0] AS kind, type(r) AS relationship ORDER BY kind, target LIMIT 39''', seed=seed)
 
 
 def import_graph(parquet, replace=False):
@@ -73,7 +77,7 @@ def import_graph(parquet, replace=False):
                 MERGE (u:User:MusicProject {id:row.user_id})
                 MERGE (u)-[r:LISTENED_TO]->(s) SET r.plays=row.playcount''', rows=rows)
         result = {'seconds': time.perf_counter()-started, 'source': str(root.resolve()), 'interaction_split': 'train'}
-        graph.query('MERGE (m:Import:MusicProject {id:"current"}) SET m.source=$source', source=result['source'])
+        graph.query('MERGE (m:Import:MusicProject {id:"current"}) SET m.source=$source, m.fingerprint=$fingerprint', source=result['source'], fingerprint=training_fingerprint(root))
         (root / 'graph_import.json').write_text(json.dumps(result, indent=2), encoding='utf-8')
         return result
     finally:

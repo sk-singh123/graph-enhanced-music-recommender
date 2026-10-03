@@ -1,8 +1,21 @@
 """A small, indexed serving database; stream Parquet batches when building it."""
 import json
+import hashlib
 import sqlite3
 from pathlib import Path
 from music.data import clean_song
+
+
+def training_fingerprint(root):
+    digest = hashlib.sha256()
+    files = sorted((Path(root) / 'interactions' / 'split=train').glob('*.parquet'))
+    if not files:
+        raise FileNotFoundError('Training Parquet files are missing. Run the processing step first.')
+    for path in files:
+        digest.update(path.name.encode())
+        with path.open('rb') as stream:
+            while chunk := stream.read(1024*1024): digest.update(chunk)
+    return digest.hexdigest()
 
 
 def parquet_rows(path):
@@ -18,8 +31,10 @@ def build(parquet, destination):
     db = sqlite3.connect(temporary)
     db.executescript('CREATE TABLE songs(id TEXT PRIMARY KEY,name TEXT,artist TEXT,body TEXT);'
                     'CREATE TABLE neighbors(source TEXT,target TEXT,score REAL,PRIMARY KEY(source,target));'
-                    'CREATE TABLE popularity(id TEXT PRIMARY KEY,listeners INTEGER,total_plays REAL);')
+                    'CREATE TABLE popularity(id TEXT PRIMARY KEY,listeners INTEGER,total_plays REAL);'
+                    'CREATE TABLE metadata(key TEXT PRIMARY KEY,value TEXT);')
     with db:
+        db.execute('INSERT INTO metadata VALUES (?,?)', ('training_fingerprint', training_fingerprint(parquet)))
         for row in parquet_rows(parquet / 'songs'):
             song = clean_song(row)
             db.execute('INSERT INTO songs VALUES (?,?,?,?)', (song['track_id'], song['name'], song['artist'], json.dumps(song)))
@@ -27,6 +42,7 @@ def build(parquet, destination):
         db.executemany('INSERT INTO popularity VALUES (:track_id,:listeners,:total_plays)', parquet_rows(parquet / 'popularity'))
     db.close()
     temporary.replace(destination)
+    (parquet / 'catalog_mode.json').write_text(json.dumps({'mode':'content_and_listening', 'graph':'Available after matching graph import'}))
 
 
 class Catalog:

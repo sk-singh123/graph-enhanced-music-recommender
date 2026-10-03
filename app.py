@@ -78,6 +78,9 @@ with tabs[0]:
                 from music.graph import MusicGraph
                 graph = MusicGraph()
                 graph.driver.verify_connectivity()
+                fingerprint = catalog.db.execute("SELECT value FROM metadata WHERE key='training_fingerprint'").fetchone()
+                if not fingerprint or not graph.matches_training(fingerprint[0]):
+                    raise ValueError('The graph import does not match the current catalog.')
         except Exception:
             if graph: graph.close()
             graph = None
@@ -173,4 +176,15 @@ with tabs[2]:
         if path.exists():
             with st.expander(name.replace('_',' ').title()): st.json(json.loads(path.read_text(encoding='utf-8')))
         else: st.caption(f'{name.replace("_", " ").capitalize()}: no measured output yet.')
+    if (ROOT / 'evaluation.json').exists():
+        measured = json.loads((ROOT / 'evaluation.json').read_text())
+        if measured.get('evaluated_users', 0):
+            comparison = pd.DataFrame.from_dict(measured['methods'], orient='index').reset_index(names='Method')
+            st.plotly_chart(px.bar(comparison, x='Method', y=['recall_at_10','ndcg_at_10'], barmode='group', title='Held-out recommendation quality'), use_container_width=True)
+            st.caption(f"Measured on {measured['evaluated_users']} eligible users. Missing methods were not evaluated.")
+    if (ROOT / 'benchmark.json').exists():
+        measured = json.loads((ROOT / 'benchmark.json').read_text())
+        if measured.get('runs'):
+            timing = pd.DataFrame(measured['runs'])
+            st.plotly_chart(px.line(timing, x='fraction', y='seconds', markers=True, labels={'fraction':'Share of interactions','seconds':'Processing seconds'}, title='Measured local processing time'), use_container_width=True)
 catalog.close()

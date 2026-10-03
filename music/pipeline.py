@@ -35,7 +35,7 @@ def related_pairs(training, cap=50, neighbors=200):
     return both.withColumn('rank', F.row_number().over(rank)).filter(F.col('rank') <= neighbors).drop('rank')
 
 
-def run(raw, output, fraction=1.0, partitions=8, cap=50, neighbors=200):
+def run(raw, output, fraction=1.0, partitions=8, cap=50, neighbors=200, portable=False):
     started = time.perf_counter()
     raw, output = Path(raw), Path(output)
     output.mkdir(parents=True, exist_ok=True)
@@ -69,6 +69,42 @@ def run(raw, output, fraction=1.0, partitions=8, cap=50, neighbors=200):
               'users': splits.select('user_id').distinct().count(), 'training_pairs': train.count(),
               'validation_pairs': splits.filter("split='validation'").count(), 'test_pairs': splits.filter("split='test'").count()}
     def save(frame, name, partition=None):
+        if portable:
+            # Native Windows Hadoop may lack filesystem helpers. Stream, never collect,
+            # completed Spark rows to bounded Arrow batches for the local file writer.
+            import pyarrow as pa
+            import pyarrow.parquet as pq
+            import shutil
+            target = output / name
+            if target.exists():
+                if target.resolve().parent != output.resolve():
+                    raise ValueError('Output must stay inside the artifact directory')
+                shutil.rmtree(target)
+            target.mkdir(parents=True)
+            groups = [(None, frame)] if not partition else [(value, frame.filter(F.col(partition) == value).drop(partition)) for value in ['train','validation','test']]
+            for value, subset in groups:
+                folder = target if value is None else target / f'{partition}={value}'
+                folder.mkdir(exist_ok=True)
+                writer, batch = None, []
+                try:
+                    for row in subset.toLocalIterator():
+                        batch.append(row.asDict())
+                        if len(batch) >= 10000:
+                            table = pa.Table.from_pylist(batch)
+                            if writer is None: writer = pq.ParquetWriter(folder / 'part-00000.parquet', table.schema)
+                            writer.write_table(table); batch = []
+                    if batch:
+                        table = pa.Table.from_pylist(batch)
+                        if writer is None: writer = pq.ParquetWriter(folder / 'part-00000.parquet', table.schema)
+                        writer.write_table(table)
+                    elif writer is None:
+                        # Preserve empty table schemas for downstream readers.
+                        import pandas as pd
+                        table = pa.Table.from_pandas(subset.limit(0).toPandas(), preserve_index=False)
+                        pq.write_table(table, folder / 'part-00000.parquet')
+                finally:
+                    if writer: writer.close()
+            return
         writer = frame.repartition(partitions).write.mode('overwrite')
         if partition:
             writer = writer.partitionBy(partition)
@@ -84,7 +120,7 @@ def run(raw, output, fraction=1.0, partitions=8, cap=50, neighbors=200):
     save(distribution, 'play_distribution')
     counts.update({'seconds': time.perf_counter()-started, 'fraction': fraction, 'partitions': partitions,
                    'history_cap': cap, 'neighbors_per_song': neighbors, 'spark_version': spark.version,
-                   'master': spark.sparkContext.master})
+                   'master': spark.sparkContext.master, 'portable_parquet': portable})
     (output / 'processing.json').write_text(json.dumps(counts, indent=2), encoding='utf-8')
     spark.stop()
     return counts
