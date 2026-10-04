@@ -1,4 +1,4 @@
-"""A small, indexed serving database; stream Parquet batches when building it."""
+"""An indexed serving database; stream Parquet batches when building it."""
 import json
 import hashlib
 import sqlite3

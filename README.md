@@ -75,7 +75,7 @@ native Windows also needs compatible Hadoop filesystem support. Create a virtual
 environment, then run these commands from this project directory:
 
 ```sh
-python -m pip install -r requirements.txt
+python -m pip install -r requirements-lock.txt
 python -m music.cli inspect
 python -m music.cli process
 python -m music.cli catalog
@@ -254,6 +254,7 @@ HDFS is not included: local files are sufficient for this single-machine project
 - **Not enough disk space:** move raw files and artifacts to a larger local drive
   and use `--raw` and `--output`. Preserve the source CSV files.
 
-Dependencies are pinned in `requirements.txt`. Source attribution is in
+Direct dependencies are pinned in `requirements.txt`; `requirements-lock.txt`
+also pins the transitive packages used during verification. Source attribution is in
 [ATTRIBUTION.md](ATTRIBUTION.md). Datasets, generated tables, credentials, and audio
 are excluded from Git. Nothing is pushed by the project commands.

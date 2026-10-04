@@ -1,6 +1,6 @@
 # Verification record
 
-This file separates completed checks from experiments still awaiting results.
+This file records completed checks and the limits of the local verification.
 It must be read with the JSON files in `results/`; no quality score is implied by
 the presence of a working interface.
 
@@ -24,9 +24,14 @@ the presence of a working interface.
 
 ## Tests and deployment checks
 
-The regular suite passed 12 tests. Spark and Neo4j integration tests are opt-in
-and appear as skips in that regular run; both have separately passed against
-local runtimes. Checks cover identifiers, missing features, score fallbacks,
+The final run on 4 October 2026 passed all 16 tests in 43.31 seconds, with both
+integration flags enabled. Its process exited successfully. Windows printed an
+access-denied message during Spark teardown after the test summary; all assertions
+passed. The full-data interface smoke check also passed with graph evidence and
+ten recommendations, including rendering the connections view and benchmark charts.
+
+Spark and Neo4j integration tests are opt-in and appear as skips unless their
+local runtimes are enabled. Checks cover identifiers, missing features, score fallbacks,
 multi-song averaging, seed and recording exclusion, evaluation metrics, preview
 validation, empty interface states, candidate caps, and split separation.
 
@@ -67,7 +72,10 @@ formula, including missing features and tags. A real-catalog interface test retu
 ten results with graph evidence enabled and opened the graph view without an exception;
 preview networking was disabled only in that UI test.
 
-Evaluation and subset benchmark results are reported only when their saved
-outputs exist. Graph-import timings at each subset size require separate fresh
-imports. A graph may duplicate shared-listener evidence; improvement must be
-shown in an actual held-out comparison.
+Processing and fresh graph imports completed at 10%, 25%, 50%, and 100% of
+interactions. Each graph measurement used a separate database; server startup
+was excluded. The full fresh import took 524.35 seconds. Ten full-hybrid requests
+per size include one initial metadata-index build and nine requests reusing it.
+See `results/benchmark.json` for individual timings and workload limitations.
+The two URLs in `results/preview-checks.json` also passed separate live audio-header
+checks; this does not verify audible playback.
