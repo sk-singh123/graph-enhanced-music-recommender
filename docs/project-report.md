@@ -104,4 +104,21 @@ Average recommendation time per evaluated user was about 0.66 seconds for conten
 for the full hybrid. These requests use all observed training seeds and cached
 metadata within the evaluation process; they are not identical to cold UI requests.
 The full UI separately returned ten recommendations for Love Story using the graph
-in 0.82 seconds and rendered its connections without an application exception.
+in 0.96 seconds and rendered its connections without an application exception.
+
+## Local scale measurements
+
+| Interaction share | Matched pairs | Users | Spark processing (s) | Fresh graph import (s) | Median full-hybrid request (s) |
+|---|---:|---:|---:|---:|---:|
+| 10% | 970,137 | 458,244 | 120.20 | 80.55 | 0.087 |
+| 25% | 2,427,497 | 694,709 | 154.81 | 102.16 | 0.058 |
+| 50% | 4,856,872 | 854,101 | 267.69 | 235.48 | 0.062 |
+| 100% | 9,711,301 | 962,037 | 950.49 | 524.35 | 0.072 |
+
+The 100% processing measurement reuses the completed full run. Processing includes
+reading the full CSV files before selecting each subset. The machine was shared with
+other work, so these observations do not establish a scaling law or multi-machine capacity.
+Graph imports used fresh isolated databases with a 512 MB heap and 256 MB page cache.
+Graph startup is excluded. Request medians use ten single-song requests and include
+a cold first metadata-index build followed by nine requests that reuse that index.
+See results/benchmark.json for per-request timings, coverage, memory scope, and workload notes.

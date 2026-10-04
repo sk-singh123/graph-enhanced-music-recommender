@@ -204,4 +204,12 @@ with tabs[2]:
         if measured.get('runs'):
             timing = pd.DataFrame(measured['runs'])
             st.plotly_chart(px.line(timing, x='fraction', y='seconds', markers=True, labels={'fraction':'Share of interactions','seconds':'Processing seconds'}, title='Measured local processing time'), use_container_width=True)
+            if 'graph_import_seconds' in timing and timing.graph_import_seconds.notna().any():
+                st.plotly_chart(px.line(timing, x='fraction', y='graph_import_seconds', markers=True,
+                    labels={'fraction':'Share of interactions','graph_import_seconds':'Import seconds'}, title='Fresh graph import time'), use_container_width=True)
+            if 'full_hybrid_request_seconds' in timing:
+                timing['Median request seconds'] = timing.full_hybrid_request_seconds.map(lambda values: pd.Series(values).median())
+                st.plotly_chart(px.line(timing, x='fraction', y='Median request seconds', markers=True,
+                    labels={'fraction':'Share of interactions'}, title='Full-hybrid recommendation time'), use_container_width=True)
+            st.caption('These are local measurements on a shared machine. The full processing run is reused, and graph startup is excluded. Read the saved measurement notes before comparing timings.')
 catalog.close()
