@@ -11,6 +11,99 @@ listeners, and stored relationships. It does not train a machine-learning model.
 Read [verification.md](docs/verification.md) for what was actually run here.
 The files under `results/` contain measurements, not example performance claims.
 
+## October upgrade
+
+The app now uses personalized PageRank, a graph score that repeatedly returns to
+selected songs while following saved connections. It runs on a bounded local
+song graph made from training neighbours and metadata. Neo4j still powers the
+optional connections explorer, but a recommendation no longer waits for it.
+No trained model or Neo4j Graph Data Science plugin is required.
+
+A separate variety slider uses maximal marginal relevance (MMR): each next song
+balances relevance against similarity to songs already selected. This encourages
+variation; it does not guarantee that every pair has low correlation. The optional
+two-per-artist limit is strict and can produce fewer results.
+
+Try **Love Stroy** to see spelling suggestions, then select the intended recording.
+Add three favourites for a broader starting point. “More like this” adds a song to
+your session preferences; “Skip this song” excludes it from your next request.
+Feedback changes the next list when you press Get Recommendations. It does not
+retrain anything or modify the source dataset. Use the clear button to reset it.
+
+Calm means energy at most 0.4, Workout means energy at least 0.7, and Upbeat means
+valence at least 0.6. Valence describes musical positivity. These rules do not
+infer a listener's emotional state. Missing required features fail that filter.
+Freshness excludes previously displayed songs only within this browser session.
+CSV export contains song names, Spotify links, and available durations. The time
+limit option uses the source duration_ms field to select songs without exceeding
+your chosen minutes. It may leave unused time and skips unknown durations.
+For an existing prepared catalog, run `python -m music.cli catalog` once to retain
+durations from the saved song metadata; a new Spark run is not required.
+
+The shared index is cached by catalog path, size, and modification time. Candidate
+evidence is cached in bounded memory; personal feedback is applied per request.
+Replacing the catalog creates a new index. Cached SQLite reads use a fresh
+connection, avoiding a connection shared between Streamlit threads. Audio checks
+are opt-in, cached, and run with at most four workers. Stats load only when chosen.
+Neo4j's connections explorer reuses a bounded driver connection pool.
+
+Run the new reproducible comparison after preparing the full catalog:
+
+```sh
+python -m music.upgrade_evaluation --users 500 --validation-users 100
+```
+
+It checks the training fingerprint, chooses settings using validation data, then
+compares the old two-signal ranker, listening alone, PageRank without variety, and
+the upgraded ranker on identical test users. It reports recall, ranking quality,
+within-list similarity, artist variety, coverage, a popularity-based novelty
+proxy, duplicate rate, median/p95 request times, and a paired bootstrap interval.
+Historical 100-user Neo4j results use a different protocol and stay separate.
+
+See [the upgrade history](submission/Project_Upgrade_History.md) for a simple
+before-and-after explanation with examples, including remaining limitations.
+
+## Latest submission files
+
+Use these upgraded files in `submission/`:
+
+- `Music_Recommendation_Upgraded_Report.docx`
+- `Music_Recommendation_Upgraded_Presentation_Complete.pptx` (17 slides, 15-minute notes)
+- `Music_Recommendation_Upgraded_Dashboard.twbx` (four dashboards)
+- `Project_Upgrade_History.md` (every stage, with examples)
+
+The new 500-user test recovered 41 targets with the original two-signal mix,
+120 with listening alone, 93 with PageRank without variety, and 94 with variety.
+MMR reduced within-list similarity from 0.750 to 0.687 and increased distinct-artist
+share from 0.431 to 0.535. Listening alone remains the strongest recovery baseline.
+On 30 varied requests with independent caches and preloaded indexes, median
+ranking time was about 0.171 seconds for the original mix and 0.355 for the
+upgrade. Repeating the same upgraded request took about 0.015 seconds. Caching
+helps repeats; the new graph does not make every new request faster.
+
+Run `python scripts/build_tableau_upgraded.py` to rebuild the new workbook after
+the result file exists. It keeps the historical dashboards separate from the
+new fair comparison. See the updated dashboard guide for definitions and limits.
+
+## Historical report presentation and Tableau dashboard
+
+The `submission/` folder contains the Word report, a packaged Tableau workbook,
+and the updated `Music_Recommendation_Presentation_With_Tableau.pptx`. The updated
+deck includes a dashboard walkthrough within its 15-minute speaker-note plan.
+
+Open `Music_Recommendation_Dashboard.twbx` in Tableau Desktop. Its two dashboards
+compare recommendation quality and runtime using embedded aggregate result tables.
+They do not require Python, Neo4j or the raw datasets. See
+[the dashboard guide](submission/Tableau_Dashboard_Guide.md) for usage and limits.
+Package structure and source values were checked; opening and interaction in
+Tableau remain unverified because desktop app access was not approved.
+
+To rebuild the package from saved measured results, run:
+
+```sh
+python scripts/build_tableau.py
+```
+
 ## Start with the data
 
 Download [the specified Kaggle dataset](https://www.kaggle.com/datasets/undefinenull/million-song-dataset-spotify-lastfm).
@@ -70,7 +163,9 @@ identify the measured invocation and do not hide time spent before interruption.
 
 ## Run Python locally
 
-Use Python 3.11 or 3.12 and Java 17. Spark is easiest to run in Linux or Docker;
+Use Python 3.12 and Java 17. The locked dependencies include IPython 9.12,
+which requires Python 3.12 or newer; Docker uses Python 3.12 as well.
+Spark is easiest to run in Linux or Docker;
 native Windows also needs compatible Hadoop filesystem support. Create a virtual
 environment, then run these commands from this project directory:
 
@@ -119,7 +214,7 @@ later to replace it with the full serving database.
 4. **SQLite** holds the serving catalog and bounded neighbor index. A search
    returns at most 40 matches. Streamlit never loads the raw interaction table.
 5. **Neo4j** stores songs, artists, tags, genres, and training listeners as nodes,
-   with named relationships between them. A request explores at most 30 bridge
+   with named relationships between them. The original baseline explores at most 30 bridge
    nodes and 50 song neighbors per bridge, then retains 200 candidates.
 6. **Streamlit, Plotly, and PyVis** provide the search page, charts, and interactive
    relationship view. The graph display contains at most 40 nodes.
@@ -141,7 +236,11 @@ See [the architecture diagram](docs/architecture.md) and
 - Keep missing features missing. Never turn an absent tag into a shared “unknown” tag.
 - Keep artist, genre, and listener-provided tags as different fields.
 
-## How scores work
+## Original score formulas retained for baseline comparisons
+
+The following graph and blend formulas describe `music/scoring.py`, which remains
+available to the original evaluator. The current app uses `music/engine.py` and
+the PageRank, percentile calibration, adaptive weights, and MMR described above.
 
 **Content:** danceability, energy, acousticness, and valence use their 0–1 range.
 Tempo is scaled from 0–250 BPM; loudness from −60–0 dB. Out-of-range values are
@@ -182,7 +281,10 @@ seed, keep one result per original track ID, and suppress repeated Spotify
 recordings (including aliases of seeds). Break final ties by original track ID.
 Different recordings may still share the same title.
 
-## Evaluation and measurements
+## Original evaluation and preparation measurements
+
+These commands reproduce the historical study. Use `music.upgrade_evaluation`
+from the October upgrade section for the larger validation/test experiment.
 
 Unique user–track pairs are deterministically ordered by a seeded hash. Users
 with at least five songs contribute one test song and one validation song;

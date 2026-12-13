@@ -11,9 +11,10 @@ from music.store import parquet_rows, training_fingerprint
 
 
 class MusicGraph:
-    def __init__(self):
-        self.driver = GraphDatabase.driver(os.getenv('NEO4J_URI', 'bolt://localhost:7687'),
-            auth=(os.getenv('NEO4J_USER', 'neo4j'), os.environ['NEO4J_PASSWORD']), connection_timeout=5)
+    def __init__(self, uri=None, user=None, password=None):
+        self.driver = GraphDatabase.driver(uri or os.getenv('NEO4J_URI', 'bolt://localhost:7687'),
+            auth=(user or os.getenv('NEO4J_USER', 'neo4j'), password or os.environ['NEO4J_PASSWORD']),
+            connection_timeout=5, max_connection_pool_size=10, connection_acquisition_timeout=5)
 
     def close(self):
         self.driver.close()

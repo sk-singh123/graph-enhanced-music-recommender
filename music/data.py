@@ -40,6 +40,8 @@ def clean_song(row):
     result['artist'] = result['artist'] or 'Unknown artist'
     result['tags'] = tokens(row.get('tags'))
     result['genres'] = tokens(row.get('genre'))
+    duration = number(row.get('duration_ms'))
+    result['duration_ms'] = int(duration) if duration is not None and duration >= 1 else None
     for key, (low, high) in FEATURES.items():
         value = number(row.get(key))
         result[key] = (value-low)/(high-low) if value is not None and low <= value <= high else None

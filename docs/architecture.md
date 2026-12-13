@@ -2,29 +2,43 @@
 
 ```mermaid
 flowchart TD
-    A[Unchanged Kaggle CSV files] --> B[Inspection: counts, missing values, IDs]
-    A --> C[Spark cleaning and identifier join]
-    C --> D[Deterministic user-song split]
-    C --> M[Song metadata in Parquet]
-    D --> T[Training interactions in Parquet]
-    D --> H[Validation and test interactions]
-    T --> P[Popularity and bounded shared-listener candidates]
-    M --> S[SQLite song catalog]
+    A[Source CSV files] --> B[Spark cleaning and inspection]
+    B --> C[Training validation and test split]
+    B --> M[Song metadata]
+    C --> T[Training interactions]
+    C --> H[Hidden validation and test targets]
+    T --> P[Saved neighbour and popularity tables]
+    M --> S[SQLite catalog]
     P --> S
-    M --> G[Neo4j artists, tags and genres]
+    M --> G[Neo4j relationship store]
     T --> G
-    S --> R[Content distance and weighted ranking]
-    G --> R
-    R --> U[Streamlit recommendations and optional previews]
-    G --> V[Bounded interactive graph]
-    H --> E[Held-out evaluation]
-    R --> E
+    G --> V[Optional connections explorer]
+    U[Selected songs and session likes] --> R[Cached content and listener candidates]
+    S --> R
+    R --> Q[Bounded local personalized PageRank]
+    Q --> W[Percentile calibration and adaptive combination]
+    W --> X[Filters duplicate checks and MMR variety]
+    F[Activity artist limits dislikes and seen songs] --> X
+    X --> L[Explained playlist and CSV export]
+    X --> E[Offline comparison]
+    H --> E
+    E --> D[Aggregate Tableau report and presentation results]
 ```
 
-For example, choosing a song supplies its original track ID. The catalog supplies
-its audio features and tags. The saved neighbor table supplies songs with shared
-training listeners. Neo4j supplies bounded relationship candidates. Ranking
-combines those scores and returns the strongest supported matches.
+For example, choosing Love Story supplies its original track ID. The index compares
+its features and reads saved listening neighbours. Personalized PageRank follows
+connections inside the candidate graph while returning to the selected songs.
+The combined score ranks the evidence. MMR then chooses a list that balances
+relevance with repetition. A dislike excludes a recording on the next request.
 
-Held-out interactions lead only to evaluation. There is no arrow from them to
-popularity, shared-listener candidates, or graph listening edges.
+The cached index uses the catalog path, size, and modification time as its version.
+Public evidence caches are bounded. Session likes, dislikes, and seen IDs remain
+in Streamlit session state and never update the source dataset. The local graph
+uses saved training neighbours plus weak artist and tag links. It does not query
+Neo4j for each recommendation. The optional explorer reuses a pooled driver and
+checks the graph training fingerprint before displaying connections.
+
+Only training interactions build listening evidence. Hidden targets lead to
+evaluation, never to popularity, neighbours, or graph listening edges. Validation
+chooses balance before the final test. The original live-Neo4j ranker is preserved
+in `music/scoring.py` for historical comparisons.

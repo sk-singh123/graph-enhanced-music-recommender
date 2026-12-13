@@ -1,5 +1,38 @@
 # Verification record
 
+## October 7 upgrade
+
+The current implementation is described in `music/engine.py` and the upgraded
+submission files. `results/upgrade_verification.json` records the final checks.
+
+- The full suite passed 27 tests in 24.80 seconds with Spark and Neo4j integration.
+  Pytest exited zero; Windows printed an Access denied message during Spark teardown.
+- Two interface checks passed again after the final preview-message and saved-result
+  display changes. The dependency check reported no broken requirements.
+- The full-catalog interface returned ten songs from a misspelled Love Story search.
+  Likes, the artist cap, matching Neo4j exploration, and statistics ran without app
+  exceptions. See `results/upgraded_ui_smoke.json`.
+- The new 100-user validation and 500-user test comparison completed. The selected
+  balance was 0.35 with variety 0.30. Listening-only recovery remained strongest.
+- The fair timing comparison uses separate engine caches for 30 varied requests.
+  Shared-cache timings are retained separately and should not support speed claims.
+- The 17-slide presentation has a native architecture diagram, upgrade summary,
+  editable charts, and notes totalling 900 seconds. Package/layout checks passed,
+  and all rendered slides were reviewed. It was not opened in native PowerPoint.
+- The Word report passed content and package checks. The packaged renderer failed
+  because LibreOffice soffice.exe was unavailable, so page layout is unverified.
+- The new Tableau package passed ZIP/XML/data-reference/source-value checks. It has
+  four dashboards, sixteen worksheets, and three embedded aggregate tables.
+  Native Tableau opening remains unverified because application access was not approved.
+
+The duration check found valid durations for all 50,683 songs. A 30-minute Love
+Story request returned eight songs totalling 1,798.406 seconds, leaving 1.594
+seconds unused. See `results/duration_playlist_check.json`. The quality comparison
+uses ordinary fixed-count requests; duration selection is a separate control.
+
+The records below describe earlier stages and retain their original scope.
+
+
 This file records completed checks and the limits of the local verification.
 It must be read with the JSON files in `results/`; no quality score is implied by
 the presence of a working interface.
@@ -45,6 +78,11 @@ Compose configuration validation passed. The Docker engine is not running in
 this environment, so image build and Compose startup have not been verified.
 Local verification used Python 3.12.14, Java 17, Spark 3.5.4, and Neo4j 5.26.0.
 `requirements-lock.txt` records the installed Python package versions.
+
+The user's later Docker build exposed a version mismatch: the original image
+used Python 3.11, while locked IPython 9.12 requires Python 3.12. The Dockerfile
+now uses the official Python 3.12.15 slim Bookworm image, and local setup requires
+Python 3.12. This correction does not constitute a completed Docker build.
 
 ## Interpretation limits
 

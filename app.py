@@ -1,215 +1,176 @@
-"""A simple search page backed by saved results, not the raw listening table."""
+"""Customer listening experience, with an optional product and technical demo."""
 import html
 import json
 import logging
 import os
-import time
-from collections import Counter
 from pathlib import Path
-import plotly.express as px
+
 import streamlit as st
-import streamlit.components.v1 as components
-from pyvis.network import Network
+from music import customer_ui
+from music.engine import get_engine, playlist_csv
+from music.media import spotify_link, preview_url
 from music.store import Catalog
-from music.scoring import recommend
-from music.media import spotify_link, preview_available
 
-st.set_page_config(page_title='Spotify Song Recommender', layout='centered')
+st.set_page_config(page_title='Sonora | Find your next favourite', page_icon='🎵', layout='centered')
 ROOT = Path(os.getenv('ARTIFACTS_DIR', 'artifacts'))
-st.title('Welcome to the Spotify Song Recommender!')
-st.write('Enter a song and its artist. Choose a match, then find songs to try next.')
-if not (ROOT / 'catalog.sqlite').exists():
-    st.info('Your music catalog is not ready yet. Download the two CSV files from Kaggle, then follow the preparation steps in the README. Come back here when preparation finishes.')
-    st.stop()
-if (ROOT / 'catalog_mode.json').exists():
-    mode = json.loads((ROOT / 'catalog_mode.json').read_text())
-    if mode.get('mode') == 'content_only':
-        st.info('Content-only catalog: these suggestions use audio features and tags. Run the full preparation steps to add listening-history and graph evidence.')
+PROJECT = Path(__file__).resolve().parent
+st.markdown('''<style>
+.block-container{max-width:930px;padding-top:2rem;padding-bottom:3rem}
+[data-testid="stAppViewContainer"]{background:#f7f8fc}
+h1,h2,h3{color:#18243a;letter-spacing:-.025em}
+[data-testid="stVerticalBlockBorderWrapper"]{background:white;border-radius:18px}
+.stButton button,.stDownloadButton button,.stLinkButton a{border-radius:11px}
+.hero{background:linear-gradient(115deg,#141c35,#342653);border-radius:22px;padding:34px 36px;color:#fff;margin:12px 0 26px}
+.hero .brand{color:#79dfcd;letter-spacing:.18em;font-size:12px;font-weight:700}
+.hero h1{color:white;font-size:38px;line-height:1.15;margin:15px 0 12px}
+.hero p{color:#d9dcef;font-size:17px;max-width:560px;margin:0}
+.song-title{font-size:20px;font-weight:700;color:#19263d;margin:2px 0 3px}.artist{color:#607086;margin-bottom:12px}
+@media(max-width:600px){.hero{padding:25px}.hero h1{font-size:29px}.block-container{padding:1rem}}
+</style>''', unsafe_allow_html=True)
+page = st.radio('Navigation', ['Discover', 'About the product'], horizontal=True, label_visibility='collapsed')
 
 
-@st.cache_data(ttl=3600, show_spinner=False)
-def check_preview(url):
-    return preview_available(url)
-
-
-def show_song(song, position=None):
-    if position is None:
-        st.write(f"**{song['name']}** by {song['artist']}")
-    else:
-        st.subheader(f"{position}. {song['name']} by {song['artist']}")
-    url = song.get('spotify_preview_url')
-    if check_preview(url):
-        st.audio(url, format='audio/mp3')
-        st.caption('If the player cannot start, try the Spotify link. Availability can change.')
-    else:
-        st.caption('Preview unavailable')
-    link = spotify_link(song.get('spotify_id'))
-    if link: st.link_button('Open in Spotify', link)
-
-
-try:
-    catalog = Catalog(ROOT / 'catalog.sqlite')
-except Exception:
-    logging.exception('Could not open serving database')
-    st.error('The catalog could not be opened. Run the catalog-building step in the README again, then refresh this page.')
-    st.stop()
-
-title = st.text_input('Enter a song name:', key='song_name')
-artist = st.text_input('Enter the artist name:', key='artist_name')
-matches = catalog.search(title.strip(), artist.strip()) if title.strip() or artist.strip() else []
-if (title or artist) and not matches:
-    st.info('No matching songs yet. Try a shorter part of the title, or clear the artist field.')
-if len(matches) == 40:
-    st.caption('Showing the first 40 matches. Add more of the title or artist to narrow the search.')
-selected = st.selectbox('Choose the matching song', [song['track_id'] for song in matches],
-    format_func=lambda key: next(f"{s['name']} — {s['artist']} ({key[-6:]})" for s in matches if s['track_id'] == key), index=None)
-multi = st.checkbox('Use more than one song')
-if 'basket' not in st.session_state: st.session_state.basket = []
-if multi:
-    if st.button('Add selected song', disabled=selected is None):
-        if selected not in st.session_state.basket:
-            if len(st.session_state.basket) < 5: st.session_state.basket.append(selected)
-            else: st.warning('You have five songs already. Remove one before adding another.')
-    st.session_state.basket = st.multiselect('Your starting songs (up to five)', st.session_state.basket,
-        default=st.session_state.basket, format_func=lambda key: f"{catalog.song(key)['name']} — {catalog.song(key)['artist']}")
-seeds = st.session_state.basket if multi else ([selected] if selected else [])
-count = st.selectbox('How many recommendations do you want?', [5, 10, 15, 20], index=1)
-balance = st.slider('Recommendation balance: shared listeners → similar sound', 0, 100, 50)/100
-st.caption(f'Similar sound and tags: {balance*80:.0f}% · Shared listeners: {(1-balance)*80:.0f}% · Graph relationships: 20%. Missing signals share their weight among the available signals.')
-tabs = st.tabs(['Recommendations', 'Explore Connections', 'Data and Results'])
-with tabs[0]:
-    if st.button('Get Recommendations', type='primary', disabled=not seeds):
-        graph = None
-        try:
-            if os.getenv('NEO4J_PASSWORD'):
-                from music.graph import MusicGraph
-                graph = MusicGraph()
-                graph.driver.verify_connectivity()
-                fingerprint = catalog.db.execute("SELECT value FROM metadata WHERE key='training_fingerprint'").fetchone()
-                if not fingerprint or not graph.matches_training(fingerprint[0]):
-                    raise ValueError('The graph import does not match the current catalog.')
-        except Exception:
-            if graph: graph.close()
-            graph = None
-        started = time.perf_counter()
-        with st.spinner('Finding songs that connect with your choices…'):
+def product_page():
+    st.markdown('<div class="hero"><div class="brand">SONORA / PRODUCT CONCEPT</div><h1>A better next song.</h1><p>A discovery experience built around a simple choice: a song you already love.</p></div>', unsafe_allow_html=True)
+    st.subheader('The opportunity')
+    st.write('Help music apps offer a shortlist that listeners can explore, understand and adjust. Our proposed value is easier discovery with control over variety and playlist length.')
+    a,b,c = st.columns(3)
+    a.metric('Start simply', 'One song')
+    b.metric('Try before you choose', '30-sec previews')
+    c.metric('Shape the session', 'Your time limit')
+    st.subheader('What the prototype demonstrates')
+    st.write('Live catalog search, suggestions using sound and listening connections, variety controls, feedback and downloadable playlists. Playback is available where a song has a working preview.')
+    report = PROJECT/'results/upgraded_evaluation.json'
+    if report.exists():
+        study = json.loads(report.read_text(encoding='utf-8'))
+        old, new = study['methods']['Original two-signal'], study['methods']['Upgraded with variety']
+        a,b,c = st.columns(3)
+        a.metric('Original recovery', f"{old['recall_at_10']:.1%}")
+        b.metric('Upgraded recovery', f"{new['recall_at_10']:.1%}")
+        c.metric('Test listeners', study['test_users'])
+        st.caption('Recovery means finding a hidden known song among ten recommendations. These are saved offline results, not live customer outcomes. Listening-only scored 24% and remains the strongest recovery baseline.')
+    st.subheader('The next step: a measured pilot')
+    st.write('Partner with a small music app, agree success measures, and compare the experience with a listening-only baseline. Measure song saves, early skips, return visits, response time and operating cost before deciding whether to expand.')
+    st.info('Funding proposal: support product integration and a limited listener pilot. A pilot fee followed by usage-based service pricing is a possible business model; paying customers, revenue and retention improvements have not been established.')
+    st.caption('Sonora is a concept brand for this project. Spotify links open the original service; this project is not presented as an official Spotify product.')
+    with st.expander('Behind the product'):
+        st.write('Sound features compare musical characteristics. Shared listening finds songs played by overlapping listeners. PageRank follows connections between a limited set of candidate songs. A variety step reduces repetition before the list appears.')
+        technical = st.checkbox('Open the technical demonstration')
+    if technical:
+        if not (ROOT/'catalog.sqlite').exists():
+            st.info('The local catalog is not ready. Follow the preparation section of the README before opening the technical demonstration.')
+        else:
+            catalog = Catalog(ROOT/'catalog.sqlite')
             try:
-                try:
-                    results = recommend(catalog, seeds, count, balance, graph)
-                except Exception:
-                    if graph is None: raise
-                    logging.exception('Graph query failed; using available signals')
-                    graph.close()
-                    graph = None
-                    results = recommend(catalog, seeds, count, balance)
+                from music.technical_view import render
+                render(catalog, ROOT, st.session_state.get('result_seeds', []))
+            finally:
+                catalog.close()
+
+
+def show_song(song):
+    st.markdown(f'<div class="song-title">{html.escape(song["name"])}</div><div class="artist">{html.escape(song["artist"])}</div>', unsafe_allow_html=True)
+    url = preview_url(song.get('spotify_preview_url'))
+    if url:
+        # Let the browser load audio on demand; a remote HEAD request can delay the whole list.
+        st.audio(url, format='audio/mp3', start_time=0, end_time=30)
+        st.caption('30-second preview. If it cannot play, try the Spotify link below.')
+    else:
+        st.caption('Preview unavailable for this song.')
+    link = spotify_link(song.get('spotify_id'))
+    if link:
+        st.link_button('Open in Spotify', link)
+
+
+def discover():
+    st.markdown('<div class="hero"><div class="brand">SONORA / MADE FOR YOUR NEXT LISTEN</div><h1>Find your next favourite song.</h1><p>Start with a song you love. Explore something new, one preview at a time.</p></div>', unsafe_allow_html=True)
+    if not (ROOT/'catalog.sqlite').exists():
+        st.info('The music collection is being prepared. Please try again shortly.')
+        with st.expander('Setup help for the project owner'):
+            st.write('Download the two CSV files and follow the preparation steps in the README, then refresh this page.')
+        return
+    try:
+        engine = get_engine(ROOT/'catalog.sqlite')
+    except Exception:
+        logging.exception('Could not open serving catalog')
+        st.error('We could not load the music collection. Refresh the page and try again. If this continues, ask the project owner to check the saved catalog.')
+        return
+    for field in ['liked', 'disliked', 'seen', 'basket']:
+        if field not in st.session_state: st.session_state[field] = []
+    selected = customer_ui.search(engine)
+    if selected:
+        song = engine.songs[selected]
+        st.caption(f"Selected: {song['name']} — {song['artist']}")
+    with st.expander('Personalize · optional'):
+        variety_label = st.select_slider('How adventurous?', ['Familiar', 'A little variety', 'Explore more'], value='A little variety')
+        count = st.selectbox('Songs to suggest', [5,10,15,20], index=1)
+        use_duration = st.checkbox('Fit a playlist to my time')
+        target_minutes = st.number_input('Time available (minutes)', min_value=5, max_value=180, value=30, step=5) if use_duration else 0
+        activity = st.selectbox('Listening mood', ['Any','Calm','Workout','Upbeat'])
+        multi = st.checkbox('Start with a few favourites')
+        if multi:
+            if st.button('Add selected song', disabled=not selected):
+                if selected not in st.session_state.basket:
+                    if len(st.session_state.basket) < 5: st.session_state.basket.append(selected)
+                    else: st.warning('You have five songs. Remove one to make room.')
+            st.session_state.basket = st.multiselect('Your favourites (up to five)', st.session_state.basket,
+                default=st.session_state.basket, format_func=lambda key: f"{engine.songs[key]['name']} — {engine.songs[key]['artist']}")
+        with st.popover('More preferences'):
+            artist_limit = st.checkbox('At most two songs per artist')
+            fresh = st.checkbox('Avoid songs already shown')
+            if st.button('Reset my listening preferences'):
+                for field in ['liked','disliked','seen']: st.session_state[field] = []
+                st.success('Your feedback and listening history for this session have been cleared.')
+            st.caption('Feedback stays in this session. Mood choices use simple music-feature rules.')
+    seeds = list(st.session_state.basket) if multi else ([selected] if selected else [])
+    if st.button('Find similar songs', type='primary', disabled=not seeds, use_container_width=True):
+        with st.spinner('Finding your next listen…'):
+            try:
+                results = engine.recommend(seeds, count=200 if use_duration else count, balance=.35,
+                    variety={'Familiar':0, 'A little variety':.3, 'Explore more':.6}[variety_label],
+                    max_per_artist=2 if artist_limit else 0, activity=activity, target_minutes=target_minutes,
+                    liked=st.session_state.liked, disliked=st.session_state.disliked,
+                    seen=st.session_state.seen if fresh else ())
                 st.session_state.results = results
-                st.session_state.result_seeds = list(seeds)
-                st.session_state.graph_used = graph is not None
-                st.session_state.requested_count = count
-                st.session_state.latency = time.perf_counter()-started
+                st.session_state.result_seeds = seeds
+                st.session_state.playlist_limit = target_minutes
+                st.session_state.seen = sorted(set(st.session_state.seen)|{r['song']['track_id'] for r in results})
             except Exception:
                 logging.exception('Recommendation request failed')
-                st.error('We could not build this list. Try selecting the songs again. If this continues, rebuild the saved catalog using the README.')
-            finally:
-                if graph: graph.close()
-    if 'results' in st.session_state:
-        st.subheader('Your selected songs')
-        for seed in st.session_state.result_seeds: show_song(catalog.song(seed))
-        if not st.session_state.graph_used:
-            st.info('Graph relationships are unavailable. This list uses the other available signals. Start Neo4j and import the graph to include relationships.')
-        st.subheader('Songs to try next')
-        if len(st.session_state.results) < st.session_state.requested_count:
-            st.info('There are fewer supported matches than requested. Try a different starting song to explore more of the catalog.')
-        for index, result in enumerate(st.session_state.results, 1):
-            show_song(result['song'], index)
-            st.write(result['explanation'])
-            with st.expander('How this song was scored'):
-                names = {'content':'Sound and tags', 'listening':'Shared listeners', 'graph':'Graph relationships'}
-                st.table({'Evidence':[names.get(key,key) for key in result['signals']],
-                          'Score':[f'{score:.3f}' if score is not None else 'Unavailable' for score in result['signals'].values()]})
-                st.caption('Scores run from 0 to 1. A larger value means stronger evidence, not a probability that you will like the song.')
-            st.divider()
-        st.caption(f"Recommendations took {st.session_state.latency:.2f} seconds, excluding preview checks. Results stay here until you request a new list.")
+                st.error('We could not create your list. Try another song or reset your preferences.')
+    if 'results' not in st.session_state:
+        st.caption('Search → choose a song → find similar songs. No account needed.')
+        return
+    st.subheader('Your next listens')
+    source_names = ', '.join(engine.songs[key]['name'] for key in st.session_state.result_seeds)
+    st.caption(f'Inspired by {source_names}. Your list stays here while you search.')
+    results = st.session_state.results
+    if not results:
+        st.info('No songs fit these preferences. Try Any mood, allow previously shown songs, or choose another starting song.')
+        return
+    if st.session_state.playlist_limit:
+        seconds = sum(r['song'].get('duration_ms') or 0 for r in results)/1000
+        st.caption(f"{len(results)} songs · {int(seconds//60)} min {int(seconds%60):02d} sec · within your {st.session_state.playlist_limit}-minute limit. Some time may remain unused.")
+    for result in results:
+        song = result['song']; key = song['track_id']
+        with st.container(border=True):
+            show_song(song)
+            st.caption(customer_ui.reason(result))
+            left,right = st.columns(2)
+            if left.button('Liked ✓' if key in st.session_state.liked else 'More like this', key='like_'+key, use_container_width=True):
+                st.session_state.liked = list(dict.fromkeys(st.session_state.liked+[key]))[-5:]
+                st.session_state.disliked = [k for k in st.session_state.disliked if k != key]
+                st.rerun()
+            if right.button('Skipped ✓' if key in st.session_state.disliked else 'Skip', key='dislike_'+key, use_container_width=True):
+                st.session_state.disliked = list(dict.fromkeys(st.session_state.disliked+[key]))
+                st.session_state.liked = [k for k in st.session_state.liked if k != key]
+                st.rerun()
+    st.caption('Likes and skips shape your next list. Choose Find similar songs to refresh it.')
+    st.download_button('Save playlist · CSV', playlist_csv(results), 'sonora_playlist.csv', 'text/csv')
+    st.caption('Downloads song names and links. It does not publish a playlist to Spotify.')
 
-with tabs[1]:
-    st.write('Songs connect to artists, tags, genres, and listeners. A line shows a stored relationship, not proof that you will like a song.')
-    if st.button('Show connections', disabled=not seeds):
-        graph = None
-        try:
-            from music.graph import MusicGraph
-            graph = MusicGraph()
-            rows = graph.neighborhood(seeds[0])
-            network = Network(height='450px', width='100%', bgcolor='white', cdn_resources='in_line')
-            colors = {'Song': '#3b82f6', 'Artist': '#a855f7', 'Tag': '#eab308', 'Genre': '#16a34a', 'User': '#f97316'}
-            network.add_node('Song:'+seeds[0], label=catalog.song(seeds[0])['name'], color=colors['Song'])
-            for row in rows:
-                target = row['kind']+':'+row['target']
-                label = 'Listener '+row['target'][:6] if row['kind'] == 'User' else row['name']
-                network.add_node(target, label=label, title=html.escape(row['kind']+': '+label), color=colors.get(row['kind'], '#777777'))
-                relationship_names = {'LISTENED_TO':'Listened to', 'PERFORMED_BY':'Performed by', 'HAS_TAG':'Tagged as', 'HAS_GENRE':'Genre'}
-                network.add_edge('Song:'+seeds[0], target, title=relationship_names.get(row['relationship'], 'Connected to'))
-            components.html(network.generate_html(), height=470)
-            st.caption('Blue: songs · Purple: artists · Yellow: tags · Green: genres · Orange: listeners. Drag nodes or hover for details. At most 40 nodes are shown.')
-        except Exception:
-            st.info('Connections are not ready. Start Neo4j and run the graph import described in the README, then try again.')
-        finally:
-            if graph: graph.close()
 
-with tabs[2]:
-    report = ROOT / 'inspection.json'
-    if report.exists():
-        data = json.loads(report.read_text(encoding='utf-8'))
-        st.subheader('Measured source data')
-        users = data['history']['unique_ids'].get('history:user_id',0)
-        st.write(f"Song rows: {data['songs']['rows']:,} · Listeners: {users:,} · Listening records: {data['history']['rows']:,}")
-        st.json(data)
-    else:
-        st.info('Run the inspection command to measure the source files. No dataset counts are assumed.')
-    import pandas as pd
-    popular = pd.read_sql_query('SELECT s.name,s.artist,p.listeners,p.total_plays FROM popularity p JOIN songs s ON s.id=p.id ORDER BY p.total_plays DESC LIMIT 15', catalog.db)
-    if not popular.empty:
-        st.plotly_chart(px.bar(popular, x='name', y='total_plays', title='Most-played songs in training records', labels={'name':'Song','total_plays':'Total plays'}), use_container_width=True)
-        artists = pd.read_sql_query('SELECT s.artist,sum(p.total_plays) AS plays FROM popularity p JOIN songs s ON s.id=p.id GROUP BY s.artist ORDER BY plays DESC LIMIT 15', catalog.db)
-        st.plotly_chart(px.bar(artists, x='artist', y='plays', title='Most-played artists in training records'), use_container_width=True)
-    tags, genres = Counter(), Counter()
-    for song in catalog.songs():
-        tags.update(song['tags']); genres.update(song['genres'])
-    for label, counts in [('Tags', tags), ('Genres', genres)]:
-        if counts:
-            st.plotly_chart(px.bar(x=list(dict(counts.most_common(15))), y=list(dict(counts.most_common(15)).values()), labels={'x': label, 'y':'Songs'}, title=f'Most common {label.lower()}'), use_container_width=True)
-    st.caption('A tag is a listener label, such as “happy”; a genre is a separate field. Missing labels are omitted. Plays count repeated listening; records count user–song pairs.')
-    for name, x, y, title_text in [('activity','songs_per_user','users','Training songs per listener'), ('play_distribution','log2_plays','count','Play-count distribution (powers of two)')]:
-        if (ROOT / name).exists():
-            frame = pd.read_parquet(ROOT / name)
-            if name == 'play_distribution':
-                frame = frame.sort_values('log2_plays')
-                frame['Play range'] = frame.log2_plays.map(lambda exponent: f'{2**int(exponent):,} to under {2**(int(exponent)+1):,}')
-                x = 'Play range'
-                title_text = 'How often a listener played a song'
-            st.plotly_chart(px.bar(frame, x=x, y=y, title=title_text,
-                labels={'count':'User–song records', 'users':'Listeners', 'songs_per_user':'Different songs per listener'}), use_container_width=True)
-    for name in ['processing', 'graph_import', 'evaluation', 'benchmark']:
-        path = ROOT / f'{name}.json'
-        if path.exists():
-            with st.expander(name.replace('_',' ').title()): st.json(json.loads(path.read_text(encoding='utf-8')))
-        else: st.caption(f'{name.replace("_", " ").capitalize()}: no measured output yet.')
-    if (ROOT / 'evaluation.json').exists():
-        measured = json.loads((ROOT / 'evaluation.json').read_text())
-        if measured.get('evaluated_users', 0):
-            comparison = pd.DataFrame.from_dict(measured['methods'], orient='index').reset_index(names='Method')
-            st.plotly_chart(px.bar(comparison, x='Method', y=['recall_at_10','ndcg_at_10'], barmode='group', title='Held-out recommendation quality'), use_container_width=True)
-            st.caption(f"Measured on {measured['evaluated_users']} eligible users. Missing methods were not evaluated.")
-    if (ROOT / 'benchmark.json').exists():
-        measured = json.loads((ROOT / 'benchmark.json').read_text())
-        if measured.get('runs'):
-            timing = pd.DataFrame(measured['runs'])
-            st.plotly_chart(px.line(timing, x='fraction', y='seconds', markers=True, labels={'fraction':'Share of interactions','seconds':'Processing seconds'}, title='Measured local processing time'), use_container_width=True)
-            if 'graph_import_seconds' in timing and timing.graph_import_seconds.notna().any():
-                st.plotly_chart(px.line(timing, x='fraction', y='graph_import_seconds', markers=True,
-                    labels={'fraction':'Share of interactions','graph_import_seconds':'Import seconds'}, title='Fresh graph import time'), use_container_width=True)
-            if 'full_hybrid_request_seconds' in timing:
-                timing['Median request seconds'] = timing.full_hybrid_request_seconds.map(lambda values: pd.Series(values).median())
-                st.plotly_chart(px.line(timing, x='fraction', y='Median request seconds', markers=True,
-                    labels={'fraction':'Share of interactions'}, title='Full-hybrid recommendation time'), use_container_width=True)
-            st.caption('These are local measurements on a shared machine. The full processing run is reused, and graph startup is excluded. Read the saved measurement notes before comparing timings.')
-catalog.close()
+if page == 'About the product':
+    product_page()
+else:
+    discover()

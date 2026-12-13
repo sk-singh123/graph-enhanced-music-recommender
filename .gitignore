@@ -7,3 +7,19 @@ artifacts/
 *.zip
 *.log
 .idea/
+
+# Local-only copies and heavy artifacts
+*.sqlite
+*.parquet
+submission/~*
+~*.twbr
+docs/*.pptx
+UPGRADE_PROMPT.md
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+mlruns/
+node_modules/
+.next/
+bundle/

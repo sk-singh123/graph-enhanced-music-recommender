@@ -1,4 +1,9 @@
-# Project report
+# Original project report
+
+This file describes the initial version. The current submission is
+[the upgraded Word report](../submission/Music_Recommendation_Upgraded_Report.docx).
+See [the upgrade history](../submission/Project_Upgrade_History.md) for later changes.
+Session feedback now shapes the next request, without training a model.
 
 ## Problem and scope
 
