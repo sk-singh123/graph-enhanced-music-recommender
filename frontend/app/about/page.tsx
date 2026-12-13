@@ -12,7 +12,9 @@ export default function About() {
       <p className="mt-6 text-slate-700">
         All accuracy and latency figures in the project README come from committed evaluation scripts over held-out listeners. They are offline estimates, not live customer outcomes.
       </p>
-      <p className="mt-4"><a className="text-violet-600 underline" href="https://github.com/" target="_blank" rel="noreferrer">Source code and evaluation</a></p>
+      {process.env.NEXT_PUBLIC_REPO_URL && (
+        <p className="mt-4"><a className="text-violet-600 underline" href={process.env.NEXT_PUBLIC_REPO_URL} target="_blank" rel="noreferrer">Source code and evaluation</a></p>
+      )}
     </article>
   );
 }

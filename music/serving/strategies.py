@@ -155,10 +155,13 @@ class ScoreVectorStrategy(Strategy):
             return []
         scores = np.asarray(self.scorer(positions), dtype=float)
         scores[positions] = -np.inf
-        take = min(self.depth, len(scores) - 1)
-        top = np.argpartition(-scores, take)[:take]
+        finite = np.flatnonzero(np.isfinite(scores))
+        take = min(self.depth, len(finite))
+        if take == 0:
+            return []
+        top = finite[np.argpartition(-scores[finite], take - 1)[:take]]
         top = top[np.lexsort((top, -scores[top]))]
-        low = float(np.min(scores[top])) if len(top) else 0.0
+        low = float(np.min(scores[top]))
         # Shift so every candidate is positive; ``select`` drops non-positive scores.
         ranked = [(float(scores[i] - low + 1e-9), engine.id_list[i], {self.name: float(scores[i])}) for i in top]
         return select(engine, ranked, request, lambda k, s: self.explanation)

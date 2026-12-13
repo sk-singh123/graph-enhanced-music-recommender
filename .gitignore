@@ -24,3 +24,5 @@ node_modules/
 .next/
 bundle/
 .venv/
+tenants/bundles/
+dist/

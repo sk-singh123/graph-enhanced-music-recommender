@@ -42,3 +42,28 @@ Only training interactions build listening evidence. Hidden targets lead to
 evaluation, never to popularity, neighbours, or graph listening edges. Validation
 chooses balance before the final test. The original live-Neo4j ranker is preserved
 in `music/scoring.py` for historical comparisons.
+
+## v2 serving path (December 2026)
+
+```mermaid
+sequenceDiagram
+    participant C as Client (web, SDK, widget, MCP)
+    participant A as FastAPI /v1
+    participant T as Tenant rules (YAML)
+    participant S as Strategy (hybrid · colisten · als · ease · bpr · ltr · llm_rerank)
+    participant B as In-memory bundle
+    C->>A: POST /v1/recommendations {seeds, strategy, controls} + X-Tenant-ID
+    A->>T: fill defaults the client did not send; check allowed strategies
+    A->>S: RankRequest(basket = seeds + likes − skips)
+    S->>B: CSR neighbours · content index · model factors
+    S-->>A: ranked candidates with per-signal evidence
+    A->>A: shared rules: exclusions, duplicate recordings, mood, artist cap, time budget, MMR
+    A-->>C: items[rank, song, score, signals, explanation], latency, request_id
+```
+
+- **Bundle** (`music/serving/bundle.py`): songs, sorted CSR neighbours, popularity, model files and a manifest with a content hash. It loads once per worker (about 1.4 s).
+- **Fast engine** (`music/serving/fast_engine.py`): subclasses the October engine and inherits its ranking code; parity tests guarantee the same lists.
+- **Strategies** (`music/serving/strategies.py`): any model that scores songs from a basket plugs in through `ScoreVectorStrategy`; every strategy shares the same product rules (`select`).
+- **Learned ranker** (`music/models/ltr.py`): candidates from five sources → 16 features → LightGBM LambdaRank.
+- **AI layer** (`music/ai/`): the LLM produces a `PlaylistIntent` only; songs always come from catalogue search and the rankers.
+- **Tenants** (`music/fde/tenants.py`): YAML rules over the shared catalogue, or an isolated bundle per customer.

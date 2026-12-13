@@ -52,6 +52,8 @@ class AppState:
             state.extras['semantic'] = SemanticIndex.load(bundle, engine)
         except (FileNotFoundError, ModuleNotFoundError) as exc:
             log.info('Semantic index not loaded: %s', exc)
+        from music.api.routes_ai import ensure_ai
+        ensure_ai(state)  # parser + optional LLM re-rank strategy
         state.load_seconds = time.perf_counter() - started
         log.info('Serving state ready', extra={'songs': len(engine.songs), 'strategies': list(registry.strategies),
                                                'load_seconds': round(state.load_seconds, 2)})

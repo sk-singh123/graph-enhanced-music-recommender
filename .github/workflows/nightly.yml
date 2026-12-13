@@ -1,0 +1,23 @@
+name: Nightly
+
+on:
+  schedule: [{ cron: "17 21 * * *" }]   # 02:47 IST
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv python install 3.12 && uv sync --frozen --all-extras --group dev
+      - run: uv run python scripts/regression_check.py
+  live:
+    runs-on: ubuntu-latest
+    if: ${{ vars.LIVE_API_URL != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python scripts/live_smoke.py --url "${{ vars.LIVE_API_URL }}" --wait 300

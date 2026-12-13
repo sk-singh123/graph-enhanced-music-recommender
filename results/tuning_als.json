@@ -1,0 +1,138 @@
+{
+  "model": "als",
+  "tuning_users": 1000,
+  "validation_digest": "62406a1756864d5bceb14667ea2f63c7d40f4c63510c1bd00ff96d05c44584e7",
+  "best_params": {
+    "factors": 64,
+    "regularization": 12.018100562707541,
+    "alpha": 36.00091192911609,
+    "iterations": 15
+  },
+  "best_validation": {
+    "recall": 0.17,
+    "ndcg": 0.09164225606368191,
+    "mrr": 0.06761190476190475
+  },
+  "trials": [
+    {
+      "factors": 64,
+      "regularization": 0.05,
+      "alpha": 10,
+      "iterations": 10,
+      "recall": 0.161,
+      "ndcg": 0.08656562046818529,
+      "mrr": 0.06367857142857142,
+      "fit_seconds": 49.1
+    },
+    {
+      "factors": 64,
+      "regularization": 1.0363502339348036,
+      "alpha": 7.035737028722147,
+      "iterations": 10,
+      "recall": 0.16,
+      "ndcg": 0.08502898555277649,
+      "mrr": 0.06209563492063492,
+      "fit_seconds": 51.4
+    },
+    {
+      "factors": 64,
+      "regularization": 8.483345748827308,
+      "alpha": 11.423254155608372,
+      "iterations": 15,
+      "recall": 0.165,
+      "ndcg": 0.09000502146272744,
+      "mrr": 0.06714920634920633,
+      "fit_seconds": 74.8
+    },
+    {
+      "factors": 64,
+      "regularization": 12.018100562707541,
+      "alpha": 36.00091192911609,
+      "iterations": 15,
+      "recall": 0.17,
+      "ndcg": 0.09164225606368191,
+      "mrr": 0.06761190476190475,
+      "fit_seconds": 75.3
+    },
+    {
+      "factors": 32,
+      "regularization": 0.027383789869564586,
+      "alpha": 19.047678084282033,
+      "iterations": 15,
+      "recall": 0.138,
+      "ndcg": 0.07144934578037243,
+      "mrr": 0.05139087301587302,
+      "fit_seconds": 63.0
+    },
+    {
+      "factors": 32,
+      "regularization": 7.309155367075056,
+      "alpha": 8.171478915115864,
+      "iterations": 10,
+      "recall": 0.118,
+      "ndcg": 0.06274232063703478,
+      "mrr": 0.04588174603174603,
+      "fit_seconds": 49.5
+    },
+    {
+      "factors": 32,
+      "regularization": 30.966764694813207,
+      "alpha": 23.101522250182377,
+      "iterations": 15,
+      "recall": 0.143,
+      "ndcg": 0.07328890610443156,
+      "mrr": 0.05220952380952381,
+      "fit_seconds": 71.1
+    },
+    {
+      "factors": 32,
+      "regularization": 3.024609859289818,
+      "alpha": 2.634905974115613,
+      "iterations": 15,
+      "recall": 0.102,
+      "ndcg": 0.052741685109131624,
+      "mrr": 0.03774484126984127,
+      "fit_seconds": 70.1
+    },
+    {
+      "factors": 64,
+      "regularization": 45.28612698907589,
+      "alpha": 1.5998881492631496,
+      "iterations": 10,
+      "recall": 0.118,
+      "ndcg": 0.0595245060172965,
+      "mrr": 0.04192103174603174,
+      "fit_seconds": 50.4
+    },
+    {
+      "factors": 32,
+      "regularization": 0.08019050216570973,
+      "alpha": 2.0794053992139307,
+      "iterations": 15,
+      "recall": 0.104,
+      "ndcg": 0.05434602773786712,
+      "mrr": 0.03952619047619048,
+      "fit_seconds": 72.9
+    },
+    {
+      "factors": 32,
+      "regularization": 1.4354874613325277,
+      "alpha": 89.07580502211022,
+      "iterations": 10,
+      "recall": 0.15,
+      "ndcg": 0.07760484963408802,
+      "mrr": 0.05568571428571428,
+      "fit_seconds": 45.6
+    },
+    {
+      "factors": 64,
+      "regularization": 6.558577373936026,
+      "alpha": 29.943591942594438,
+      "iterations": 15,
+      "recall": 0.169,
+      "ndcg": 0.09100789530845986,
+      "mrr": 0.06711904761904762,
+      "fit_seconds": 76.0
+    }
+  ]
+}

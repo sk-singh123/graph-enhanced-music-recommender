@@ -1,0 +1,11 @@
+# Shares the main catalogue; product rules suit background music in a café.
+id: calm-cafe
+display_name: Calm Café
+default_strategy: hybrid
+default_activity: Calm
+variety: 0.6
+max_per_artist: 1
+exclude_tags: [metal, death_metal, black_metal, grindcore, hardcore, screamo, noise]
+branding:
+  name: Calm Café
+  primary_color: "#2fae95"

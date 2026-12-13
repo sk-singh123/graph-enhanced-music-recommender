@@ -1,0 +1,23 @@
+{
+  "test_users": 2000,
+  "test_user_digest": "2cb6fe36519ef25d214dfae4066772761c8f9b8419d03cc55306f61dd9cd5210",
+  "baseline": "colisten",
+  "challenger": "ease",
+  "offline_recall_at_10": {
+    "colisten": 0.223,
+    "ease": 0.243
+  },
+  "ab_test_users_per_arm_for_80pct_power": 7013,
+  "interleaving": {
+    "challenger_wins": 265,
+    "baseline_wins": 210,
+    "ties_or_no_click": 1525,
+    "challenger_win_share": 0.5578947368421052,
+    "users_needed_for_80pct_power": 2459
+  },
+  "assumptions": [
+    "A \"click\" is the held-out test song appearing in the list; real clicks are noisier and more frequent.",
+    "Power: two-sided \u03b1 = 0.05, 80% power; A/B uses a two-proportion z-test on per-user hit rate.",
+    "Replay on logged data cannot capture how users react to the new list (presentation and feedback effects)."
+  ]
+}

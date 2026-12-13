@@ -1,0 +1,51 @@
+{
+  "model": "ltr",
+  "train_queries": 4000,
+  "train_queries_with_positive": 2231,
+  "training_digest": "ad3efc655371690a92d9c5b6003b2f65aa1785dd14c87fa6cc0be9d212debcef",
+  "candidate_recall_ceiling_train": 0.55775,
+  "candidate_recall_ceiling_validation": 0.57,
+  "best_iteration": 27,
+  "validation_users": 1000,
+  "validation": {
+    "recall": 0.266,
+    "ndcg": 0.15469218274378577,
+    "mrr": 0.12076825396825396
+  },
+  "params": {
+    "objective": "lambdarank",
+    "metric": "ndcg",
+    "eval_at": [
+      10
+    ],
+    "learning_rate": 0.05,
+    "num_leaves": 31,
+    "min_data_in_leaf": 50,
+    "feature_fraction": 0.9,
+    "bagging_fraction": 0.9,
+    "bagging_freq": 1,
+    "lambdarank_truncation_level": 20,
+    "verbose": -1,
+    "seed": 0,
+    "num_threads": 2
+  },
+  "feature_importance_gain": {
+    "ease": 38009.01348209381,
+    "ease_rank": 7429.138870239258,
+    "bpr_rank": 3806.9809713363647,
+    "log_listeners": 3225.116198539734,
+    "als": 2898.412702560425,
+    "colisten": 2600.0297813415527,
+    "colisten_max": 2403.906898498535,
+    "bpr": 2059.440896987915,
+    "n_sources": 1933.8141918182373,
+    "colisten_rank": 1739.3591051101685,
+    "als_rank": 1415.3436975479126,
+    "content": 1057.5209016799927,
+    "basket_size": 356.9361991882324,
+    "colisten_support": 259.2653045654297,
+    "same_artist": 71.40230178833008,
+    "content_rank": 0.0
+  },
+  "seconds": 114.4
+}

@@ -1,0 +1,417 @@
+{
+  "protocol": "Hash-sampled test users (seed 43; the first 500 are the October study users). Seeds: at most five training songs per user chosen by hash. One hidden test song per user. Models tuned on validation users only.",
+  "test_users": 2000,
+  "test_user_digest": "2cb6fe36519ef25d214dfae4066772761c8f9b8419d03cc55306f61dd9cd5210",
+  "baseline": "colisten",
+  "methods": {
+    "popularity": {
+      "recall_at_10": 0.0465,
+      "ndcg_at_10": 0.024504116378405882,
+      "mrr_at_10": 0.017920634920634917,
+      "map_at_10": 0.017920634920634917,
+      "hit_rate_at_10": 0.0465,
+      "returned": 10.0,
+      "catalog_coverage": 0.00027622674269478915,
+      "exposure_gini": 0.2730142857142857,
+      "long_tail_share": 0.0,
+      "novelty_proxy": 0.0827773618601097,
+      "serendipity": 0.044,
+      "intra_list_similarity": 0.6179316332376091,
+      "artist_variety": 1.0,
+      "duplicate_rate": 0.0,
+      "median_ms": 11.21,
+      "p95_ms": 12.95
+    },
+    "colisten": {
+      "recall_at_10": 0.223,
+      "ndcg_at_10": 0.12491186007218673,
+      "mrr_at_10": 0.09487261904761905,
+      "map_at_10": 0.09487261904761905,
+      "hit_rate_at_10": 0.223,
+      "returned": 10.0,
+      "catalog_coverage": 0.1363376280014995,
+      "exposure_gini": 0.5165463675832127,
+      "long_tail_share": 0.20865,
+      "novelty_proxy": 0.37687486722349994,
+      "serendipity": 0.0465,
+      "intra_list_similarity": 0.6741118913719599,
+      "artist_variety": 0.4029,
+      "duplicate_rate": 0.0,
+      "median_ms": 0.68,
+      "p95_ms": 0.95
+    },
+    "hybrid_pagerank": {
+      "recall_at_10": 0.166,
+      "ndcg_at_10": 0.08758904071115045,
+      "mrr_at_10": 0.06365158730158729,
+      "map_at_10": 0.06365158730158729,
+      "hit_rate_at_10": 0.166,
+      "returned": 10.0,
+      "catalog_coverage": 0.1209281218554545,
+      "exposure_gini": 0.5490348670256159,
+      "long_tail_share": 0.2023,
+      "novelty_proxy": 0.3710803007363188,
+      "serendipity": 0.027,
+      "intra_list_similarity": 0.746856256876762,
+      "artist_variety": 0.43515,
+      "duplicate_rate": 0.0,
+      "median_ms": 33.07,
+      "p95_ms": 50.76
+    },
+    "hybrid_mmr": {
+      "recall_at_10": 0.1745,
+      "ndcg_at_10": 0.09060920283923365,
+      "mrr_at_10": 0.06506388888888888,
+      "map_at_10": 0.06506388888888888,
+      "hit_rate_at_10": 0.1745,
+      "returned": 10.0,
+      "catalog_coverage": 0.1305171359232879,
+      "exposure_gini": 0.5417275132275132,
+      "long_tail_share": 0.20865,
+      "novelty_proxy": 0.36903110810139883,
+      "serendipity": 0.038,
+      "intra_list_similarity": 0.6855522467058488,
+      "artist_variety": 0.5291500000000001,
+      "duplicate_rate": 0.0,
+      "median_ms": 6.52,
+      "p95_ms": 45.81
+    },
+    "als": {
+      "recall_at_10": 0.164,
+      "ndcg_at_10": 0.09296354415633465,
+      "mrr_at_10": 0.07112876984126984,
+      "map_at_10": 0.07112876984126984,
+      "hit_rate_at_10": 0.164,
+      "returned": 10.0,
+      "catalog_coverage": 0.04431466172089261,
+      "exposure_gini": 0.6433246660730187,
+      "long_tail_share": 0.00025,
+      "novelty_proxy": 0.2563102718576444,
+      "serendipity": 0.0535,
+      "intra_list_similarity": 0.6716796479518956,
+      "artist_variety": 0.6124,
+      "duplicate_rate": 0.0,
+      "median_ms": 9.39,
+      "p95_ms": 10.76
+    },
+    "ease": {
+      "recall_at_10": 0.243,
+      "ndcg_at_10": 0.13833464798045567,
+      "mrr_at_10": 0.10616468253968254,
+      "map_at_10": 0.10616468253968254,
+      "hit_rate_at_10": 0.243,
+      "returned": 10.0,
+      "catalog_coverage": 0.1271234930844662,
+      "exposure_gini": 0.5263059444358218,
+      "long_tail_share": 0.13435,
+      "novelty_proxy": 0.33690933639761506,
+      "serendipity": 0.062,
+      "intra_list_similarity": 0.6580792208990386,
+      "artist_variety": 0.50405,
+      "duplicate_rate": 0.0,
+      "median_ms": 8.3,
+      "p95_ms": 9.31
+    },
+    "bpr": {
+      "recall_at_10": 0.1635,
+      "ndcg_at_10": 0.08792041574232927,
+      "mrr_at_10": 0.06487896825396826,
+      "map_at_10": 0.06487896825396826,
+      "hit_rate_at_10": 0.1635,
+      "returned": 10.0,
+      "catalog_coverage": 0.14160566659432156,
+      "exposure_gini": 0.4814922948307092,
+      "long_tail_share": 0.2748,
+      "novelty_proxy": 0.4273904492294089,
+      "serendipity": 0.0405,
+      "intra_list_similarity": 0.6722660097554226,
+      "artist_variety": 0.58265,
+      "duplicate_rate": 0.0,
+      "median_ms": 10.3,
+      "p95_ms": 11.77
+    },
+    "ltr": {
+      "recall_at_10": 0.239,
+      "ndcg_at_10": 0.134444308763356,
+      "mrr_at_10": 0.10230198412698414,
+      "map_at_10": 0.10230198412698414,
+      "hit_rate_at_10": 0.239,
+      "returned": 10.0,
+      "catalog_coverage": 0.1291951936546771,
+      "exposure_gini": 0.54369447159438,
+      "long_tail_share": 0.15145,
+      "novelty_proxy": 0.3346361646341975,
+      "serendipity": 0.0625,
+      "intra_list_similarity": 0.6646249162733048,
+      "artist_variety": 0.52355,
+      "duplicate_rate": 0.0,
+      "median_ms": 20.83,
+      "p95_ms": 31.2
+    }
+  },
+  "october_500_users": {
+    "popularity": {
+      "recall_at_10": 0.05,
+      "ndcg_at_10": 0.027472352960254718
+    },
+    "colisten": {
+      "recall_at_10": 0.24,
+      "ndcg_at_10": 0.1340326298839772
+    },
+    "hybrid_pagerank": {
+      "recall_at_10": 0.186,
+      "ndcg_at_10": 0.09643371685638186
+    },
+    "hybrid_mmr": {
+      "recall_at_10": 0.188,
+      "ndcg_at_10": 0.09289768616359552
+    },
+    "als": {
+      "recall_at_10": 0.184,
+      "ndcg_at_10": 0.10352428467894961
+    },
+    "ease": {
+      "recall_at_10": 0.252,
+      "ndcg_at_10": 0.13985329110567077
+    },
+    "bpr": {
+      "recall_at_10": 0.164,
+      "ndcg_at_10": 0.0869629788149702
+    },
+    "ltr": {
+      "recall_at_10": 0.262,
+      "ndcg_at_10": 0.1353321701542439
+    }
+  },
+  "vs_baseline": {
+    "popularity": {
+      "recall_at_10": {
+        "mean_difference": -0.1765,
+        "ci95": [
+          -0.197,
+          -0.156
+        ],
+        "p_value": 0.0
+      },
+      "ndcg_at_10": {
+        "mean_difference": -0.10040774369378087,
+        "ci95": [
+          -0.11336308008217735,
+          -0.08805040682461744
+        ],
+        "p_value": 0.0
+      }
+    },
+    "hybrid_pagerank": {
+      "recall_at_10": {
+        "mean_difference": -0.057,
+        "ci95": [
+          -0.0705,
+          -0.043
+        ],
+        "p_value": 0.0
+      },
+      "ndcg_at_10": {
+        "mean_difference": -0.0373228193610363,
+        "ci95": [
+          -0.04619870819177884,
+          -0.02866127522036834
+        ],
+        "p_value": 0.0
+      }
+    },
+    "hybrid_mmr": {
+      "recall_at_10": {
+        "mean_difference": -0.0485,
+        "ci95": [
+          -0.063,
+          -0.034487500000000185
+        ],
+        "p_value": 0.0
+      },
+      "ndcg_at_10": {
+        "mean_difference": -0.034302657232953074,
+        "ci95": [
+          -0.04337224407181882,
+          -0.0252939371475309
+        ],
+        "p_value": 0.0
+      }
+    },
+    "als": {
+      "recall_at_10": {
+        "mean_difference": -0.059,
+        "ci95": [
+          -0.075,
+          -0.0425
+        ],
+        "p_value": 0.0
+      },
+      "ndcg_at_10": {
+        "mean_difference": -0.031948315915852094,
+        "ci95": [
+          -0.04291150962085461,
+          -0.020806679072099692
+        ],
+        "p_value": 0.0
+      }
+    },
+    "ease": {
+      "recall_at_10": {
+        "mean_difference": 0.02,
+        "ci95": [
+          0.0095,
+          0.031012499999999818
+        ],
+        "p_value": 0.0
+      },
+      "ndcg_at_10": {
+        "mean_difference": 0.013422787908268905,
+        "ci95": [
+          0.006340882275655943,
+          0.020410767849635095
+        ],
+        "p_value": 0.0
+      }
+    },
+    "bpr": {
+      "recall_at_10": {
+        "mean_difference": -0.0595,
+        "ci95": [
+          -0.0755,
+          -0.0445
+        ],
+        "p_value": 0.0
+      },
+      "ndcg_at_10": {
+        "mean_difference": -0.03699144432985747,
+        "ci95": [
+          -0.04724201950038658,
+          -0.027574762417833583
+        ],
+        "p_value": 0.0
+      }
+    },
+    "ltr": {
+      "recall_at_10": {
+        "mean_difference": 0.016,
+        "ci95": [
+          0.0045,
+          0.0275
+        ],
+        "p_value": 0.0068
+      },
+      "ndcg_at_10": {
+        "mean_difference": 0.009532448691169267,
+        "ci95": [
+          0.001781146241808294,
+          0.017366756095037232
+        ],
+        "p_value": 0.0124
+      }
+    }
+  },
+  "segments": {
+    "user_activity": {
+      "heavy (>15)": {
+        "users": 515,
+        "popularity": 0.035,
+        "colisten": 0.1612,
+        "hybrid_pagerank": 0.1087,
+        "hybrid_mmr": 0.1049,
+        "als": 0.1029,
+        "ease": 0.1592,
+        "bpr": 0.1165,
+        "ltr": 0.1476
+      },
+      "light (\u22645 songs)": {
+        "users": 632,
+        "popularity": 0.0633,
+        "colisten": 0.2468,
+        "hybrid_pagerank": 0.1756,
+        "hybrid_mmr": 0.2009,
+        "als": 0.1962,
+        "ease": 0.2927,
+        "bpr": 0.1962,
+        "ltr": 0.2753
+      },
+      "medium (6\u201315)": {
+        "users": 853,
+        "popularity": 0.041,
+        "colisten": 0.2427,
+        "hybrid_pagerank": 0.1934,
+        "hybrid_mmr": 0.197,
+        "als": 0.177,
+        "ease": 0.2567,
+        "bpr": 0.1676,
+        "ltr": 0.2673
+      }
+    },
+    "target_popularity": {
+      "head (top 10%)": {
+        "users": 1346,
+        "popularity": 0.0691,
+        "colisten": 0.2348,
+        "hybrid_pagerank": 0.1738,
+        "hybrid_mmr": 0.1805,
+        "als": 0.2363,
+        "ease": 0.2637,
+        "bpr": 0.1709,
+        "ltr": 0.263
+      },
+      "tail (bottom 50%)": {
+        "users": 71,
+        "popularity": 0.0,
+        "colisten": 0.0563,
+        "hybrid_pagerank": 0.0704,
+        "hybrid_mmr": 0.0423,
+        "als": 0.0,
+        "ease": 0.0423,
+        "bpr": 0.0423,
+        "ltr": 0.0423
+      },
+      "torso (next 40%)": {
+        "users": 583,
+        "popularity": 0.0,
+        "colisten": 0.2161,
+        "hybrid_pagerank": 0.1595,
+        "hybrid_mmr": 0.1767,
+        "als": 0.0172,
+        "ease": 0.2196,
+        "bpr": 0.1612,
+        "ltr": 0.2075
+      }
+    }
+  },
+  "cold_start": {
+    "1_seed": {
+      "popularity": 0.045,
+      "colisten": 0.127,
+      "hybrid_pagerank": 0.106,
+      "hybrid_mmr": 0.1095,
+      "als": 0.1115,
+      "ease": 0.134,
+      "bpr": 0.116,
+      "ltr": 0.131
+    },
+    "3_seed": {
+      "popularity": 0.045,
+      "colisten": 0.1935,
+      "hybrid_pagerank": 0.144,
+      "hybrid_mmr": 0.1555,
+      "als": 0.1415,
+      "ease": 0.203,
+      "bpr": 0.1455,
+      "ltr": 0.202
+    },
+    "targets_without_training_listeners": 0
+  },
+  "limitations": [
+    "Offline estimate: one hidden song per user; a miss is not proof the list was bad.",
+    "Five-seed baskets mirror the app; models never see the rest of a test user's history.",
+    "EASE models the 20,000 most-listened songs; others can only be reached by other methods.",
+    "Latency is single-process ranking time on a 2-vCPU build machine; it excludes HTTP.",
+    "Novelty is a popularity-based proxy, not observed satisfaction. Serendipity counts hits by an artist absent from the seeds."
+  ],
+  "seconds": 727.2
+}

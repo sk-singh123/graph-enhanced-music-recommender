@@ -278,3 +278,26 @@ In the measured duration example, Love Story produced eight recommendations
 totalling 1,798.406 seconds under a 1,800-second limit. All 50,683 catalog songs
 had valid durations after the catalog rebuild. This verifies one real request,
 not a guarantee that every combination will fill its time limit closely.
+
+## 17 December v2: from course project to deployed platform
+
+**Why.** The October study showed the plain listening baseline recovering more held-out songs than the shipped ranker (0.240 vs 0.188). v2 asks whether trained models can beat that baseline, makes the system fast enough to deploy, and adds what a real customer would need.
+
+**Faster serving with the same answers.** The engine now reads a compact bundle in memory instead of querying SQLite on every request. On 200 test baskets, p95 ranking time fell from 344 ms to 66 ms, and all 200 lists were identical to the old engine's (`results/serving_benchmark.json`). Serving data shrank from 612 MB to 59 MB, about 116 MB with every model.
+
+**Trained models, measured fairly.** ALS, BPR, EASE and a learned LightGBM ranker were tuned on validation listeners only. On 2,000 untouched test listeners (the first 500 are October's users, whose numbers were reproduced exactly):
+
+| | Recall@10 | Change vs listening baseline |
+|---|---|---|
+| Listening baseline (co-listening) | 0.223 | — |
+| EASE | 0.243 | +0.020 (95% CI +0.009 to +0.031) |
+| Learned ranker (LambdaRank) | 0.239 | +0.016 (CI +0.004 to +0.028) |
+| October upgraded hybrid | 0.174 | −0.049 |
+
+EASE helps light listeners most (+4.6 points) and does not help heavy listeners. It recommends fewer long-tail songs (13% vs 21%).
+
+**AI features without invented songs.** Descriptions such as "sad acoustic songs for a rainy evening" become a structured request. Songs always come from the catalogue: 0 unknown IDs across 20 test prompts. Semantic search scored P@10 0.940 against 0.852 for keyword search on 50 judged queries. An MCP server lets Claude Desktop use the recommender.
+
+**Ready for customers.** One command turns a customer CSV into a working catalogue with a plain-language data report. Each customer gets YAML rules or an isolated catalogue, there are Python/TypeScript SDKs and a website widget, feedback flows into champion/challenger retraining, and there's a Grafana dashboard and a runbook.
+
+**Remaining limits.** These are offline estimates, not live outcomes. LLM quality with a real provider was not measured. Latency comes from a 2-vCPU machine. The public deployment needs the owner's accounts (see `docs/fde/deployment-guide.md`).

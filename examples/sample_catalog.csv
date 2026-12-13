@@ -1,0 +1,303 @@
+track_id,name,artist,tags,genre,duration_ms,danceability,energy,acousticness,valence,tempo,loudness
+SAMPLE0000,Silent Machines,The Satellite Lines,metal,metal,300581,0.356,1,0,0.409,147,-3.2
+SAMPLE0001,Ocean City,The Midnight City,"ambient, chillout",electronic,278178,0.179,0.445,0.635,0.472,110,-10.3
+SAMPLE0002,Echo Rain,The Glass Skies,"dance, pop, female_vocalists",pop,220762,0.575,0.779,0.323,0.819,152,-7.6
+SAMPLE0003,Glass Machines,The Honey Lights,"singer_songwriter, acoustic",folk,155914,0.555,0.259,0.743,0.36,97,-5.5
+SAMPLE0004,Thunder Dreams,The Static Lights,"mellow, downtempo, chillout, ambient",electronic,267751,0.371,0.356,0.583,0.497,140,-10.9
+SAMPLE0005,Lonely Stars,The Electric Waves,"folk, singer_songwriter",folk,171753,0.489,0.378,0.864,0.587,145,-12.0
+SAMPLE0006,Neon Road,The Falling Road,"female_vocalists, dance",pop,309858,0.479,0.63,0.097,0.616,149,-6.8
+SAMPLE0007,Hollow Bloom,The Falling Lights,"alternative, indie_rock, indie",rock,254589,0.442,0.685,0.187,0.546,96,-9.2
+SAMPLE0008,Wild Lines,The Midnight City,chillout,electronic,150061,0.314,0.239,0.657,0.348,79,-4.4
+SAMPLE0009,Golden Stars,The Paper Lines,"acoustic, singer_songwriter",folk,274295,0.617,0.463,0.984,0.444,131,-10.6
+SAMPLE0010,Paper Machines,The Velvet Lights,,,285353,0.742,0.343,0.433,0.388,139,-3.9
+SAMPLE0011,Glass Stars,The Wild Rain,piano,jazz,218449,0.239,0.27,0.647,0.617,139,-5.4
+SAMPLE0012,Morning Dreams,The Paper Lines,"pop, female_vocalists, dance",pop,209438,0.793,0.883,0.107,0.39,105,-8.8
+SAMPLE0013,Honey Lines,The Paper Dreams,"heavy_metal, hard_rock",metal,245587,0.449,0.947,0,0.32,131,-7.1
+SAMPLE0014,Crimson Stars,The Wild Road,"alternative, indie",rock,181432,0.727,0.487,0.25,0.363,92,-9.2
+SAMPLE0015,Midnight Bloom,The Paper Lines,"dance, female_vocalists, pop",pop,172261,0.738,0.678,0.198,0.799,129,-5.1
+SAMPLE0016,Echo Lines,The Velvet Lights,"ambient, chillout, mellow, downtempo",electronic,153733,0.509,0.116,0.659,0.52,87,-9.2
+SAMPLE0017,Electric Hearts,The Paper Dreams,"metal, heavy_metal",metal,281376,0.409,1,0.013,0.425,86,-13.3
+SAMPLE0018,Hollow Stars,The Glass Skies,"female_vocalists, dance, pop",pop,289414,0.833,0.867,0.295,0.601,147,-14.0
+SAMPLE0019,Silent Road,The Velvet Lights,"chillout, ambient, mellow, downtempo",electronic,285882,0.315,0.274,0.541,0.155,77,-11.3
+SAMPLE0020,River Bloom,The Velvet Hearts,hard_rock,metal,268535,0.212,1.7,0.131,0.232,148,-3.3
+SAMPLE0021,Electric Machines,The Falling City,"lounge, piano",jazz,283104,0.674,0.233,0.905,0.349,103,-3.8
+SAMPLE0022,Hollow Road,The Paper Dreams,"metal, heavy_metal",metal,265898,0.328,1,0,0.336,108,-5.4
+SAMPLE0023,Honey Stars,The Velvet Lights,"downtempo, mellow, chillout",electronic,272614,0.506,0.591,0.389,0.483,155,-4.8
+SAMPLE0024,Honey City,The Falling City,"ambient, downtempo, chillout, mellow",electronic,233499,0.546,0.363,0.43,0.513,160,-13.8
+SAMPLE0025,Ocean Lines,The Paper Lines,"female_vocalists, pop",pop,179582,0.961,0.73,0.206,0.74,103,-11.0
+SAMPLE0026,Northern Bloom,The River Lines,"mellow, ambient",electronic,217792,0.326,0.383,0.36,0.387,111,-13.0
+SAMPLE0027,Honey Road,The Falling Lights,"indie, indie_rock",rock,154412,0.407,0.439,0.454,0.619,78,-11.1
+SAMPLE0028,Hollow Hearts,The Midnight City,"mellow, downtempo, chillout",electronic,161326,0.363,0.285,0.555,0.445,76,-12.0
+SAMPLE0029,Morning Fire,The Glass City,"pop, dance, female_vocalists",pop,281095,0.705,0.666,0.278,0.385,74,-13.8
+SAMPLE0030,Falling Dreams,The Falling City,"lounge, jazz, piano",jazz,177861,0.405,0.154,0.616,0.424,999,-3.3
+SAMPLE0031,Honey Dreams,The Glass City,dance,pop,202068,0.843,0.587,0.07,0.658,114,-3.2
+SAMPLE0032,Neon Lights,The Static Lights,"mellow, chillout, ambient",electronic,172147,0.39,0.199,0.181,0.388,146,-11.3
+SAMPLE0033,River Rain,The Falling Road,pop,pop,220526,0.662,0.781,0.463,0.673,140,-10.4
+SAMPLE0034,Glass Dreams,The River Lights,"indie, alternative",rock,237905,0.45,0.692,0.17,0.499,134,-5.5
+SAMPLE0035,Northern Lights,The River Skies,indie_rock,rock,303826,0.575,0.607,0.221,0.582,144,-3.5
+SAMPLE0036,Ghost Machines,The Velvet Lights,"ambient, mellow, downtempo, chillout",electronic,224495,0.422,0.13,0.719,0.462,135,-7.1
+SAMPLE0037,Golden Skies,The Falling City,"piano, jazz, lounge",jazz,172306,0.563,0.312,0.664,0.593,127,-7.9
+SAMPLE0038,Morning Skies,The Summer Stars,"indie, indie_rock, alternative",rock,150868,0.506,0.612,0.484,0.395,81,-6.7
+SAMPLE0039,Thunder Machines,The Lonely Lines,"indie_rock, indie",rock,219614,0.569,0.801,0.271,0.673,128,-8.6
+SAMPLE0040,Midnight Rain,The Paper Lines,"acoustic, folk, singer_songwriter",folk,170308,0.363,0.237,0.743,0.3,149,-7.8
+SAMPLE0041,Crimson Hearts,The Wild Road,"indie_rock, indie",rock,207067,0.505,0.511,0.117,0.486,129,-5.6
+SAMPLE0042,Electric Fire,The Lonely Fire,lounge,jazz,154588,0.488,0.346,0.312,0.534,104,-9.7
+SAMPLE0043,Midnight Lines,The Morning Stars,metal,metal,287380,0.392,1,0,0.197,105,-4.2
+SAMPLE0044,Velvet Rain,The Ghost Road,"dance, pop",pop,191698,0.89,0.753,0.053,0.781,88,-9.4
+SAMPLE0045,Wild Lights,The Paper Lines,"folk, acoustic",folk,238676,0.482,0.249,1,0.365,164,-10.8
+SAMPLE0046,Midnight City,The Ghost Road,"female_vocalists, pop",pop,244557,0.93,0.659,0.209,0.673,76,-4.8
+SAMPLE0047,Morning Road,The Falling Road,dance,pop,264357,0.672,0.745,0,0.964,73,-5.1
+SAMPLE0048,Falling Skies,The Satellite Stars,singer_songwriter,folk,171122,0.635,0.36,0.659,0.511,152,-4.4
+SAMPLE0049,River Skies,The Crimson Stars,jazz,jazz,273780,0.416,0.35,0.693,0.746,153,-11.1
+SAMPLE0050,Glass Rain,The Satellite Lines,"hard_rock, heavy_metal, metal",metal,193865,0.371,0.883,0,0.299,140,-11.6
+SAMPLE0051,Hollow City,The Paper Lines,female_vocalists,pop,200438,0.753,0.824,0.051,0.714,117,-11.2
+SAMPLE0052,Neon Machines,The Paper Dreams,"heavy_metal, hard_rock",metal,287407,0.424,1,0.022,0.159,143,-3.4
+SAMPLE0053,Ghost Skies,The Static Lights,"chillout, downtempo",electronic,215130,0.321,0.415,0.406,0.443,72,-12.6
+SAMPLE0054,Honey Bloom,The Paper Skies,"singer_songwriter, acoustic",folk,150046,0.698,0.423,0.982,0.386,129,-3.3
+SAMPLE0055,Paper Dreams,The Satellite Lines,metal,metal,286935,0.457,0.91,0.105,0.134,167,-4.2
+SAMPLE0056,Falling Bloom,The River Skies,indie,rock,182938,0.579,0.868,0.188,0.419,86,-7.1
+SAMPLE0057,Morning City,The Wild Rain,"jazz, piano, lounge",jazz,228734,0.343,0.276,0.635,0.605,146,-14.0
+SAMPLE0058,Glass Rain,The Satellite Rain,"lounge, jazz",jazz,274598,0.351,0.275,0.822,0.573,153,-10.6
+SAMPLE0059,Electric Rain,The Summer Stars,"alternative, indie_rock, indie",rock,217438,0.568,0.725,0.154,0.602,159,-10.3
+SAMPLE0060,Lonely Stars,The Electric Waves,"folk, singer_songwriter",folk,226575,0.44,0.158,0.938,0.755,109,-5.6
+SAMPLE0061,Velvet Rain,The Paper Dreams,heavy_metal,metal,227314,0.53,1,0,0.137,132,-9.4
+SAMPLE0062,Echo Road,The Falling Lights,"indie, alternative",rock,156194,0.616,0.589,0.29,0.514,120,-9.1
+SAMPLE0063,Thunder Lights,The Golden Skies,pop,pop,236309,0.814,0.912,0.017,0.729,109,-6.7
+SAMPLE0064,Lonely Waves,The Paper Lines,"folk, singer_songwriter",folk,150752,0.493,0.323,0.631,0.57,141,-3.4
+SAMPLE0065,Summer Waves,The Morning Stars,"heavy_metal, metal",metal,162912,0.378,0.844,0,0.266,111,-10.0
+SAMPLE0066,Neon Stars,The Echo Dreams,"jazz, lounge",jazz,160656,0.405,0.394,0.714,0.509,94,-5.8
+SAMPLE0067,Lonely Fire,The Paper Lines,"female_vocalists, pop",pop,218726,0.746,0.566,0.24,0.704,162,-5.7
+SAMPLE0068,Neon Dreams,The Lonely Lines,indie_rock,rock,272091,0.664,0.566,0.249,0.627,133,-12.5
+SAMPLE0069,Silent Hearts,The Crimson Stars,"lounge, jazz, piano",jazz,235930,0.586,0.198,0.734,0.392,135,-11.8
+SAMPLE0070,Velvet City,The Falling City,chillout,electronic,276272,0.349,0.265,0.747,0.369,79,-11.1
+SAMPLE0071,Electric Lights,The River Skies,"indie_rock, alternative",rock,195401,0.562,0.724,0.119,0.377,165,-8.1
+SAMPLE0072,Glass Fire,The Midnight City,"ambient, downtempo, mellow",electronic,218245,0.478,0.386,0.502,0.469,144,-11.9
+SAMPLE0073,Summer Fire,The Lonely Lines,alternative,rock,287968,0.575,0.817,0.04,0.198,83,-14.0
+SAMPLE0074,Hollow Waves,The Satellite Hearts,heavy_metal,metal,211051,0.457,0.973,0.176,0.273,79,-9.9
+SAMPLE0075,Hollow Lines,The River Lines,"chillout, mellow, downtempo",electronic,207054,0.556,0.326,0.989,0.539,74,-7.4
+SAMPLE0076,Neon Waves,The Morning Stars,"hard_rock, heavy_metal",metal,198534,0.365,0.887,0.158,0.328,131,-13.3
+SAMPLE0077,Summer Stars,The Electric Hearts,"chillout, ambient",electronic,192910,0.374,0.357,0.678,0.387,123,-3.5
+SAMPLE0078,Thunder Lines,The Glass City,"dance, female_vocalists",pop,154774,1,0.445,0.098,0.81,163,-9.5
+SAMPLE0079,Static Road,The Wild Road,"indie, alternative",rock,256487,0.449,0.546,0.259,0.437,76,-7.9
+SAMPLE0080,Midnight Lines,The Satellite Stars,"acoustic, folk, singer_songwriter",folk,241211,0.42,0.442,0.901,0.424,132,-5.7
+SAMPLE0081,Glass Road,The Paper Dreams,heavy_metal,metal,232451,0.659,1,0,0.468,149,-6.4
+SAMPLE0082,Morning Bloom,The Falling City,"mellow, ambient",electronic,201409,0.486,0.233,0.524,0.519,136,-12.3
+SAMPLE0083,Paper Road,The Glass Skies,female_vocalists,pop,200487,0.899,0.789,0.152,0.717,111,-12.7
+SAMPLE0084,Falling Stars,The Satellite Hearts,"singer_songwriter, acoustic",folk,230795,0.34,0.237,0.779,0.34,126,-12.0
+SAMPLE0085,Echo Rain,The Wild Road,"indie, indie_rock",rock,312155,0.575,0.469,0.308,0.623,83,-13.3
+SAMPLE0086,Static Waves,The Glass Skies,dance,pop,282210,0.715,0.748,0.117,0.712,163,-10.5
+SAMPLE0087,Midnight Hearts,The Falling City,"lounge, jazz, piano",jazz,167401,0.695,0.295,0.731,0.478,132,-10.8
+SAMPLE0088,Ghost Bloom,The Falling City,"chillout, downtempo",electronic,310024,0.453,0.229,0.577,0.342,128,-12.4
+SAMPLE0089,Crimson Dreams,The Falling City,"lounge, jazz, piano",jazz,247587,0.574,0.317,0.849,0.789,156,-10.4
+SAMPLE0090,Silent Bloom,The Paper Lines,"folk, singer_songwriter",folk,316807,0.646,0.057,0.711,0.492,158,-4.3
+SAMPLE0091,Northern Skies,The Electric Hearts,"ambient, downtempo, mellow, chillout",electronic,301351,0.515,0.385,0.576,0.442,148,-5.8
+SAMPLE0092,Glass Skies,The Falling Lights,"indie_rock, alternative",rock,150469,0.548,0.515,0.207,0.663,123,-8.4
+SAMPLE0093,Golden Rain,The Falling Lights,alternative,rock,161949,0.559,0.601,0.215,0.545,115,-8.1
+SAMPLE0094,Satellite Fire,The Electric Waves,"folk, singer_songwriter, acoustic",folk,313559,0.483,0.238,1,0.469,160,-12.4
+SAMPLE0095,Midnight Stars,The Electric Hearts,"ambient, downtempo",electronic,219268,0.49,0.292,0.609,0.171,146,-6.9
+SAMPLE0096,Echo Skies,The Honey Lights,"acoustic, folk, singer_songwriter",folk,150104,0.592,0.34,0.777,0.499,77,-4.0
+SAMPLE0097,Neon Lines,The Electric Hearts,"downtempo, mellow",electronic,202302,0.279,0.28,0.425,0.301,148,-12.1
+SAMPLE0098,Midnight Fire,The Glass City,"pop, dance, female_vocalists",pop,248345,0.861,0.585,0,0.793,127,-12.1
+SAMPLE0099,Northern Dreams,The Electric Hearts,chillout,electronic,237953,0.662,0.128,0.588,0.367,76,-11.1
+SAMPLE0100,Ghost City,The Lonely Fire,"piano, lounge, jazz",jazz,318297,0.729,0.19,0.823,0.623,91,-11.1
+SAMPLE0101,Thunder Dreams,The Satellite Lines,hard_rock,metal,235687,0.442,1,0,0.23,150,-3.9
+SAMPLE0102,Crimson Rain,The Satellite Rain,"piano, jazz, lounge",jazz,264613,0.584,0.276,0.859,0.41,120,-7.2
+SAMPLE0103,Satellite Road,The Lonely Lines,indie,rock,157052,0.678,0.708,0.424,0.781,159,-13.7
+SAMPLE0104,Golden Machines,The River Lights,"alternative, indie, indie_rock",rock,162239,0.697,0.664,0.105,0.667,138,-4.2
+SAMPLE0105,Honey City,The Lonely Lines,indie,rock,203929,0.559,0.63,0.501,0.417,166,-7.0
+SAMPLE0106,Crimson Lights,The Falling Road,pop,pop,319428,0.779,0.851,0.128,0.761,102,-3.8
+SAMPLE0107,Honey Bloom,The Falling Lights,"indie_rock, alternative",rock,225405,0.528,0.58,0.14,0.567,168,-12.9
+SAMPLE0108,Honey Hearts,The Echo Dreams,"piano, jazz, lounge",jazz,300612,0.531,0.234,0.781,0.551,167,-5.7
+SAMPLE0109,Neon Waves,The Falling Lights,"indie, indie_rock",rock,198370,0.707,0.567,0.389,0.462,143,-3.6
+SAMPLE0110,Electric Machines,The Falling Road,dance,pop,193461,0.882,0.859,0.335,0.853,159,-7.8
+SAMPLE0111,Morning Waves,The Electric Hearts,"chillout, downtempo, ambient",electronic,172589,0.297,0.381,0.429,0.473,124,-4.1
+SAMPLE0112,Silent City,The Falling City,"jazz, lounge, piano",jazz,289341,0.348,0.198,0.675,0.531,144,-10.4
+SAMPLE0113,Hollow Stars,The Velvet Lights,"downtempo, mellow, ambient",electronic,217426,0.395,0.27,0.257,0.459,100,-8.4
+SAMPLE0114,Glass Bloom,The Velvet Hearts,"hard_rock, metal, heavy_metal",metal,214901,0.373,0.759,0,0.372,94,-11.2
+SAMPLE0115,Silent Stars,The Electric Hearts,downtempo,electronic,250724,0.49,0.355,0.468,0.495,105,-11.8
+SAMPLE0116,Northern Dreams,The Electric Hearts,"mellow, chillout, ambient, downtempo",electronic,264433,0.401,0.167,0.41,0.301,88,-11.2
+SAMPLE0117,Neon Machines,The Satellite Stars,acoustic,folk,300464,0.302,0.21,0.951,0.303,153,-4.3
+SAMPLE0118,Ghost Road,The Satellite Hearts,"metal, heavy_metal, hard_rock",metal,232054,0.389,1,0.091,0.245,121,-6.2
+SAMPLE0119,Northern City,The Falling City,"mellow, chillout, downtempo, ambient",electronic,235997,0.471,0.183,0.175,0.421,74,-11.2
+SAMPLE0120,Silent Machines,The Morning Stars,hard_rock,metal,241280,0.526,1,0,0.251,135,-13.8
+SAMPLE0121,Ocean Waves,The Ghost Road,"female_vocalists, dance",pop,205073,0.826,0.745,0,0.726,163,-3.2
+SAMPLE0122,Morning Hearts,The Glass Skies,"dance, female_vocalists",pop,254774,0.794,0.768,0.296,0.664,156,-10.1
+SAMPLE0123,Paper Dreams,The Summer Hearts,"hard_rock, heavy_metal",metal,288169,0.779,0.851,0.15,0.267,91,-12.6
+SAMPLE0124,Morning Dreams,The Lonely Lines,"alternative, indie",rock,188342,0.447,0.737,0.342,0.299,129,-3.0
+SAMPLE0125,Morning Road,The Lonely Fire,"lounge, jazz",jazz,220103,0.448,0.125,0.88,0.531,131,-14.0
+SAMPLE0126,Lonely Dreams,The Velvet Hearts,"heavy_metal, hard_rock, metal",metal,277118,0.246,0.994,0,0.204,108,-4.6
+SAMPLE0127,Midnight Lines,The Falling Lights,"indie, indie_rock",rock,315979,0.397,0.513,0.262,0.545,107,-11.2
+SAMPLE0128,Satellite Road,The Electric Hearts,"downtempo, mellow",electronic,240818,0.468,0.22,0.379,0.485,148,-4.2
+SAMPLE0129,Ghost Skies,The River Skies,"indie_rock, indie, alternative",rock,205863,0.356,0.562,0.02,0.593,141,-12.7
+SAMPLE0130,Velvet Road,The Electric Waves,"acoustic, folk",folk,276974,0.384,0.314,0.709,0.458,139,-7.4
+SAMPLE0131,Silent Waves,The Wild Road,"alternative, indie_rock",rock,227808,0.613,0.502,0,0.649,79,-12.0
+SAMPLE0132,Morning Stars,The Ghost Road,pop,pop,309822,0.938,0.806,0.368,0.749,82,-8.4
+SAMPLE0133,Golden Hearts,The Crimson Stars,piano,jazz,258944,0.423,0.223,0.774,0.462,130,-5.4
+SAMPLE0134,Electric Fire,The Lonely Fire,"lounge, piano",jazz,215948,0.288,0.225,0.64,0.767,121,-10.3
+SAMPLE0135,Ocean Waves,The Velvet Hearts,hard_rock,metal,279025,0.428,0.816,0,0.392,145,-3.3
+SAMPLE0136,River City,The River Skies,"alternative, indie_rock, indie",rock,254459,0.546,0.613,0.35,0.752,147,-5.6
+SAMPLE0137,Ocean Skies,The Falling Lights,"indie_rock, indie, alternative",rock,205705,0.715,0.642,0.198,0.447,154,-12.0
+SAMPLE0138,Static Bloom,The River Lights,alternative,rock,153519,0.398,0.764,0.285,0.35,103,-4.5
+SAMPLE0139,Static Hearts,The River Lines,"chillout, downtempo, mellow",electronic,280486,0.419,0.286,0.661,0.549,143,-6.3
+SAMPLE0140,Hollow Lights,The Satellite Stars,singer_songwriter,folk,251487,0.135,0.089,0.812,0.391,168,-9.5
+SAMPLE0141,Midnight Stars,The Electric Hearts,"downtempo, chillout, ambient, mellow",electronic,151253,0.628,0.31,0.736,0.38,97,-4.4
+SAMPLE0142,Crimson Hearts,The Static Lights,"downtempo, mellow, chillout",electronic,163143,0.318,0.449,0.477,0.337,167,-13.1
+SAMPLE0143,Honey Rain,The Lonely Fire,"piano, lounge",jazz,163804,0.496,0.282,0.873,0.566,149,-13.1
+SAMPLE0144,Glass Machines,The Glass City,"pop, dance, female_vocalists",pop,232910,0.644,0.866,0,0.818,88,-3.4
+SAMPLE0145,Lonely Stars,The Midnight City,"mellow, downtempo",electronic,251118,0.473,0.17,0.472,0.599,112,-10.8
+SAMPLE0146,Echo Stars,The Falling Lights,"alternative, indie_rock, indie",rock,189615,0.467,0.539,0.024,0.609,118,-9.7
+SAMPLE0147,Echo Bloom,The Paper Lines,acoustic,folk,224267,0.41,0.202,0.842,0.52,167,-4.2
+SAMPLE0148,Glass Road,The River Lights,"indie, indie_rock, alternative",rock,240925,0.404,0.568,0.133,0.511,170,-5.7
+SAMPLE0149,Glass Lines,The Satellite Hearts,hard_rock,metal,253676,0.32,0.938,0.014,0.5,119,-8.9
+SAMPLE0150,Falling Bloom,The River Skies,"indie, alternative",rock,254382,0.326,0.477,0.359,0.404,131,-8.4
+SAMPLE0151,Electric Dreams,The Paper Dreams,metal,metal,197367,0.434,0.827,0,0.247,169,-8.3
+SAMPLE0152,Velvet Hearts,The Velvet Lights,"ambient, chillout, downtempo, mellow",electronic,171427,0.54,0.435,0.418,0.52,72,-13.0
+SAMPLE0153,Satellite Rain,The Morning Stars,"hard_rock, metal, heavy_metal",metal,223354,0.14,1,0.044,0.079,86,-11.2
+SAMPLE0154,Wild Dreams,The River Lights,indie_rock,rock,171930,0.581,0.605,0.122,0.637,132,-3.6
+SAMPLE0155,Echo Stars,The Lonely Lines,"indie, alternative",rock,217421,0.513,0.679,0.478,0.645,134,-9.7
+SAMPLE0156,Silent Waves,The Honey Lights,singer_songwriter,folk,208123,0.584,0.553,0.889,0.435,140,-4.0
+SAMPLE0157,Northern Bloom,The Falling Lights,"alternative, indie_rock, indie",rock,176491,0.674,0.759,0.417,0.433,108,-7.5
+SAMPLE0158,Morning Lights,The Honey Lights,"acoustic, singer_songwriter",folk,217373,0.36,0.374,0.756,0.539,88,-3.9
+SAMPLE0159,Hollow Machines,The Wild Road,indie,rock,191145,0.626,0.563,0.47,0.403,165,-12.5
+SAMPLE0160,Paper City,The Honey Lights,singer_songwriter,folk,169701,0.346,0.332,0.911,0.327,150,-10.0
+SAMPLE0161,Velvet Machines,The Paper Lines,pop,pop,268325,0.687,0.728,0.215,0.681,122,-11.3
+SAMPLE0162,Northern Lines,The Summer Stars,"indie_rock, indie",rock,218333,0.445,0.606,0.298,0.466,135,-13.4
+SAMPLE0163,Falling Rain,The Morning Stars,"metal, heavy_metal",metal,202853,0.525,0.897,0.014,0.388,100,-12.9
+SAMPLE0164,Static Road,The Falling Road,female_vocalists,pop,226945,0.856,0.885,0.016,0.801,135,-12.5
+SAMPLE0165,Ocean Fire,The Wild Road,indie_rock,rock,264098,0.669,0.631,0.237,0.575,93,-8.3
+SAMPLE0166,Honey Road,The Satellite Hearts,hard_rock,metal,170779,0.52,0.699,0,0.098,92,-11.7
+SAMPLE0167,Satellite Fire,The Paper Dreams,metal,metal,167221,0.348,0.784,0.165,0.075,136,-5.1
+SAMPLE0168,Glass Stars,The Paper Lines,"pop, female_vocalists",pop,257352,0.865,0.677,0.216,0.682,93,-7.8
+SAMPLE0169,River Road,The Ghost Road,"dance, pop, female_vocalists",pop,286268,1,0.619,0.252,0.799,101,-5.0
+SAMPLE0170,Honey City,The Golden Skies,"pop, dance, female_vocalists",pop,279709,0.724,0.759,0.172,0.689,101,-3.4
+SAMPLE0171,Echo Road,The Satellite Hearts,metal,metal,231766,0.399,1,0.073,0.31,159,-5.9
+SAMPLE0172,Neon Lines,The Summer Hearts,"hard_rock, heavy_metal, metal",metal,266447,0.593,1,0.013,0.264,85,-8.9
+SAMPLE0173,Northern Lights,The Falling City,jazz,jazz,256338,0.612,0.2,0.712,0.635,155,-7.7
+SAMPLE0174,Silent Hearts,The Satellite Stars,"acoustic, singer_songwriter, folk",folk,253712,0.489,0.293,0.771,0.542,112,-6.1
+SAMPLE0175,Summer Skies,The Golden Skies,dance,pop,285626,0.86,0.894,0.003,0.943,154,-7.0
+SAMPLE0176,Paper Skies,The Ghost Road,pop,pop,235026,0.62,0.808,0.215,0.759,120,-5.5
+SAMPLE0177,Morning Hearts,The Satellite Hearts,folk,folk,318184,0.255,0.115,0.729,0.332,74,-7.2
+SAMPLE0178,Paper Skies,The Summer Hearts,heavy_metal,metal,212036,0.494,0.89,0,0.463,85,-13.3
+SAMPLE0179,Northern Lights,The Falling City,"piano, jazz",jazz,265337,0.545,0.345,0.667,0.668,106,-11.0
+SAMPLE0180,Thunder Skies,The River Skies,"indie_rock, indie",rock,251358,0.607,0.78,0.103,0.537,148,-8.7
+SAMPLE0181,Neon Dreams,The Glass City,"pop, female_vocalists",pop,284335,0.446,0.66,0,0.915,90,-4.5
+SAMPLE0182,Wild Skies,The Satellite Lines,"heavy_metal, hard_rock",metal,224663,0.46,0.862,0.044,0.309,140,-13.3
+SAMPLE0183,Hollow Stars,The Glass Skies,female_vocalists,pop,251682,0.807,0.653,0.162,0.605,156,-5.9
+SAMPLE0184,Static Waves,The Velvet Lights,"downtempo, ambient, chillout",electronic,311558,0.376,0.238,0.528,0.355,165,-3.9
+SAMPLE0185,Northern Bloom,The Echo Dreams,"piano, jazz, lounge",jazz,177094,0.704,0.306,0.579,0.478,143,-12.4
+SAMPLE0186,Echo Lines,The Velvet Hearts,heavy_metal,metal,268563,0.365,0.827,0,0.389,137,-7.9
+SAMPLE0187,Morning Waves,The Paper Lines,singer_songwriter,folk,280953,0.376,0.369,0.639,0.4,125,-7.7
+SAMPLE0188,Midnight Waves,The Satellite Hearts,"hard_rock, metal",metal,235411,0.436,1,0.035,0.291,76,-11.2
+SAMPLE0189,Glass Skies,The Crimson Stars,"piano, lounge",jazz,285645,0.589,0.128,0.579,0.607,75,-7.5
+SAMPLE0190,Hollow Hearts,The Glass Skies,"pop, female_vocalists, dance",pop,257352,0.664,0.836,0.005,0.691,94,-3.4
+SAMPLE0191,Summer Rain,The Crimson Stars,"piano, lounge, jazz",jazz,194753,0.425,0.387,0.792,0.597,92,-12.8
+SAMPLE0192,Honey Waves,The Falling Road,"dance, pop, female_vocalists",pop,284114,0.817,0.995,0.114,0.772,142,-7.4
+SAMPLE0193,Satellite Stars,The Glass Skies,"female_vocalists, pop, dance",pop,152813,0.774,0.65,0.146,0.74,108,-9.6
+SAMPLE0194,Satellite Hearts,The Electric Hearts,downtempo,electronic,195926,0.298,0.302,0.483,0.572,138,-8.3
+SAMPLE0195,Satellite Dreams,The Velvet Lights,"chillout, mellow, ambient, downtempo",electronic,157611,0.509,0.343,0.279,0.369,148,-9.3
+SAMPLE0196,Morning Hearts,The Falling Lights,"alternative, indie_rock, indie",rock,212459,0.506,0.658,0.244,0.555,144,-13.3
+SAMPLE0197,Hollow Lines,The Paper Dreams,"metal, hard_rock",metal,207684,0.523,0.819,0.145,0.268,149,-11.4
+SAMPLE0198,River Road,The Satellite Hearts,"metal, heavy_metal, hard_rock",metal,269391,0.346,1,0.156,0.265,78,-11.3
+SAMPLE0199,Ghost Machines,The Paper Lines,"folk, acoustic, singer_songwriter",folk,254490,0.548,0.203,0.874,0.364,92,-12.1
+SAMPLE0200,Silent Hearts,The Paper Lines,"acoustic, singer_songwriter",folk,180116,0.326,0.509,0.761,0.599,85,-9.4
+SAMPLE0201,Falling Dreams,The Glass Skies,"pop, dance",pop,224340,0.678,0.856,0.145,0.777,89,-11.3
+SAMPLE0202,Midnight Dreams,The Static Lights,"downtempo, ambient, mellow",electronic,272435,0.562,0.114,0.56,0.494,162,-9.5
+SAMPLE0203,Glass Rain,The Morning Stars,"metal, hard_rock, heavy_metal",metal,184326,0.794,0.77,0,0.227,117,-8.1
+SAMPLE0204,Echo Skies,The Satellite Stars,folk,folk,182188,0.427,0.253,0.967,0.293,167,-9.8
+SAMPLE0205,Glass Hearts,The Velvet Lights,"chillout, ambient, mellow, downtempo",electronic,234157,0.546,0.534,0.742,0.51,134,-5.7
+SAMPLE0206,Midnight Machines,The Paper Dreams,"metal, hard_rock",metal,225646,0.534,1,0,0.419,129,-5.5
+SAMPLE0207,Northern Road,The Static Lights,ambient,electronic,242125,0.472,0.284,0.462,0.272,121,-10.1
+SAMPLE0208,Silent Fire,The Electric Hearts,ambient,electronic,309623,0.431,0.111,0.533,0.409,90,-9.3
+SAMPLE0209,Golden City,The Glass City,"pop, dance, female_vocalists",pop,297993,0.833,0.618,0.131,0.66,125,-6.6
+SAMPLE0210,Neon Lights,The Glass Skies,"dance, pop, female_vocalists",pop,214082,0.736,0.72,0.063,0.939,114,-5.8
+SAMPLE0211,Static Machines,The River Skies,"indie_rock, indie, alternative",rock,288234,0.795,0.755,0.004,0.627,158,-8.5
+SAMPLE0212,Ocean Hearts,The Honey Lights,"singer_songwriter, folk, acoustic",folk,284186,0.569,0.129,0.772,0.455,159,-4.9
+SAMPLE0213,Northern Road,The Lonely Fire,"jazz, piano, lounge",jazz,215454,0.571,0.283,0.67,0.593,151,-10.6
+SAMPLE0214,Ghost Machines,The Static Lights,"mellow, chillout, ambient, downtempo",electronic,285104,0.427,0.24,0.382,0.256,87,-4.3
+SAMPLE0215,Satellite Lines,The Velvet Lights,"ambient, mellow",electronic,180925,0.256,0.239,0.586,0.555,146,-3.2
+SAMPLE0216,Electric Lights,The Satellite Stars,"acoustic, folk, singer_songwriter",folk,277561,0.461,0.341,0.835,0.528,159,-10.6
+SAMPLE0217,Silent Waves,The Midnight City,"mellow, ambient, downtempo, chillout",electronic,194065,0.416,0.287,0.171,0.466,132,-13.1
+SAMPLE0218,Thunder Lines,The Paper Lines,"pop, dance",pop,263833,0.541,0.765,0.101,0.852,81,-6.9
+SAMPLE0219,Morning Dreams,The Summer Hearts,metal,metal,157253,0.519,0.939,0.09,0.391,151,-8.2
+SAMPLE0220,Paper Bloom,The Falling City,"ambient, downtempo, chillout",electronic,319687,0.498,0.206,0.397,0.512,117,-4.8
+SAMPLE0221,Velvet Hearts,The Summer Hearts,metal,metal,298601,0.488,0.664,0.142,0.3,76,-3.6
+SAMPLE0222,Static Rain,The Crimson Stars,"jazz, lounge, piano",jazz,187195,0.473,0.234,0.403,0.661,81,-3.2
+SAMPLE0223,Crimson Dreams,The Honey Lights,singer_songwriter,folk,247645,0.68,0.304,0.98,0.284,124,-12.4
+SAMPLE0224,Ghost Hearts,The Lonely Lines,"alternative, indie_rock, indie",rock,166441,0.385,0.667,0.369,0.269,91,-9.8
+SAMPLE0225,Hollow Bloom,The Wild Road,"alternative, indie_rock, indie",rock,272903,0.641,0.654,0,0.579,150,-4.5
+SAMPLE0226,Echo Lines,The Satellite Stars,folk,folk,236911,0.372,0.236,0.583,0.322,131,-6.8
+SAMPLE0227,Glass Waves,The Static Lights,downtempo,electronic,208322,0.393,0.182,0.652,0.49,117,-7.9
+SAMPLE0228,Lonely Skies,The Electric Waves,singer_songwriter,folk,265701,0.403,0.336,0.957,0.678,140,-5.8
+SAMPLE0229,Northern Stars,The Satellite Hearts,metal,metal,289139,0.309,0.755,0.039,0.431,139,-7.7
+SAMPLE0230,Thunder Skies,The Midnight City,mellow,electronic,169260,0.47,0.239,0.357,0.397,166,-3.6
+SAMPLE0231,Paper Rain,The Falling City,"lounge, jazz, piano",jazz,297595,0.448,0.308,0.583,0.669,121,-11.4
+SAMPLE0232,River Hearts,The Ghost Road,"female_vocalists, pop, dance",pop,228624,0.797,0.795,0.193,0.722,95,-7.8
+SAMPLE0233,Silent Waves,The Glass Skies,"dance, pop, female_vocalists",pop,182170,0.76,0.894,0.039,0.733,132,-13.5
+SAMPLE0234,Paper Waves,The Glass Skies,"dance, pop, female_vocalists",pop,213556,0.748,0.829,0,0.825,144,-9.2
+SAMPLE0235,Crimson Lights,The Summer Stars,indie_rock,rock,198567,0.713,0.825,0.375,0.373,88,-7.5
+SAMPLE0236,Falling Machines,The Summer Hearts,"heavy_metal, metal",metal,156490,0.362,0.977,0,0.297,74,-13.2
+SAMPLE0237,Crimson Road,The Satellite Stars,"acoustic, singer_songwriter, folk",folk,310129,0.337,0.288,0.748,0.432,86,-7.5
+SAMPLE0238,Electric Road,The River Lights,"alternative, indie_rock",rock,236866,0.445,0.545,0.242,0.51,144,-8.7
+SAMPLE0239,Neon Dreams,The Satellite Hearts,"hard_rock, metal",metal,315379,0.509,1,0.006,0.395,134,-3.1
+SAMPLE0240,Satellite Lines,The Glass Skies,"female_vocalists, pop, dance",pop,296965,0.794,0.719,0.19,0.87,143,-7.0
+SAMPLE0241,Glass Bloom,The Ghost Road,pop,pop,168882,0.682,0.942,0.141,0.607,151,-11.3
+SAMPLE0242,Honey City,The Lonely Fire,"jazz, lounge",jazz,234724,0.656,0.16,0.446,0.544,100,-3.0
+SAMPLE0243,Golden Dreams,The Velvet Lights,mellow,electronic,256163,0.303,0.352,0.476,0.469,78,-12.4
+SAMPLE0244,Northern Machines,The Glass City,"female_vocalists, dance, pop",pop,199869,0.708,0.725,0.218,0.893,129,-10.1
+SAMPLE0245,Thunder Lights,The Paper Skies,"acoustic, folk",folk,222318,0.571,0.21,0.859,0.282,100,-6.3
+SAMPLE0246,River City,The Morning Stars,"metal, heavy_metal",metal,281574,0.353,0.856,0,0,146,-13.5
+SAMPLE0247,Satellite Waves,The Lonely Lines,"indie, alternative, indie_rock",rock,220944,0.312,0.544,0.077,0.291,97,-10.5
+SAMPLE0248,Morning Rain,The Summer Stars,"alternative, indie_rock",rock,195745,0.666,0.644,0.412,0.547,112,-5.5
+SAMPLE0249,Northern Rain,The Satellite Stars,folk,folk,233071,0.123,0.161,1,0.507,162,-4.8
+SAMPLE0250,Midnight Hearts,The Falling City,"downtempo, chillout",electronic,288800,0.456,0.248,0.549,0.284,138,-6.5
+SAMPLE0251,Golden Stars,The Lonely Fire,"piano, lounge, jazz",jazz,312182,0.491,0.489,0.717,0.343,109,-6.8
+SAMPLE0252,Honey Rain,The Lonely Fire,"lounge, piano, jazz",jazz,184567,0.497,0.453,0.877,0.678,116,-12.3
+SAMPLE0253,Summer Bloom,The Satellite Hearts,metal,metal,313742,0.428,0.952,0,0.298,93,-11.1
+SAMPLE0254,Thunder Road,The Ghost Road,female_vocalists,pop,192488,0.64,0.73,0.117,0.625,133,-11.7
+SAMPLE0255,Summer Rain,The Glass Skies,dance,pop,156939,0.902,0.872,0.308,0.819,121,-6.6
+SAMPLE0256,River Dreams,The Glass Skies,"dance, female_vocalists, pop",pop,314396,0.769,0.727,0.337,0.775,100,-11.5
+SAMPLE0257,Wild Bloom,The Morning Stars,"hard_rock, heavy_metal",metal,228239,0.502,0.823,0.231,0.275,131,-4.5
+SAMPLE0258,Golden Fire,The Velvet Hearts,"metal, heavy_metal",metal,151030,0.148,0.943,0.116,0.455,146,-3.5
+SAMPLE0259,Satellite Hearts,The Morning Stars,hard_rock,metal,244467,0.598,0.979,0,0.348,87,-3.1
+SAMPLE0260,Ghost Hearts,The Glass City,pop,pop,152470,0.818,0.826,0.038,0.748,166,-12.1
+SAMPLE0261,Midnight City,The Satellite Stars,"singer_songwriter, acoustic",folk,237993,0.481,0.296,0.871,0.662,158,-13.8
+SAMPLE0262,Ocean Lines,The Static Lights,"mellow, ambient",electronic,177490,0.445,0.263,0.534,0.373,84,-12.7
+SAMPLE0263,Golden Skies,The Crimson Stars,"jazz, piano",jazz,208697,0.473,0.238,0.69,0.409,84,-8.2
+SAMPLE0264,Midnight Waves,The Crimson Stars,jazz,jazz,168976,0.489,0.374,0.696,0.595,75,-11.8
+SAMPLE0265,Static Bloom,The Falling Lights,"indie_rock, alternative, indie",rock,235383,0.484,0.438,0.104,0.459,158,-9.5
+SAMPLE0266,Summer City,The Velvet Hearts,"hard_rock, heavy_metal",metal,250394,0.517,0.9,0,0.381,88,-4.1
+SAMPLE0267,Velvet Lines,The Wild Road,"indie_rock, alternative, indie",rock,202014,0.524,0.556,0.227,0.478,161,-13.5
+SAMPLE0268,Wild Stars,The Lonely Fire,"lounge, piano, jazz",jazz,301442,0.699,0.301,0.787,0.436,145,-8.0
+SAMPLE0269,Velvet Stars,The Paper Lines,"acoustic, singer_songwriter, folk",folk,253159,0.543,0.286,0.729,0.261,79,-7.1
+SAMPLE0270,Ghost Dreams,The Satellite Rain,"lounge, piano, jazz",jazz,241167,0.365,0.281,0.712,0.615,166,-8.2
+SAMPLE0271,Electric Skies,The Wild Rain,lounge,jazz,212558,0.468,0.239,0.661,0.486,153,-4.5
+SAMPLE0272,Wild City,The River Lights,"indie_rock, indie",rock,257485,0.602,0.675,0.34,0.568,136,-8.3
+SAMPLE0273,Ghost Lights,The Honey Lights,"acoustic, singer_songwriter",folk,266969,0.406,0.177,0.637,0.479,167,-8.3
+SAMPLE0274,Ghost Road,The Wild Road,"indie_rock, indie",rock,313248,0.475,0.679,0.233,0.515,95,-14.0
+SAMPLE0275,River Lines,The Summer Hearts,heavy_metal,metal,292779,0.384,1,0.032,0.527,81,-8.2
+SAMPLE0276,Midnight Dreams,The Crimson Stars,lounge,jazz,226140,0.415,0.222,0.825,0.585,116,-13.5
+SAMPLE0277,Static City,The Falling Road,"female_vocalists, dance, pop",pop,212554,0.631,0.854,0.22,0.714,161,-7.6
+SAMPLE0278,Ghost Dreams,The Lonely Lines,"indie, alternative",rock,266789,0.444,0.701,0,0.506,166,-5.3
+SAMPLE0279,Satellite Lines,The Electric Hearts,"mellow, ambient, downtempo, chillout",electronic,274152,0.47,0.339,0.448,0.439,166,-4.9
+SAMPLE0280,Thunder Dreams,The Satellite Hearts,"hard_rock, metal",metal,227065,0.206,0.852,0.027,0.24,98,-4.7
+SAMPLE0281,Paper Rain,The Wild Road,indie,rock,297957,0.335,0.663,0.284,0.603,77,-7.9
+SAMPLE0282,Satellite Road,The Electric Waves,"folk, singer_songwriter",folk,234014,0.377,0.425,1,0.464,105,-8.3
+SAMPLE0283,Wild City,The River Skies,"alternative, indie_rock",rock,295671,0.353,0.753,0.207,0.407,101,-4.5
+SAMPLE0284,Falling Fire,The Paper Skies,"folk, singer_songwriter",folk,163659,0.496,0.468,1,0.378,160,-7.6
+SAMPLE0285,Wild Dreams,The Ghost Road,"female_vocalists, pop",pop,232383,0.795,0.752,0.363,0.683,74,-11.0
+SAMPLE0286,Glass Dreams,The Honey Lights,"folk, acoustic, singer_songwriter",folk,266622,0.473,0.378,0.951,0.665,85,-13.5
+SAMPLE0287,Echo Rain,The Lonely Lines,indie,rock,297078,0.544,0.528,0.285,0.688,165,-10.8
+SAMPLE0288,Falling Road,The Morning Stars,hard_rock,metal,204239,0.266,0.906,0.036,0.35,76,-9.4
+SAMPLE0289,Honey Rain,The Summer Hearts,"heavy_metal, metal, hard_rock",metal,184968,0.62,0.979,0,0.384,144,-5.2
+SAMPLE0290,Thunder Road,The Lonely Fire,"lounge, piano",jazz,293846,0.537,0.242,0.803,0.23,120,-3.3
+SAMPLE0291,Summer Road,The Golden Skies,"dance, pop, female_vocalists",pop,201945,0.561,0.793,0,0.827,84,-13.6
+SAMPLE0292,Paper Stars,The Glass Skies,female_vocalists,pop,287440,0.652,0.734,0.035,0.913,133,-4.2
+SAMPLE0293,Electric Rain,The River Skies,"indie_rock, indie",rock,202776,0.611,0.673,0.431,0.356,99,-7.6
+SAMPLE0294,River Lines,The Glass City,"pop, female_vocalists, dance",pop,200954,0.915,0.69,0.253,0.783,127,-8.7
+SAMPLE0295,Thunder Waves,The Paper Lines,pop,pop,228179,0.82,0.571,0,0.806,84,-5.3
+SAMPLE0296,Hollow Hearts,The Satellite Stars,folk,folk,284575,0.341,0.241,0.809,0.333,115,-13.2
+SAMPLE0297,Lonely Road,The Falling City,ambient,electronic,151298,0.584,0.096,0.432,0.408,82,-12.8
+SAMPLE0298,Paper Road,The Satellite Lines,"heavy_metal, metal",metal,235005,0.33,0.934,0,0.268,116,-3.6
+SAMPLE0299,Summer Skies,The Falling Road,pop,pop,212884,0.728,0.603,0.153,0.804,83,-3.6
+SAMPLE0005,Lonely Stars,The Electric Waves,"folk, singer_songwriter",folk,171753,0.489,0.378,0.864,0.587,145,-12.0
+bad id!,Neon Road,The Falling Road,"female_vocalists, dance",pop,309858,0.479,0.63,0.097,0.616,149,-6.8

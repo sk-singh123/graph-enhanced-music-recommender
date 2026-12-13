@@ -1,0 +1,13 @@
+# Demo customer with its own (synthetic) catalogue, built by:
+#   music onboard --catalog examples/sample_catalog.csv --interactions examples/sample_interactions.csv \
+#                 --bundle tenants/bundles/demo-radio --tenant demo-radio
+id: demo-radio
+display_name: Demo Radio (synthetic catalogue)
+bundle_dir: tenants/bundles/demo-radio
+default_strategy: als
+allowed_strategies: [als, hybrid, colisten, popularity]
+variety: 0.4
+max_per_artist: 2
+branding:
+  name: Demo Radio
+  primary_color: "#e8875d"

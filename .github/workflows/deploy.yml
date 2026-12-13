@@ -1,0 +1,48 @@
+name: Deploy
+
+# Runs after CI succeeds on main. Requires repository secrets:
+#   HF_TOKEN      write token for the Hugging Face Space
+#   HF_SPACE      e.g. "your-name/sonora-api"
+#   LIVE_API_URL  e.g. "https://your-name-sonora-api.hf.space"
+# The web app deploys through Vercel's GitHub integration (root directory: frontend).
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  api:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble the Space (API code only; the bundle is fetched privately at runtime)
+        run: |
+          mkdir space
+          cp -r music scripts docker examples tenants pyproject.toml uv.lock README.md space/
+          rm -rf space/tenants/bundles
+          cp Dockerfile.api space/Dockerfile
+          cp deploy/hf-space/README.md space/README.md
+      - name: Push to Hugging Face
+        env: { HF_TOKEN: "${{ secrets.HF_TOKEN }}", HF_SPACE: "${{ secrets.HF_SPACE }}" }
+        run: |
+          pip install --quiet "huggingface_hub>=0.27"
+          huggingface-cli upload "$HF_SPACE" space . --repo-type space --commit-message "Deploy ${GITHUB_SHA::7}" --token "$HF_TOKEN"
+
+  smoke:
+    needs: [api]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wait for the new version and test it
+        env: { LIVE_API_URL: "${{ secrets.LIVE_API_URL }}" }
+        run: python scripts/live_smoke.py --url "$LIVE_API_URL" --wait 600 --output live_smoke.json
+      - uses: actions/upload-artifact@v4
+        with: { name: live-smoke, path: live_smoke.json }

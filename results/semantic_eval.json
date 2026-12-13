@@ -1,0 +1,431 @@
+{
+  "queries": 50,
+  "relevance": "Hand-written rules over tags/genres/audio features; binary gains",
+  "systems": {
+    "semantic (LSA + mood lexicon)": {
+      "precision_at_10": 0.9399999999999998,
+      "ndcg_at_10": 0.9523185728008572
+    },
+    "keyword baseline": {
+      "precision_at_10": 0.852,
+      "ndcg_at_10": 0.8524596750815351
+    },
+    "random": {
+      "precision_at_10": 0.057999999999999996,
+      "ndcg_at_10": 0.05870074756430703
+    },
+    "ablation: LSA text only": {
+      "precision_at_10": 0.8860000000000001,
+      "ndcg_at_10": 0.8879842082432827
+    }
+  },
+  "per_query_precision_at_10": [
+    {
+      "query": "sad acoustic songs for a rainy evening",
+      "relevant_in_catalogue": 2527,
+      "semantic (LSA + mood lexicon)": 0.8,
+      "keyword baseline": 0.6,
+      "random": 0.1,
+      "ablation: LSA text only": 0.8
+    },
+    {
+      "query": "melancholy unplugged guitar",
+      "relevant_in_catalogue": 2265,
+      "semantic (LSA + mood lexicon)": 0.8,
+      "keyword baseline": 0.3,
+      "random": 0.0,
+      "ablation: LSA text only": 0.7
+    },
+    {
+      "query": "calm piano to focus",
+      "relevant_in_catalogue": 978,
+      "semantic (LSA + mood lexicon)": 1.0,
+      "keyword baseline": 0.4,
+      "random": 0.0,
+      "ablation: LSA text only": 0.7
+    },
+    {
+      "query": "relaxing ambient soundscapes",
+      "relevant_in_catalogue": 2105,
+      "semantic (LSA + mood lexicon)": 1.0,
+      "keyword baseline": 0.6,
+      "random": 0.0,
+      "ablation: LSA text only": 1.0
+    },
+    {
+      "query": "high energy workout metal",
+      "relevant_in_catalogue": 6230,
+      "semantic (LSA + mood lexicon)": 1.0,
+      "keyword baseline": 0.8,
+      "random": 0.2,
+      "ablation: LSA text only": 0.8
+    },
+    {
+      "query": "upbeat 80s synth pop",
+      "relevant_in_catalogue": 889,
+      "semantic (LSA + mood lexicon)": 0.8,
+      "keyword baseline": 1.0,
+      "random": 0.0,
+      "ablation: LSA text only": 0.7
+    },
+    {
+      "query": "happy summer reggae",
+      "relevant_in_catalogue": 1479,
+      "semantic (LSA + mood lexicon)": 1.0,
+      "keyword baseline": 0.6,
+      "random": 0.0,
+      "ablation: LSA text only": 0.9
+    },
+    {
+      "query": "chill downtempo trip hop",
+      "relevant_in_catalogue": 3790,
+      "semantic (LSA + mood lexicon)": 1.0,
+      "keyword baseline": 1.0,
+      "random": 0.0,
+      "ablation: LSA text only": 1.0
+    },
+    {
+      "query": "classic 70s rock anthems",
+      "relevant_in_catalogue": 1076,
+      "semantic (LSA + mood lexicon)": 1.0,
+      "keyword baseline": 1.0,
+      "random": 0.0,
+      "ablation: LSA text only": 1.0
+    },
+    {
+      "query": "dance floor house music",
+      "relevant_in_catalogue": 2781,
+      "semantic (LSA + mood lexicon)": 1.0,
+      "keyword baseline": 0.8,
+      "random": 0.1,
+      "ablation: LSA text only": 0.7
+    },
+    {
+      "query": "smooth jazz lounge",
+      "relevant_in_catalogue": 3302,
+      "semantic (LSA + mood lexicon)": 1.0,
+      "keyword baseline": 1.0,
+      "random": 0.0,
+      "ablation: LSA text only": 1.0
+    },
+    {
+      "query": "angry punk rock",
+      "relevant_in_catalogue": 3773,
+      "semantic (LSA + mood lexicon)": 1.0,
+      "keyword baseline": 0.5,
+      "random": 0.0,
+      "ablation: LSA text only": 1.0
+    },
+    {
+      "query": "emotional emo and screamo",
+      "relevant_in_catalogue": 2685,
+      "semantic (LSA + mood lexicon)": 1.0,
+      "keyword baseline": 1.0,
+      "random": 0.1,
+      "ablation: LSA text only": 1.0
+    },
+    {
+      "query": "dreamy post rock instrumentals",
+      "relevant_in_catalogue": 1181,
+      "semantic (LSA + mood lexicon)": 1.0,
+      "keyword baseline": 1.0,
+      "random": 0.1,
+      "ablation: LSA text only": 1.0
+    },
+    {
+      "query": "90s grunge",
+      "relevant_in_catalogue": 1264,
+      "semantic (LSA + mood lexicon)": 1.0,
+      "keyword baseline": 1.0,
+      "random": 0.1,
+      "ablation: LSA text only": 1.0
+    },
+    {
+      "query": "britpop from the nineties",
+      "relevant_in_catalogue": 1474,
+      "semantic (LSA + mood lexicon)": 1.0,
+      "keyword baseline": 1.0,
+      "random": 0.0,
+      "ablation: LSA text only": 1.0
+    },
+    {
+      "query": "hip hop and rap",
+      "relevant_in_catalogue": 2357,
+      "semantic (LSA + mood lexicon)": 1.0,
+      "keyword baseline": 1.0,
+      "random": 0.0,
+      "ablation: LSA text only": 1.0
+    },
+    {
+      "query": "soulful rnb",
+      "relevant_in_catalogue": 2783,
+      "semantic (LSA + mood lexicon)": 1.0,
+      "keyword baseline": 1.0,
+      "random": 0.2,
+      "ablation: LSA text only": 1.0
+    },
+    {
+      "query": "country songs",
+      "relevant_in_catalogue": 1511,
+      "semantic (LSA + mood lexicon)": 1.0,
+      "keyword baseline": 0.9,
+      "random": 0.0,
+      "ablation: LSA text only": 1.0
+    },
+    {
+      "query": "blues guitar",
+      "relevant_in_catalogue": 2219,
+      "semantic (LSA + mood lexicon)": 1.0,
+      "keyword baseline": 0.9,
+      "random": 0.1,
+      "ablation: LSA text only": 1.0
+    },
+    {
+      "query": "funky grooves",
+      "relevant_in_catalogue": 1890,
+      "semantic (LSA + mood lexicon)": 0.4,
+      "keyword baseline": 0.1,
+      "random": 0.0,
+      "ablation: LSA text only": 0.4
+    },
+    {
+      "query": "dark gothic metal",
+      "relevant_in_catalogue": 2477,
+      "semantic (LSA + mood lexicon)": 1.0,
+      "keyword baseline": 1.0,
+      "random": 0.0,
+      "ablation: LSA text only": 1.0
+    },
+    {
+      "query": "symphonic power metal",
+      "relevant_in_catalogue": 1449,
+      "semantic (LSA + mood lexicon)": 1.0,
+      "keyword baseline": 1.0,
+      "random": 0.0,
+      "ablation: LSA text only": 1.0
+    },
+    {
+      "query": "brutal death metal",
+      "relevant_in_catalogue": 3030,
+      "semantic (LSA + mood lexicon)": 1.0,
+      "keyword baseline": 1.0,
+      "random": 0.1,
+      "ablation: LSA text only": 1.0
+    },
+    {
+      "query": "black metal",
+      "relevant_in_catalogue": 1178,
+      "semantic (LSA + mood lexicon)": 1.0,
+      "keyword baseline": 0.9,
+      "random": 0.1,
+      "ablation: LSA text only": 1.0
+    },
+    {
+      "query": "psychedelic 60s",
+      "relevant_in_catalogue": 1652,
+      "semantic (LSA + mood lexicon)": 1.0,
+      "keyword baseline": 1.0,
+      "random": 0.0,
+      "ablation: LSA text only": 1.0
+    },
+    {
+      "query": "oldies love songs",
+      "relevant_in_catalogue": 1422,
+      "semantic (LSA + mood lexicon)": 1.0,
+      "keyword baseline": 1.0,
+      "random": 0.0,
+      "ablation: LSA text only": 1.0
+    },
+    {
+      "query": "beautiful female vocals",
+      "relevant_in_catalogue": 4517,
+      "semantic (LSA + mood lexicon)": 0.7,
+      "keyword baseline": 1.0,
+      "random": 0.2,
+      "ablation: LSA text only": 0.7
+    },
+    {
+      "query": "male singer songwriter",
+      "relevant_in_catalogue": 2747,
+      "semantic (LSA + mood lexicon)": 1.0,
+      "keyword baseline": 1.0,
+      "random": 0.1,
+      "ablation: LSA text only": 1.0
+    },
+    {
+      "query": "experimental noise",
+      "relevant_in_catalogue": 3618,
+      "semantic (LSA + mood lexicon)": 1.0,
+      "keyword baseline": 1.0,
+      "random": 0.2,
+      "ablation: LSA text only": 1.0
+    },
+    {
+      "query": "glitchy idm electronica",
+      "relevant_in_catalogue": 8461,
+      "semantic (LSA + mood lexicon)": 1.0,
+      "keyword baseline": 1.0,
+      "random": 0.1,
+      "ablation: LSA text only": 1.0
+    },
+    {
+      "query": "drum and bass",
+      "relevant_in_catalogue": 733,
+      "semantic (LSA + mood lexicon)": 1.0,
+      "keyword baseline": 1.0,
+      "random": 0.0,
+      "ablation: LSA text only": 1.0
+    },
+    {
+      "query": "trance anthems",
+      "relevant_in_catalogue": 960,
+      "semantic (LSA + mood lexicon)": 1.0,
+      "keyword baseline": 1.0,
+      "random": 0.0,
+      "ablation: LSA text only": 1.0
+    },
+    {
+      "query": "industrial",
+      "relevant_in_catalogue": 1510,
+      "semantic (LSA + mood lexicon)": 1.0,
+      "keyword baseline": 1.0,
+      "random": 0.0,
+      "ablation: LSA text only": 1.0
+    },
+    {
+      "query": "new age meditation",
+      "relevant_in_catalogue": 1902,
+      "semantic (LSA + mood lexicon)": 0.9,
+      "keyword baseline": 0.7,
+      "random": 0.2,
+      "ablation: LSA text only": 0.9
+    },
+    {
+      "query": "film soundtrack scores",
+      "relevant_in_catalogue": 3829,
+      "semantic (LSA + mood lexicon)": 1.0,
+      "keyword baseline": 1.0,
+      "random": 0.1,
+      "ablation: LSA text only": 1.0
+    },
+    {
+      "query": "classical music",
+      "relevant_in_catalogue": 737,
+      "semantic (LSA + mood lexicon)": 1.0,
+      "keyword baseline": 1.0,
+      "random": 0.0,
+      "ablation: LSA text only": 1.0
+    },
+    {
+      "query": "japanese pop",
+      "relevant_in_catalogue": 523,
+      "semantic (LSA + mood lexicon)": 1.0,
+      "keyword baseline": 1.0,
+      "random": 0.0,
+      "ablation: LSA text only": 1.0
+    },
+    {
+      "query": "swedish bands",
+      "relevant_in_catalogue": 1238,
+      "semantic (LSA + mood lexicon)": 1.0,
+      "keyword baseline": 0.7,
+      "random": 0.0,
+      "ablation: LSA text only": 1.0
+    },
+    {
+      "query": "french chanson",
+      "relevant_in_catalogue": 1018,
+      "semantic (LSA + mood lexicon)": 1.0,
+      "keyword baseline": 0.9,
+      "random": 0.0,
+      "ablation: LSA text only": 1.0
+    },
+    {
+      "query": "german rock",
+      "relevant_in_catalogue": 1099,
+      "semantic (LSA + mood lexicon)": 1.0,
+      "keyword baseline": 1.0,
+      "random": 0.0,
+      "ablation: LSA text only": 1.0
+    },
+    {
+      "query": "acoustic covers",
+      "relevant_in_catalogue": 953,
+      "semantic (LSA + mood lexicon)": 1.0,
+      "keyword baseline": 1.0,
+      "random": 0.0,
+      "ablation: LSA text only": 1.0
+    },
+    {
+      "query": "indie rock",
+      "relevant_in_catalogue": 7938,
+      "semantic (LSA + mood lexicon)": 1.0,
+      "keyword baseline": 1.0,
+      "random": 0.2,
+      "ablation: LSA text only": 1.0
+    },
+    {
+      "query": "mellow indie pop",
+      "relevant_in_catalogue": 2907,
+      "semantic (LSA + mood lexicon)": 0.8,
+      "keyword baseline": 0.8,
+      "random": 0.0,
+      "ablation: LSA text only": 0.4
+    },
+    {
+      "query": "progressive rock epics",
+      "relevant_in_catalogue": 2668,
+      "semantic (LSA + mood lexicon)": 1.0,
+      "keyword baseline": 1.0,
+      "random": 0.1,
+      "ablation: LSA text only": 1.0
+    },
+    {
+      "query": "nu metal",
+      "relevant_in_catalogue": 1006,
+      "semantic (LSA + mood lexicon)": 1.0,
+      "keyword baseline": 1.0,
+      "random": 0.0,
+      "ablation: LSA text only": 1.0
+    },
+    {
+      "query": "ska punk",
+      "relevant_in_catalogue": 1089,
+      "semantic (LSA + mood lexicon)": 1.0,
+      "keyword baseline": 1.0,
+      "random": 0.0,
+      "ablation: LSA text only": 1.0
+    },
+    {
+      "query": "loud energetic songs to run to",
+      "relevant_in_catalogue": 21711,
+      "semantic (LSA + mood lexicon)": 0.6,
+      "keyword baseline": 0.5,
+      "random": 0.4,
+      "ablation: LSA text only": 0.5
+    },
+    {
+      "query": "quiet slow songs for sleep",
+      "relevant_in_catalogue": 4970,
+      "semantic (LSA + mood lexicon)": 0.4,
+      "keyword baseline": 0.2,
+      "random": 0.1,
+      "ablation: LSA text only": 0.0
+    },
+    {
+      "query": "cheerful danceable pop",
+      "relevant_in_catalogue": 2573,
+      "semantic (LSA + mood lexicon)": 0.8,
+      "keyword baseline": 0.4,
+      "random": 0.0,
+      "ablation: LSA text only": 0.1
+    }
+  ],
+  "history": [
+    "First run (before plural folding and aliases were added after inspecting failures): semantic P@10 0.912, keyword 0.820, LSA-only 0.858. Later numbers are therefore slightly optimistic."
+  ],
+  "limitations": [
+    "Rules are a proxy for human judgement and favour tag vocabulary.",
+    "The catalogue has 100 distinct tags and no \"sad\" tag, so mood words rely on the audio lexicon."
+  ]
+}

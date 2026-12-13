@@ -1,0 +1,50 @@
+{"query": "sad acoustic songs for a rainy evening", "relevant": {"any": ["acoustic", "singer_songwriter", "folk"], "audio": {"valence_max": 0.4}}}
+{"query": "melancholy unplugged guitar", "relevant": {"any": ["acoustic", "guitar", "folk"], "audio": {"valence_max": 0.4}}}
+{"query": "calm piano to focus", "relevant": {"all": ["piano"], "audio": {"energy_max": 0.45}}}
+{"query": "relaxing ambient soundscapes", "relevant": {"any": ["ambient", "dark_ambient", "new_age"], "audio": {"energy_max": 0.5}}}
+{"query": "high energy workout metal", "relevant": {"any": ["metal", "heavy_metal", "thrash_metal", "metalcore", "death_metal"], "audio": {"energy_min": 0.75}}}
+{"query": "upbeat 80s synth pop", "relevant": {"any": ["synthpop", "new_wave"], "also_any": ["80s"]}}
+{"query": "happy summer reggae", "relevant": {"any": ["reggae", "ska"], "audio": {"valence_min": 0.6}}}
+{"query": "chill downtempo trip hop", "relevant": {"any": ["trip_hop", "downtempo", "chillout"]}}
+{"query": "classic 70s rock anthems", "relevant": {"any": ["classic_rock", "hard_rock"], "also_any": ["70s"]}}
+{"query": "dance floor house music", "relevant": {"any": ["house", "dance", "electro", "techno"], "audio": {"danceability_min": 0.6}}}
+{"query": "smooth jazz lounge", "relevant": {"any": ["jazz", "lounge"]}}
+{"query": "angry punk rock", "relevant": {"any": ["punk", "punk_rock", "hardcore"], "audio": {"energy_min": 0.7}}}
+{"query": "emotional emo and screamo", "relevant": {"any": ["emo", "screamo", "post_hardcore"]}}
+{"query": "dreamy post rock instrumentals", "relevant": {"any": ["post_rock"], "also_any": ["instrumental", "post_rock"]}}
+{"query": "90s grunge", "relevant": {"any": ["grunge"]}}
+{"query": "britpop from the nineties", "relevant": {"any": ["britpop"]}}
+{"query": "hip hop and rap", "relevant": {"any": ["hip_hop", "rap"]}}
+{"query": "soulful rnb", "relevant": {"any": ["soul", "rnb"]}}
+{"query": "country songs", "relevant": {"any": ["country"]}}
+{"query": "blues guitar", "relevant": {"any": ["blues", "blues_rock"]}}
+{"query": "funky grooves", "relevant": {"any": ["funk", "soul"], "audio": {"danceability_min": 0.55}}}
+{"query": "dark gothic metal", "relevant": {"any": ["gothic_metal", "gothic", "doom_metal"]}}
+{"query": "symphonic power metal", "relevant": {"any": ["symphonic_metal", "power_metal"]}}
+{"query": "brutal death metal", "relevant": {"any": ["death_metal", "grindcore", "melodic_death_metal"]}}
+{"query": "black metal", "relevant": {"any": ["black_metal"]}}
+{"query": "psychedelic 60s", "relevant": {"any": ["psychedelic", "psychedelic_rock"], "also_any": ["60s", "psychedelic"]}}
+{"query": "oldies love songs", "relevant": {"any": ["oldies"], "also_any": ["love", "oldies"]}}
+{"query": "beautiful female vocals", "relevant": {"all": ["female_vocalists"], "also_any": ["beautiful", "female_vocalists"]}}
+{"query": "male singer songwriter", "relevant": {"any": ["singer_songwriter"]}}
+{"query": "experimental noise", "relevant": {"any": ["noise", "experimental", "avant_garde"]}}
+{"query": "glitchy idm electronica", "relevant": {"any": ["idm", "electronic", "electro"]}}
+{"query": "drum and bass", "relevant": {"any": ["drum_and_bass"]}}
+{"query": "trance anthems", "relevant": {"any": ["trance"]}}
+{"query": "industrial", "relevant": {"any": ["industrial"]}}
+{"query": "new age meditation", "relevant": {"any": ["new_age", "ambient"], "audio": {"energy_max": 0.5}}}
+{"query": "film soundtrack scores", "relevant": {"any": ["soundtrack", "classical", "instrumental"]}}
+{"query": "classical music", "relevant": {"any": ["classical"]}}
+{"query": "japanese pop", "relevant": {"any": ["j_pop", "japanese"]}}
+{"query": "swedish bands", "relevant": {"any": ["swedish"]}}
+{"query": "french chanson", "relevant": {"any": ["french"]}}
+{"query": "german rock", "relevant": {"any": ["german"]}}
+{"query": "acoustic covers", "relevant": {"any": ["cover"], "also_any": ["acoustic", "cover"]}}
+{"query": "indie rock", "relevant": {"any": ["indie_rock", "indie"]}}
+{"query": "mellow indie pop", "relevant": {"any": ["indie_pop", "indie"], "audio": {"energy_max": 0.6}}}
+{"query": "progressive rock epics", "relevant": {"any": ["progressive_rock", "progressive_metal"]}}
+{"query": "nu metal", "relevant": {"any": ["nu_metal"]}}
+{"query": "ska punk", "relevant": {"any": ["ska"]}}
+{"query": "loud energetic songs to run to", "relevant": {"audio": {"energy_min": 0.8}}}
+{"query": "quiet slow songs for sleep", "relevant": {"audio": {"energy_max": 0.3}}}
+{"query": "cheerful danceable pop", "relevant": {"any": ["pop", "dance", "synthpop", "indie_pop", "pop_rock"], "audio": {"valence_min": 0.6, "danceability_min": 0.6}}}

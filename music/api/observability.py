@@ -88,7 +88,7 @@ def init_tracing(app, settings) -> list[str]:
     if settings.sentry_dsn:
         try:
             import sentry_sdk
-            sentry_sdk.init(dsn=settings.sentry_dsn, traces_sample_rate=0.1, send_default_pii=False)
+            sentry_sdk.init(dsn=settings.sentry_dsn, traces_sample_rate=0.1)  # no PII by default
             enabled.append('sentry')
         except ImportError:
             logging.getLogger('music').warning('SENTRY_DSN set but sentry-sdk is not installed')

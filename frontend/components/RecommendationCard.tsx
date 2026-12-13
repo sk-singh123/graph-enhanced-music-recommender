@@ -22,7 +22,7 @@ export function RecommendationCard({
   item: RecommendationItem;
   onLike: () => void;
   onSkip: () => void;
-  onExplore: () => void;
+  onExplore?: () => void;
 }) {
   const [why, setWhy] = useState(false);
   const { song } = item;
@@ -54,7 +54,7 @@ export function RecommendationCard({
           <span key={t} className="rounded-lg bg-slate-100 px-2 py-1 text-xs text-slate-600">{t}</span>
         ))}
         <button onClick={() => setWhy(!why)} className="ml-auto text-violet-600 hover:underline">{why ? "Hide" : "Why this song?"}</button>
-        <button onClick={onExplore} className="text-violet-600 hover:underline">Connections</button>
+        {onExplore && <button onClick={onExplore} className="text-violet-600 hover:underline">Connections</button>}
       </div>
       {why && (
         <div className="mt-3 rounded-xl bg-violet-50/60 p-3 text-sm">

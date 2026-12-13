@@ -29,7 +29,7 @@ def metadata_catalog(raw, root):
 
 def main():
     parser = argparse.ArgumentParser(description='Prepare and measure the music recommender.')
-    parser.add_argument('command', choices=['inspect','inspect-local','process','catalog','metadata-catalog','graph','evaluate','benchmark','compare','bundle','serve'])
+    parser.add_argument('command', choices=['inspect','inspect-local','process','catalog','metadata-catalog','graph','evaluate','benchmark','compare','bundle','serve','onboard'])
     parser.add_argument('--raw', default='data/raw')
     parser.add_argument('--output', default='artifacts')
     parser.add_argument('--fraction', type=float, default=1)
@@ -41,6 +41,9 @@ def main():
     parser.add_argument('--reuse-full', help='Use measurements and tables from this completed 100% run during benchmarking')
     parser.add_argument('--bundle', default='bundle', help='Serving bundle directory (bundle/serve)')
     parser.add_argument('--port', type=int, default=8000)
+    parser.add_argument('--catalog', help='onboard: customer catalogue CSV')
+    parser.add_argument('--interactions', help='onboard: optional listening CSV (user_id, track_id, plays)')
+    parser.add_argument('--tenant', help='onboard: also write tenants/<tenant>.yaml')
     parser.add_argument('--portable-parquet', action='store_true', help='Stream Spark output through local Arrow batches when Windows Hadoop cannot write files')
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO)
@@ -62,6 +65,17 @@ def main():
     elif args.command == 'bundle':
         from music.serving.bundle import build_bundle
         result = build_bundle(root / 'catalog.sqlite', args.bundle)
+    elif args.command == 'onboard':
+        if not args.catalog:
+            parser.error('onboard needs --catalog')
+        from music.fde.onboard import OnboardingError, onboard
+        try:
+            report = onboard(Path(args.catalog), Path(args.interactions) if args.interactions else None, Path(args.bundle), args.tenant)
+        except OnboardingError as exc:
+            parser.exit(2, f'Onboarding stopped: {exc}\n')
+        print('\n'.join(report['summary']))
+        print(f"Bundle ready in {report['bundle']} ({report['seconds']} s). Report: {report['bundle']}/onboarding_report.json")
+        return
     elif args.command == 'serve':
         import os
 

@@ -157,6 +157,114 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/search/semantic": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Semantic Search */
+        get: operations["semantic_search_v1_search_semantic_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/playlists/natural": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Natural Playlist */
+        post: operations["natural_playlist_v1_playlists_natural_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/feedback": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Feedback
+         * @description Record one like/skip/play/save. Used by the web app and the widget.
+         */
+        post: operations["feedback_v1_feedback_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/events": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Events Webhook
+         * @description Server-to-server webhook: a customer's backend posts up to 100 events at once.
+         */
+        post: operations["events_webhook_v1_events_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/feedback/summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Feedback Summary */
+        get: operations["feedback_summary_v1_admin_feedback_summary_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/tenant": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Tenant Info */
+        get: operations["tenant_info_v1_tenant_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -195,6 +303,28 @@ export interface components {
              */
             loudness?: number | null;
         };
+        /** FeedbackBatch */
+        FeedbackBatch: {
+            /** Events */
+            events: components["schemas"]["FeedbackEvent"][];
+        };
+        /** FeedbackEvent */
+        FeedbackEvent: {
+            /**
+             * Event
+             * @enum {string}
+             */
+            event: "like" | "skip" | "play" | "save";
+            /** Track Id */
+            track_id: string;
+            /**
+             * Session Id
+             * @description Pseudonymous; never an email or name
+             */
+            session_id: string;
+            /** Strategy */
+            strategy?: string | null;
+        };
         /** GraphEdge */
         GraphEdge: {
             /** Source */
@@ -229,6 +359,38 @@ export interface components {
             nodes: components["schemas"]["GraphNode"][];
             /** Edges */
             edges: components["schemas"]["GraphEdge"][];
+        };
+        /** NaturalPlaylistRequest */
+        NaturalPlaylistRequest: {
+            /** Prompt */
+            prompt: string;
+            /**
+             * Count
+             * @default 10
+             */
+            count: number;
+        };
+        /** NaturalPlaylistResponse */
+        NaturalPlaylistResponse: {
+            /** Prompt */
+            prompt: string;
+            /** Interpreted */
+            interpreted: {
+                [key: string]: unknown;
+            };
+            /** Parser */
+            parser: string;
+            /** Source */
+            source: string;
+            /** Latency Ms */
+            latency_ms: number;
+            /** Items */
+            items: components["schemas"]["RecommendationItem"][];
+            /**
+             * Notes
+             * @default []
+             */
+            notes: string[];
         };
         /** RecommendationItem */
         RecommendationItem: {
@@ -333,6 +495,12 @@ export interface components {
             /** Results */
             results: components["schemas"]["Song"][];
         };
+        /** SemanticHit */
+        SemanticHit: {
+            song: components["schemas"]["Song"];
+            /** Score */
+            score: number;
+        };
         /** Song */
         Song: {
             /** Track Id */
@@ -365,6 +533,21 @@ export interface components {
             name: string;
             /** Description */
             description: string;
+        };
+        /** TenantInfo */
+        TenantInfo: {
+            /** Id */
+            id: string;
+            /** Display Name */
+            display_name: string;
+            /** Default Strategy */
+            default_strategy: string;
+            /** Allowed Strategies */
+            allowed_strategies: string[];
+            /** Branding */
+            branding: {
+                [key: string]: unknown;
+            };
         };
     };
     responses: never;
@@ -458,7 +641,9 @@ export interface operations {
                 artist?: string;
                 limit?: number;
             };
-            header?: never;
+            header?: {
+                "x-tenant-id"?: string | null;
+            };
             path?: never;
             cookie?: never;
         };
@@ -496,7 +681,9 @@ export interface operations {
     song_v1_songs__track_id__get: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                "x-tenant-id"?: string | null;
+            };
             path: {
                 track_id: string;
             };
@@ -538,7 +725,9 @@ export interface operations {
             query?: {
                 limit?: number;
             };
-            header?: never;
+            header?: {
+                "x-tenant-id"?: string | null;
+            };
             path: {
                 track_id: string;
             };
@@ -578,7 +767,9 @@ export interface operations {
     strategies_v1_strategies_get: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                "x-tenant-id"?: string | null;
+            };
             path?: never;
             cookie?: never;
         };
@@ -616,7 +807,9 @@ export interface operations {
     recommend_v1_recommendations_post: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                "x-tenant-id"?: string | null;
+            };
             path?: never;
             cookie?: never;
         };
@@ -658,7 +851,9 @@ export interface operations {
     playlist_v1_playlist_csv_post: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                "x-tenant-id"?: string | null;
+            };
             path?: never;
             cookie?: never;
         };
@@ -715,6 +910,263 @@ export interface operations {
                 };
                 content: {
                     "application/json": unknown;
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    semantic_search_v1_search_semantic_get: {
+        parameters: {
+            query: {
+                q: string;
+                limit?: number;
+            };
+            header?: {
+                "x-tenant-id"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SemanticHit"][];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    natural_playlist_v1_playlists_natural_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-tenant-id"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NaturalPlaylistRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NaturalPlaylistResponse"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    feedback_v1_feedback_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-tenant-id"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FeedbackEvent"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    events_webhook_v1_events_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-tenant-id"?: string | null;
+                "x-api-key"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FeedbackBatch"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    feedback_summary_v1_admin_feedback_summary_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-tenant-id"?: string | null;
+                "x-api-key"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    tenant_info_v1_tenant_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-tenant-id"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TenantInfo"];
                 };
             };
             /** @description Unprocessable Entity */

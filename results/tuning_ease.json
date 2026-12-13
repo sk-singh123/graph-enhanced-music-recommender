@@ -1,0 +1,32 @@
+{
+  "model": "ease",
+  "tuning_users": 1000,
+  "best_regularization": 200.0,
+  "max_items": 20000,
+  "trials": [
+    {
+      "regularization": 200.0,
+      "max_items": 20000,
+      "recall": 0.256,
+      "ndcg": 0.14898705566263026,
+      "mrr": 0.11619603174603176,
+      "fit_seconds": 88.0
+    },
+    {
+      "regularization": 1000.0,
+      "max_items": 20000,
+      "recall": 0.254,
+      "ndcg": 0.1475623655390354,
+      "mrr": 0.11525674603174603,
+      "fit_seconds": 91.0
+    },
+    {
+      "regularization": 4000.0,
+      "max_items": 20000,
+      "recall": 0.23,
+      "ndcg": 0.13410372679457078,
+      "mrr": 0.10472619047619049,
+      "fit_seconds": 89.9
+    }
+  ]
+}

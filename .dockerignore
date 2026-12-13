@@ -4,3 +4,14 @@ data
 artifacts
 __pycache__
 .pytest_cache
+.venv
+bundle
+dist
+mlruns
+frontend/node_modules
+frontend/.next
+tenants/bundles
+docs
+submission
+project_reports
+*.sqlite

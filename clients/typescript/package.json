@@ -1,0 +1,10 @@
+{
+  "name": "@sonora/client",
+  "version": "2.0.0",
+  "description": "Typed TypeScript client for the Sonora music recommendation API",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": { "gen": "openapi-typescript ../../openapi.json -o src/api-types.ts", "build": "tsc" },
+  "devDependencies": { "openapi-typescript": "7.13.0", "typescript": "^5.7" }
+}

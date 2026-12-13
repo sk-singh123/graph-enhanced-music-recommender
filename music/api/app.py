@@ -52,6 +52,8 @@ def create_app(settings: Settings | None = None, state: AppState | None = None) 
                   responses={422: {'model': schemas.ErrorResponse}, 429: {'model': schemas.ErrorResponse}})
     app.state.music = state
     app.state.limiter = limiter
+    from music.fde.tenants import TenantRegistry
+    app.state.tenants = TenantRegistry.load(settings.tenants_dir)
     app.add_middleware(RequestContextMiddleware)
     app.add_middleware(CORSMiddleware, allow_origins=settings.cors_origins, allow_methods=['GET', 'POST'],
                        allow_headers=['content-type', 'x-api-key', 'x-tenant-id', 'x-request-id'], expose_headers=['x-request-id'])
@@ -77,10 +79,17 @@ def create_app(settings: Settings | None = None, state: AppState | None = None) 
         log.exception('Unhandled error')
         return error(500, 'internal_error', 'Something went wrong. The request ID helps us find it.', request)
 
-    def music(request: Request) -> AppState:
+    def music(request: Request, x_tenant_id: str | None = Header(None)) -> AppState:
         current = request.app.state.music
         if current is None:
             raise HTTPException(503, 'The recommendation index is still loading.')
+        request.state.tenant = None
+        if x_tenant_id:
+            tenant = request.app.state.tenants.get(x_tenant_id)
+            if tenant is None:
+                raise HTTPException(404, f'Unknown tenant {x_tenant_id[:48]}')
+            request.state.tenant = tenant
+            return request.app.state.tenants.state_for(tenant, current, settings)
         return current
 
     def require_admin(x_api_key: str | None = Header(None)):
@@ -154,7 +163,24 @@ def create_app(settings: Settings | None = None, state: AppState | None = None) 
     def strategies(current: AppState = Depends(music)):
         return current.registry.describe()
 
-    def run_recommendation(body: schemas.RecommendationRequest, current: AppState) -> tuple[list[dict], float]:
+    def apply_tenant(body: schemas.RecommendationRequest, tenant) -> schemas.RecommendationRequest:
+        """Tenant defaults fill only the fields the client did not send."""
+        if tenant is None:
+            return body
+        updates = {}
+        for field, value in (('strategy', tenant.default_strategy), ('variety', tenant.variety), ('balance', tenant.balance),
+                             ('max_per_artist', tenant.max_per_artist), ('activity', tenant.default_activity)):
+            if field not in body.model_fields_set:
+                updates[field] = value
+        body = body.model_copy(update=updates)
+        if tenant.allowed_strategies and body.strategy not in tenant.allowed_strategies:
+            raise HTTPException(400, f"Strategy '{body.strategy}' is not enabled for this tenant. "
+                                     f"Allowed: {', '.join(tenant.allowed_strategies)}")
+        return body
+
+    def run_recommendation(body: schemas.RecommendationRequest, current: AppState, tenant=None) -> tuple[list[dict], float]:
+        body = apply_tenant(body, tenant)
+        blocked = set(tenant.exclude_tags) if tenant else set()
         try:
             strategy = current.registry.get(body.strategy)
         except KeyError:
@@ -167,8 +193,13 @@ def create_app(settings: Settings | None = None, state: AppState | None = None) 
                                    max_per_artist=body.max_per_artist, activity=body.activity, target_minutes=body.time_limit_min)
         if not rank_request.basket:
             raise HTTPException(400, 'Every seed was also skipped; keep at least one song you like.')
+        if blocked:  # over-fetch, then drop songs carrying tags the tenant excludes
+            from dataclasses import replace
+            rank_request = replace(rank_request, count=min(body.count * 3, 150), exclude_explicit_tags=tuple(blocked))
         started = time.perf_counter()
         rows = strategy.recommend(current.engine, rank_request)
+        if blocked:
+            rows = [r for r in rows if not blocked & set(r['song'].get('tags', []))][:body.count]
         elapsed = time.perf_counter() - started
         RECOMMENDATIONS.labels(strategy.name).inc()
         RECOMMENDATION_LATENCY.labels(strategy.name).observe(elapsed)
@@ -177,7 +208,9 @@ def create_app(settings: Settings | None = None, state: AppState | None = None) 
     @app.post('/v1/recommendations', response_model=schemas.RecommendationResponse, tags=['recommendations'])
     @limiter.limit(settings.recommend_rate_limit)
     def recommend(request: Request, body: schemas.RecommendationRequest, current: AppState = Depends(music)):
-        rows, elapsed = run_recommendation(body, current)
+        tenant = getattr(request.state, 'tenant', None)
+        rows, elapsed = run_recommendation(body, current, tenant)
+        body = apply_tenant(body, tenant)
         notes = []
         if len(rows) < body.count:
             notes.append(f'Only {len(rows)} songs met every filter (activity, artist limit, time budget).')
@@ -191,7 +224,7 @@ def create_app(settings: Settings | None = None, state: AppState | None = None) 
     @app.post('/v1/playlist.csv', response_class=PlainTextResponse, tags=['recommendations'])
     @limiter.limit(settings.recommend_rate_limit)
     def playlist(request: Request, body: schemas.RecommendationRequest, current: AppState = Depends(music)):
-        rows, _ = run_recommendation(body, current)
+        rows, _ = run_recommendation(body, current, getattr(request.state, 'tenant', None))
         return PlainTextResponse(playlist_csv(rows), media_type='text/csv',
                                  headers={'content-disposition': 'attachment; filename="playlist.csv"'})
 

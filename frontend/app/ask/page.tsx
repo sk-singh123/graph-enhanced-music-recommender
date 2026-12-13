@@ -53,7 +53,7 @@ export default function Ask() {
       <section className="mt-6 grid gap-4 md:grid-cols-2">
         {result?.items.map((item) => (
           <RecommendationCard key={item.song.track_id} item={item} onLike={() => api.feedback("like", item.song.track_id)}
-            onSkip={() => api.feedback("skip", item.song.track_id)} onExplore={() => undefined} />
+            onSkip={() => api.feedback("skip", item.song.track_id)} />
         ))}
       </section>
     </>

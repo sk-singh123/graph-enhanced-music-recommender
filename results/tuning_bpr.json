@@ -1,0 +1,42 @@
+{
+  "model": "bpr",
+  "tuning_users": 1000,
+  "best_params": {
+    "factors": 128,
+    "learning_rate": 0.05,
+    "regularization": 0.01,
+    "iterations": 100
+  },
+  "trials": [
+    {
+      "factors": 64,
+      "learning_rate": 0.05,
+      "regularization": 0.01,
+      "iterations": 100,
+      "recall": 0.154,
+      "ndcg": 0.08441731408203222,
+      "mrr": 0.0630031746031746,
+      "fit_seconds": 233.4
+    },
+    {
+      "factors": 128,
+      "learning_rate": 0.05,
+      "regularization": 0.01,
+      "iterations": 100,
+      "recall": 0.18,
+      "ndcg": 0.09263437365263419,
+      "mrr": 0.06612738095238095,
+      "fit_seconds": 330.6
+    },
+    {
+      "factors": 64,
+      "learning_rate": 0.1,
+      "regularization": 0.001,
+      "iterations": 150,
+      "recall": 0.16,
+      "ndcg": 0.08667826273202346,
+      "mrr": 0.06453809523809524,
+      "fit_seconds": 358.7
+    }
+  ]
+}

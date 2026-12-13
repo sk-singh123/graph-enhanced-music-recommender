@@ -94,7 +94,7 @@ def update_manifest(destination: str | Path, changes: dict) -> dict:
             manifest.setdefault('models', {}).update(value)
         else:
             manifest[key] = value
-    manifest['total_bytes'] = sum(p.stat().st_size for p in Path(destination).iterdir() if p.is_file() and p.name != 'manifest.json')
+    manifest['total_bytes'] = sum(p.stat().st_size for p in Path(destination).rglob('*') if p.is_file() and p.name != 'manifest.json')
     path.write_text(json.dumps(manifest, indent=2))
     return manifest
 
