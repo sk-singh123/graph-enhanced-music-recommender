@@ -26,3 +26,4 @@ bundle/
 .venv/
 tenants/bundles/
 dist/
+.venv*/
