@@ -6,9 +6,10 @@ import os
 from pathlib import Path
 
 import streamlit as st
+
 from music import customer_ui
 from music.engine import get_engine, playlist_csv
-from music.media import spotify_link, preview_url
+from music.media import preview_url, spotify_link
 from music.store import Catalog
 
 st.set_page_config(page_title='Sonora | Find your next favourite', page_icon='🎵', layout='centered')

@@ -1,4 +1,5 @@
 from pathlib import Path
+
 from streamlit.testing.v1 import AppTest
 
 APP = str(Path(__file__).parents[1] / 'app.py')
@@ -17,6 +18,7 @@ def test_missing_catalog_has_next_step(tmp_path, monkeypatch):
 
 def make_app(tmp_path, monkeypatch):
     import csv
+
     from music.cli import metadata_catalog
     monkeypatch.setenv('ARTIFACTS_DIR', str(tmp_path))
     with (tmp_path / 'Music Info.csv').open('w', newline='', encoding='utf-8') as stream:

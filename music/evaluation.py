@@ -1,11 +1,12 @@
 """Held-out evaluation with no interaction-derived test evidence in ranking."""
-import json
 import heapq
-import math
+import json
 import logging
+import math
 import time
 from pathlib import Path
-from music.scoring import recommend, content
+
+from music.scoring import content, recommend
 from music.store import Catalog, parquet_rows, training_fingerprint
 
 

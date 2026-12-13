@@ -7,11 +7,11 @@ import csv
 import hashlib
 import json
 import statistics
-from copy import deepcopy
-from pathlib import Path
 import tempfile
 import xml.etree.ElementTree as ET
-from zipfile import ZipFile, ZIP_DEFLATED
+from copy import deepcopy
+from pathlib import Path
+from zipfile import ZIP_DEFLATED, ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'submission'

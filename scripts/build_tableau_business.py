@@ -4,9 +4,9 @@ import hashlib
 import io
 import json
 import xml.etree.ElementTree as ET
-from zipfile import ZipFile, ZIP_DEFLATED
+from zipfile import ZIP_DEFLATED, ZipFile
 
-from build_tableau import ROOT, OUT, element, datasource, worksheet, normalize_workbook
+from build_tableau import OUT, ROOT, datasource, element, normalize_workbook, worksheet
 
 NAVY = '#10182C'
 TEAL = '#087F8C'

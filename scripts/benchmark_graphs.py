@@ -6,20 +6,21 @@ application graph, its password, or its data directory. Each test uses port 7697
 import argparse
 import json
 import os
-from pathlib import Path
 import secrets
 import socket
 import subprocess
 import sys
 import time
 import uuid
+from pathlib import Path
+
 import psutil
 
 PROJECT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT))
 from music.graph import MusicGraph, import_graph
-from music.store import Catalog
 from music.scoring import recommend
+from music.store import Catalog
 
 
 def run(neo4j_home, java_home, workspace):

@@ -2,7 +2,9 @@
 import json
 import time
 from pathlib import Path
-from pyspark.sql import SparkSession, Window, functions as F
+
+from pyspark.sql import SparkSession, Window
+from pyspark.sql import functions as F
 
 
 def split_interactions(interactions):
@@ -74,9 +76,10 @@ def run(raw, output, fraction=1.0, partitions=8, cap=50, neighbors=200, portable
         if portable:
             # Native Windows Hadoop may lack filesystem helpers. Stream, never collect,
             # completed Spark rows to bounded Arrow batches for the local file writer.
+            import shutil
+
             import pyarrow as pa
             import pyarrow.parquet as pq
-            import shutil
             target = output / name
             if target.exists():
                 if target.resolve().parent != output.resolve():

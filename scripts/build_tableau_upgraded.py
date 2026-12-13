@@ -4,9 +4,9 @@ import hashlib
 import io
 import json
 import xml.etree.ElementTree as ET
-from zipfile import ZipFile, ZIP_DEFLATED
+from zipfile import ZIP_DEFLATED, ZipFile
 
-from build_tableau import ROOT, OUT, dashboard, datasource, element, worksheet, normalize_workbook
+from build_tableau import OUT, ROOT, dashboard, datasource, element, normalize_workbook, worksheet
 
 
 def build():

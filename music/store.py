@@ -1,8 +1,9 @@
 """An indexed serving database; stream Parquet batches when building it."""
-import json
 import hashlib
+import json
 import sqlite3
 from pathlib import Path
+
 from music.data import clean_song
 
 

@@ -1,4 +1,4 @@
-from music.scoring import content, blend, recommend
+from music.scoring import blend, content, recommend
 
 
 class TinyCatalog:

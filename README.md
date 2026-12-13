@@ -238,8 +238,8 @@ See [the architecture diagram](docs/architecture.md) and
 
 ## Original score formulas retained for baseline comparisons
 
-The following graph and blend formulas describe `music/scoring.py`, which remains
-available to the original evaluator. The current app uses `music/engine.py` and
+The following graph and blend formulas describe `src/music/scoring.py`, which remains
+available to the original evaluator. The current app uses `src/music/engine.py` and
 the PageRank, percentile calibration, adaptive weights, and MMR described above.
 
 **Content:** danceability, energy, acousticness, and valence use their 0–1 range.

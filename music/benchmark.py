@@ -4,10 +4,12 @@ import os
 import platform
 import time
 from pathlib import Path
+
 import psutil
+
 from music.pipeline import run
-from music.store import build, Catalog
 from music.scoring import recommend
+from music.store import Catalog, build
 
 
 def benchmark(raw, output, portable=False, reuse_full=None):
@@ -51,7 +53,8 @@ def benchmark(raw, output, portable=False, reuse_full=None):
 def compare_aggregation(raw, output, limit=100000):
     """Equivalent bounded input and aggregation, including Spark startup overhead."""
     import pandas as pd
-    from pyspark.sql import SparkSession, functions as F
+    from pyspark.sql import SparkSession
+    from pyspark.sql import functions as F
     sample = Path(output).parent / 'comparison-input.csv'
     pd.read_csv(Path(raw) / 'User Listening History.csv', nrows=limit).to_csv(sample, index=False)
     started = time.perf_counter()

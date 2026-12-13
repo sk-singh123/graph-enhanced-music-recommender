@@ -5,7 +5,9 @@ import logging
 import os
 import time
 from pathlib import Path
+
 from neo4j import GraphDatabase, Query
+
 from music.data import clean_song
 from music.store import parquet_rows, training_fingerprint
 

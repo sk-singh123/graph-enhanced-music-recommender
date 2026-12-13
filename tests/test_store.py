@@ -1,5 +1,6 @@
 import pyarrow as pa
 import pyarrow.parquet as pq
+
 from music.store import parquet_rows, training_fingerprint
 
 

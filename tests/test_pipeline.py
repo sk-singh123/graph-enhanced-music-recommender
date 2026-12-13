@@ -1,4 +1,5 @@
 import os
+
 import pytest
 
 pytestmark = pytest.mark.skipif(os.getenv('RUN_SPARK_TESTS') != '1', reason='Set RUN_SPARK_TESTS=1 with Java and Spark installed')
@@ -6,7 +7,8 @@ pytestmark = pytest.mark.skipif(os.getenv('RUN_SPARK_TESTS') != '1', reason='Set
 
 def test_split_and_candidates_do_not_use_held_out_interactions():
     from pyspark.sql import SparkSession
-    from music.pipeline import split_interactions, related_pairs
+
+    from music.pipeline import related_pairs, split_interactions
     spark = SparkSession.builder.master('local[2]').appName('Leakage check').config('spark.sql.shuffle.partitions',2).getOrCreate()
     try:
         # The pipeline uses JVM SQL expressions; this fixture does too, without Python worker setup.

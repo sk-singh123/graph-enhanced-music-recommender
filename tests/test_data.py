@@ -1,4 +1,4 @@
-from music.data import clean_song, tokens, number
+from music.data import clean_song, number, tokens
 
 
 def test_mapping_and_missing_features():

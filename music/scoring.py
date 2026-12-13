@@ -1,5 +1,6 @@
 """Explicit, reproducible similarities; no model fitting."""
 import math
+
 from music.data import FEATURES
 
 

@@ -1,0 +1,91 @@
+[project]
+name = "music-recommender"
+version = "2.0.0"
+description = "Hybrid music recommendation platform: trained models, explainable ranking, API, AI playlist builder and MCP tools."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "Shubham" }]
+# Core: what every component needs. Heavy stacks live in extras so the
+# serving image never ships Java/Spark.
+dependencies = [
+    "numpy>=2.1",
+    "pyarrow>=18",
+    "scipy>=1.14",
+    "pydantic>=2.9",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+serve = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.32",
+    "prometheus-client>=0.21",
+    "slowapi>=0.1.9",
+    "httpx>=0.27",
+    "sqlalchemy>=2.0",
+]
+app = ["streamlit==1.41.1", "plotly==5.24.1", "pyvis==0.3.2", "pandas>=2.2"]
+graph = ["neo4j==5.27.0"]
+pipeline = ["pyspark==3.5.4", "pandas>=2.2", "psutil>=6.1"]
+ml = ["implicit>=0.7.2", "lightgbm>=4.5", "optuna>=4.1", "mlflow-skinny>=2.18", "pandas>=2.2"]
+ai = ["mcp>=1.2", "httpx>=0.27"]
+observability = [
+    "opentelemetry-sdk>=1.28",
+    "opentelemetry-instrumentation-fastapi>=0.49b0",
+    "opentelemetry-exporter-otlp-proto-http>=1.28",
+    "sentry-sdk>=2.19",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "pytest-cov>=6.0",
+    "hypothesis>=6.120",
+    "ruff>=0.8",
+    "mypy>=1.13",
+    "pre-commit>=4.0",
+    "locust>=2.32",
+    "setuptools>=75",
+]
+
+[project.scripts]
+music = "music.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["music"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-q"
+markers = ["slow: needs full artifacts", "integration: needs running services"]
+
+[tool.coverage.run]
+source = ["music"]
+omit = ["music/pipeline.py", "music/inspection.py", "music/benchmark.py", "music/graph.py", "music/technical_view.py", "music/customer_ui.py"]
+
+[tool.ruff]
+line-length = 130
+target-version = "py312"
+extend-exclude = ["frontend", "clients/typescript"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "SIM"]
+ignore = ["E501", "E701", "E702", "E731", "S101", "S311", "S608", "B008", "B905", "SIM108", "UP015", "E741", "B019", "B023", "SIM102"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S", "B"]
+"scripts/*" = ["S", "E402", "B904"]
+"app.py" = ["E402"]
+"music/media.py" = ["S310"]
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
+check_untyped_defs = false
+files = ["music/api", "music/models", "music/ai", "music/serving"]

@@ -1,4 +1,5 @@
 import math
+
 from music.content_index import ContentIndex
 from music.scoring import content
 

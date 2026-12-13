@@ -6,8 +6,14 @@ import sqlite3
 import numpy as np
 import pytest
 
-from music.engine import (RecommendationEngine, get_engine, matches_activity,
-                          percentile_scores, personalized_pagerank, playlist_csv)
+from music.engine import (
+    RecommendationEngine,
+    get_engine,
+    matches_activity,
+    percentile_scores,
+    personalized_pagerank,
+    playlist_csv,
+)
 
 
 @pytest.fixture

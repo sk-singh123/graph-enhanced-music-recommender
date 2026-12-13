@@ -1,5 +1,6 @@
 """Vectorized explicit distances over song metadata, never user interactions."""
 import numpy as np
+
 from music.data import FEATURES
 
 

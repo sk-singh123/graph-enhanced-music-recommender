@@ -1,4 +1,5 @@
 import os
+
 import pytest
 
 pytestmark = pytest.mark.skipif(os.getenv('RUN_GRAPH_TESTS') != '1', reason='Set RUN_GRAPH_TESTS=1 with a dedicated Neo4j database')

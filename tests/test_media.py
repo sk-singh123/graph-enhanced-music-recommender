@@ -1,4 +1,4 @@
-from music.media import spotify_link, preview_url
+from music.media import preview_url, spotify_link
 
 
 def test_unavailable_previews_and_identifiers():

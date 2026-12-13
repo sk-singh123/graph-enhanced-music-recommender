@@ -4,10 +4,12 @@ import json
 import os
 from collections import Counter
 from pathlib import Path
+
 import plotly.express as px
 import streamlit as st
 import streamlit.components.v1 as components
 from pyvis.network import Network
+
 
 @st.cache_resource(show_spinner=False)
 def graph_service(uri, user, password):
@@ -39,7 +41,7 @@ def render(catalog, ROOT, seeds):
                 st.caption('Blue: songs · Purple: artists · Yellow: tags · Green: genres · Orange: listeners. Drag nodes or hover for details. At most 40 nodes are shown.')
             except Exception:
                 st.info('Connections are not ready. Start Neo4j and run the graph import described in the README, then try again.')
-    
+
     if view == 'Data and Results':
         report = ROOT / 'inspection.json'
         if report.exists():
