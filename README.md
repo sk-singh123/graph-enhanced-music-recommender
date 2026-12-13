@@ -8,7 +8,9 @@
 **Live demo:** not deployed yet — see [Deploy](#deploy).
 <!-- live:end -->
 
-![Discover page: seed songs, controls and explained recommendations](docs/screenshot-discover.png)
+![Sonora demo: typo-tolerant search, explained recommendations and trained models](docs/demo/sonora-demo.gif)
+
+▶ **[Watch the 90-second demo video](docs/demo/sonora-demo.mp4)**: architecture, measured results, engineering and customer onboarding.
 
 ## What's inside, by role
 
