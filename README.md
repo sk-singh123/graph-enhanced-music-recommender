@@ -1,5 +1,7 @@
 # Sonora: explainable music recommendations, from Spark pipeline to deployed API
 
+[![CI](https://github.com/sk-singh123/graph-enhanced-music-recommender/actions/workflows/ci.yml/badge.svg)](https://github.com/sk-singh123/graph-enhanced-music-recommender/actions/workflows/ci.yml) ![Python 3.12](https://img.shields.io/badge/python-3.12-blue) ![Tests](https://img.shields.io/badge/tests-103%20passed-brightgreen) ![Coverage](https://img.shields.io/badge/coverage-88%25-brightgreen)
+
 **Give it one to five songs, or a sentence like "sad acoustic songs for a rainy evening", and get ten songs back in tens of milliseconds. Each one comes with the evidence behind it.** Built on 9.7M real listening records, with trained models measured against honest baselines, a typed API, a web app, an MCP tool server, and customer-onboarding tooling.
 
 <!-- live:start -->
