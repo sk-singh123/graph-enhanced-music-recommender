@@ -1,0 +1,25 @@
+{
+  "requests": 200,
+  "test_user_digest": "99fd735052cb86c71f9beb40a280d8444bc186183bdbcf00cbf715c75ae1476f",
+  "sampling_seed": 43,
+  "sqlite_engine": {
+    "median_ms": 297.0,
+    "p95_ms": 344.1,
+    "max_ms": 545.0,
+    "index_load_seconds": 0.79
+  },
+  "bundle_engine": {
+    "median_ms": 46.3,
+    "p95_ms": 66.1,
+    "max_ms": 273.5,
+    "index_load_seconds": 1.38
+  },
+  "identical_ranked_lists": 200,
+  "speedup_p95": 5.2,
+  "machine": {
+    "python": "3.12.13",
+    "processor": "x86_64",
+    "cpus": 2
+  },
+  "scope": "Ranking only, caches cleared per request, five training songs per test user. Excludes HTTP, network and browser time."
+}

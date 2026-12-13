@@ -29,7 +29,7 @@ def metadata_catalog(raw, root):
 
 def main():
     parser = argparse.ArgumentParser(description='Prepare and measure the music recommender.')
-    parser.add_argument('command', choices=['inspect','inspect-local','process','catalog','metadata-catalog','graph','evaluate','benchmark','compare'])
+    parser.add_argument('command', choices=['inspect','inspect-local','process','catalog','metadata-catalog','graph','evaluate','benchmark','compare','bundle','serve'])
     parser.add_argument('--raw', default='data/raw')
     parser.add_argument('--output', default='artifacts')
     parser.add_argument('--fraction', type=float, default=1)
@@ -39,6 +39,8 @@ def main():
     parser.add_argument('--replace-graph', action='store_true')
     parser.add_argument('--resume-graph', action='store_true')
     parser.add_argument('--reuse-full', help='Use measurements and tables from this completed 100% run during benchmarking')
+    parser.add_argument('--bundle', default='bundle', help='Serving bundle directory (bundle/serve)')
+    parser.add_argument('--port', type=int, default=8000)
     parser.add_argument('--portable-parquet', action='store_true', help='Stream Spark output through local Arrow batches when Windows Hadoop cannot write files')
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO)
@@ -57,6 +59,16 @@ def main():
         from music.store import build
         result = build(root, root / 'catalog.sqlite')
     elif args.command == 'metadata-catalog': result = metadata_catalog(args.raw, root)
+    elif args.command == 'bundle':
+        from music.serving.bundle import build_bundle
+        result = build_bundle(root / 'catalog.sqlite', args.bundle)
+    elif args.command == 'serve':
+        import os
+
+        import uvicorn
+        os.environ.setdefault('MUSIC_BUNDLE_DIR', args.bundle)
+        uvicorn.run('music.api.app:create_app', factory=True, host='0.0.0.0', port=args.port)  # noqa: S104
+        return
     elif args.command == 'graph':
         from music.graph import import_graph
         result = import_graph(root, args.replace_graph, args.resume_graph)

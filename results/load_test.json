@@ -1,0 +1,96 @@
+{
+  "tool": "locust",
+  "duration_seconds_per_level": 60,
+  "server": "uvicorn, 1 worker",
+  "cpus": 2,
+  "bundle_songs": 50683,
+  "levels": {
+    "5_users": {
+      "endpoints": {
+        "POST /v1/recommendations [colisten]": {
+          "requests": 36,
+          "failures": 0,
+          "rps": 0.6,
+          "median_ms": 16.0,
+          "p95_ms": 28.0,
+          "p99_ms": 32.0,
+          "max_ms": 31.9
+        },
+        "POST /v1/recommendations [hybrid]": {
+          "requests": 291,
+          "failures": 0,
+          "rps": 4.9,
+          "median_ms": 47.0,
+          "p95_ms": 130.0,
+          "p99_ms": 280.0,
+          "max_ms": 301.3
+        },
+        "GET /v1/search": {
+          "requests": 86,
+          "failures": 0,
+          "rps": 1.5,
+          "median_ms": 12.0,
+          "p95_ms": 28.0,
+          "p99_ms": 43.0,
+          "max_ms": 43.0
+        },
+        "GET /v1/songs/{id}": {
+          "requests": 53,
+          "failures": 0,
+          "rps": 0.9,
+          "median_ms": 3.0,
+          "p95_ms": 19.0,
+          "p99_ms": 28.0,
+          "max_ms": 27.6
+        }
+      },
+      "total_requests": 466,
+      "total_failures": 0,
+      "total_rps": 7.9
+    },
+    "20_users": {
+      "endpoints": {
+        "POST /v1/recommendations [colisten]": {
+          "requests": 158,
+          "failures": 0,
+          "rps": 2.7,
+          "median_ms": 30.0,
+          "p95_ms": 80.0,
+          "p99_ms": 190.0,
+          "max_ms": 282.6
+        },
+        "GET /v1/search": {
+          "requests": 282,
+          "failures": 0,
+          "rps": 4.7,
+          "median_ms": 25.0,
+          "p95_ms": 62.0,
+          "p99_ms": 120.0,
+          "max_ms": 272.7
+        },
+        "POST /v1/recommendations [hybrid]": {
+          "requests": 883,
+          "failures": 0,
+          "rps": 14.8,
+          "median_ms": 220.0,
+          "p95_ms": 880.0,
+          "p99_ms": 1500.0,
+          "max_ms": 1626.3
+        },
+        "GET /v1/songs/{id}": {
+          "requests": 144,
+          "failures": 0,
+          "rps": 2.4,
+          "median_ms": 11.0,
+          "p95_ms": 41.0,
+          "p99_ms": 120.0,
+          "max_ms": 160.8
+        }
+      },
+      "total_requests": 1467,
+      "total_failures": 0,
+      "total_rps": 24.6
+    }
+  },
+  "scope": "Local loopback on the build machine (2 vCPU); includes HTTP and JSON serialisation, excludes internet latency. Wait time 0.2\u20131.0 s per simulated user. Locust response-time percentiles are bucketed (\u22482 significant figures)."
+}

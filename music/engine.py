@@ -19,9 +19,13 @@ from music.data import FEATURES
 from music.scoring import content
 from music.store import Catalog
 
+_WORD = re.compile(r'\w+')
 
+
+@lru_cache(maxsize=262144)
 def normalized(value):
-    return ' '.join(re.findall(r'\w+', (value or '').casefold()))
+    # Cached: titles and artists repeat across requests; this was a hot spot.
+    return ' '.join(_WORD.findall((value or '').casefold()))
 
 
 def identity(song):
@@ -110,6 +114,10 @@ class RecommendationEngine:
         values = self.index.scores(self.songs[seed])
         values.setflags(write=False)
         return values
+
+    def similarity_many(self, reference, keys):
+        """Content similarity of each candidate to one song (MMR redundancy)."""
+        return {key: content(self.songs[key], reference) for key in keys}
 
     def search(self, title='', artist='', limit=40):
         title, artist = normalized(title), normalized(artist)
@@ -222,6 +230,7 @@ class RecommendationEngine:
         selected, artists, redundancy = [], Counter(), {}
         while candidates and len(selected) < count:
             best = None
+            similarity_to_last = self.similarity_many(selected[-1]['song'], [k for _, k in candidates]) if selected else {}
             for score, key in candidates:
                 song = self.songs[key]
                 artist = normalized(song['artist'])
@@ -230,8 +239,7 @@ class RecommendationEngine:
                 if identity(song) in identities or song.get('spotify_id') in spotify or (max_per_artist and artists[artist] >= max_per_artist):
                     continue
                 if selected:
-                    similarity = content(song, selected[-1]['song'])
-                    redundancy[key] = max(redundancy.get(key, 0), similarity or 0)
+                    redundancy[key] = max(redundancy.get(key, 0), similarity_to_last[key] or 0)
                 mmr = (1-variety)*score - variety*redundancy.get(key, 0)
                 choice = (mmr, score, key)
                 if best is None or choice[:2] > best[:2]:
