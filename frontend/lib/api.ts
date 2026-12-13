@@ -8,7 +8,8 @@ export type SearchResponse = components["schemas"]["SearchResponse"];
 export type GraphResponse = components["schemas"]["GraphResponse"];
 export type StrategyInfo = components["schemas"]["StrategyInfo"];
 
-export const API_URL = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000").replace(/\/$/, "");
+// 127.0.0.1 avoids Windows resolving "localhost" to IPv6 (::1), where the API is not listening.
+export const API_URL = (process.env.NEXT_PUBLIC_API_URL ?? "http://127.0.0.1:8000").replace(/\/$/, "");
 
 export class ApiError extends Error {
   constructor(public status: number, public code: string, message: string, public requestId?: string) {
@@ -17,10 +18,17 @@ export class ApiError extends Error {
 }
 
 async function call<T>(path: string, init?: RequestInit): Promise<T> {
-  const response = await fetch(`${API_URL}${path}`, {
-    ...init,
-    headers: { "content-type": "application/json", ...(init?.headers ?? {}) },
-  });
+  let response: Response;
+  try {
+    response = await fetch(`${API_URL}${path}`, {
+      ...init,
+      signal: init?.signal ?? AbortSignal.timeout(15000),
+      headers: { "content-type": "application/json", ...(init?.headers ?? {}) },
+    });
+  } catch (e) {
+    if ((e as Error).name === "AbortError" && init?.signal) throw e; // superseded by a newer search
+    throw new ApiError(0, "unreachable", `Cannot reach the API at ${API_URL}. Is \`uv run music serve\` running?`);
+  }
   if (!response.ok) {
     let body: { error?: { code?: string; message?: string; request_id?: string } } = {};
     try {

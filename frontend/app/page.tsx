@@ -21,9 +21,10 @@ export default function Discover() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [explore, setExplore] = useState<string | null>(null);
+  const [offline, setOffline] = useState<string | null>(null);
 
   useEffect(() => {
-    api.strategies().then(setStrategies).catch(() => setStrategies([]));
+    api.strategies().then((s) => { setStrategies(s); setOffline(null); }).catch((e) => { setStrategies([]); setOffline((e as Error).message); });
   }, []);
 
   const request = () => ({
@@ -71,6 +72,12 @@ export default function Discover() {
           Pick up to five favourites. Every suggestion shows the evidence behind it, and you can steer variety, mood and length.
         </p>
       </section>
+
+      {offline && (
+        <p className="mb-4 rounded-xl bg-rose-50 p-3 text-sm text-rose-700">
+          {offline} Start it in another terminal, then refresh this page.
+        </p>
+      )}
 
       <SearchBox disabled={seeds.length >= 5} onPick={(song) => !seeds.some((s) => s.track_id === song.track_id) && setSeeds([...seeds, song])} />
 

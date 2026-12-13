@@ -15,7 +15,7 @@ def _list(value: str | None, default: list[str]) -> list[str]:
 class Settings(BaseModel):
     bundle_dir: Path = Field(default=Path('bundle'))
     tenants_dir: Path = Field(default=Path('tenants'))
-    cors_origins: list[str] = Field(default_factory=lambda: ['http://localhost:3000', 'http://127.0.0.1:3000'])
+    cors_origins: list[str] = Field(default_factory=lambda: ['http://localhost:3000', 'http://127.0.0.1:3000', 'http://localhost:3001', 'http://127.0.0.1:3001'])
     rate_limit: str = '120/minute'
     recommend_rate_limit: str = '60/minute'
     admin_api_key: str | None = None
@@ -39,7 +39,7 @@ class Settings(BaseModel):
         return cls(
             bundle_dir=Path(env('MUSIC_BUNDLE_DIR', 'bundle')),
             tenants_dir=Path(env('MUSIC_TENANTS_DIR', 'tenants')),
-            cors_origins=_list(env('MUSIC_CORS_ORIGINS'), ['http://localhost:3000', 'http://127.0.0.1:3000']),
+            cors_origins=_list(env('MUSIC_CORS_ORIGINS'), ['http://localhost:3000', 'http://127.0.0.1:3000', 'http://localhost:3001', 'http://127.0.0.1:3001']),
             rate_limit=env('MUSIC_RATE_LIMIT', '120/minute'),
             recommend_rate_limit=env('MUSIC_RECOMMEND_RATE_LIMIT', '60/minute'),
             admin_api_key=env('MUSIC_ADMIN_API_KEY') or None,
