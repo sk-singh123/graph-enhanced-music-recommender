@@ -2,7 +2,7 @@
 
 ## October 7 upgrade
 
-The current implementation is described in `src/music/engine.py` and the upgraded
+The current implementation is described in `music/engine.py` and the upgraded
 submission files. `results/upgrade_verification.json` records the final checks.
 
 - The full suite passed 27 tests in 24.80 seconds with Spark and Neo4j integration.

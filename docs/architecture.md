@@ -41,4 +41,4 @@ checks the graph training fingerprint before displaying connections.
 Only training interactions build listening evidence. Hidden targets lead to
 evaluation, never to popularity, neighbours, or graph listening edges. Validation
 chooses balance before the final test. The original live-Neo4j ranker is preserved
-in `src/music/scoring.py` for historical comparisons.
+in `music/scoring.py` for historical comparisons.
